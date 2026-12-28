@@ -1,0 +1,541 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 계획 달력</title>
+<meta name="claude:search" content="2027년 1월부터 12월까지의 월간 달력. 날짜마다 동작 그림이 붙은 홈트레이닝, 식단, 공부, 가족 일정을 보고 완료 체크, 체중과 메모 기록, 일정 추가와 수정, 삭제를 한다. 붉은 머리띠와 분류별 색 띠가 있는 한국어 플래너 겸 일정 관리 달력.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0f12);--ink:light-dark(#2a1118,#fbeae4);--mut:light-dark(#6f525a,#cba9a6);--soft:light-dark(#ffe9df,#35191c);--line:light-dark(#ecd3c9,#532d30);--red:light-dark(#c4311a,#a3260f);--acc:light-dark(#b52a14,#ff9a7d);--sun:#ffd166;
+--c0:light-dark(#c4311a,#ff9a7d);--c1:light-dark(#3f7d20,#a5d67f);--c2:light-dark(#1f55b5,#93b8ff);--c3:light-dark(#8a5a00,#ffd166);--c4:light-dark(#7a3b9c,#d9a8f2);--c5:light-dark(#00707a,#7fd6dd);--c6:light-dark(#5d5558,#c9bfc2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Gothic A1","Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+.band{padding:22px max(3vw,16px)}.in{max-width:1320px;margin:auto}.hero{background:var(--red);color:#fff}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;font-weight:800;margin:0}h2{font-size:24px;font-weight:800;margin:0;line-height:1.25}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}button{min-height:44px;border:1px solid var(--line);background:none;border-radius:6px;cursor:pointer;padding:0 14px;font-weight:600}
+input,select,textarea{width:100%;min-height:44px;border:1px solid var(--mut);border-radius:6px;background:var(--bg);padding:8px 10px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:1px}.pri{background:var(--red);border-color:var(--red);color:#fff}button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:16px}.months button,.hero .nav button{border-color:#ffffff80;padding:0}.hero .nav button{padding:0 14px}
+.months [aria-pressed=true]{background:var(--sun);color:#2a1118;border-color:var(--sun)}
+.goal{margin:14px 0 0;padding:0;list-style:none}.goal button{border:0;padding:4px 0;color:#fff;text-align:start;font-weight:600;min-height:44px}
+.fil{display:flex;flex-wrap:wrap;gap:6px}.fil button{padding:0 12px;color:var(--c)}.fil button::before,.dot{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-inline-end:6px}.fil [aria-pressed=false]{color:var(--mut);text-decoration:line-through}.fil [aria-pressed=false]::before{opacity:.3}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start;margin-top:16px}
+.dow,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.dow b{padding:6px;font-size:14px}.sun,.hol .n{color:var(--acc)}
+.grid{border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.d{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:3px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;min-height:112px;padding:5px;text-align:start;font-weight:400;font-size:13px;line-height:1.35}
+.d.off{visibility:hidden}.d[aria-pressed=true]{background:var(--soft);box-shadow:inset 0 0 0 2px var(--red)}
+.n{font-weight:800;font-size:15px;display:flex;gap:5px;align-items:baseline;flex-wrap:wrap}.n small{font-weight:600;font-size:13px}.today .n>span{background:var(--red);color:#fff;border-radius:4px;padding:0 6px}
+.ev{color:var(--c);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ev.big{background:var(--c);color:var(--bg);border-radius:3px;padding:1px 5px;font-weight:600}.ev.ok{text-decoration:line-through;opacity:.65}
+.pan ul{list-style:none;margin:12px 0;padding:0}.it{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px;border-top:1px solid var(--line);padding:8px 0;align-items:start}
+.it input{width:24px;height:24px;min-height:0;margin:10px;accent-color:var(--red)}.it b{color:var(--c);display:block;padding-top:9px}.it p{white-space:pre-line;font-size:14px;color:var(--mut)}.it.ok b{text-decoration:line-through}
+.mv{padding:6px 0}.fig{width:min(100%,210px)}.day2{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:14px}label{font-weight:600;font-size:14px;display:block}
+#st{font-size:14px;color:var(--mut)}
+dialog{border:0;border-radius:10px;padding:22px;width:min(480px,calc(100vw - 24px));background:var(--bg);color:var(--ink);max-height:92vh;overflow:auto}dialog::backdrop{background:#1d0f12aa}
+form{display:grid;gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 14px}fieldset label{display:flex;align-items:center;gap:6px;min-height:44px}fieldset input{width:20px;min-height:0;height:20px;accent-color:var(--red)}legend{font-weight:600;font-size:14px;padding:0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 32px)}#toast[hidden],[hidden]{display:none!important}
+@media(max-width:960px){.main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.months{grid-template-columns:repeat(6,minmax(0,1fr))}.d{min-height:62px;padding:4px;gap:2px}.n small{display:none}.evs{display:flex;flex-wrap:wrap;gap:3px}.ev,.ev.big{width:9px;height:9px;border-radius:50%;padding:0;background:var(--c);font-size:0}.ev.big{width:100%;height:9px;border-radius:2px}.ev.ok{opacity:.3}}
+</style></head><body>
+<header class="band hero"><div class="in"><div class="row"><h1>2027 계획 달력</h1><div class="nav"><a href="2027-workout.html" style="color:#fff;margin-inline-end:14px">운동 설명</a><button id="now">오늘</button></div></div><div class="months" id="months"></div><ul class="goal" id="goals"></ul></div></header>
+<main class="band"><div class="in"><div class="row"><h2 id="ttl"></h2><div class="fil" id="fil"></div></div>
+<div class="main"><div><div class="dow"><b class="sun">일</b><b>월</b><b>화</b><b>수</b><b>목</b><b>금</b><b>토</b></div><div class="grid" id="grid"><p style="padding:20px;grid-column:1/-1">일정을 불러오는 중입니다.</p></div><p id="sum" style="margin-top:12px"></p></div>
+<aside class="pan"><div class="row"><h2 id="dt"></h2><button class="pri" id="add">일정 추가</button></div><ul id="list"></ul>
+<div class="day2"><div><label for="wt">아침 체중 (kg)</label><input id="wt" type="number" inputmode="decimal" step="0.1" min="40" max="200"></div><div><label for="memo">메모</label><textarea id="memo" rows="3"></textarea></div><p id="st" role="status">저장소에 연결하는 중입니다.</p><div><button id="bk">백업 저장</button></div><div><label for="rs">백업 불러오기</label><input id="rs" type="file" accept=".json,application/json"></div><p id="bkm" role="status"></p></div></aside></div></div></main>
+<dialog id="dlg" aria-labelledby="dh"><form id="fm"><h2 id="dh"></h2>
+<fieldset id="scope"><legend>적용 범위</legend><label><input type="radio" name="sc" id="s-one" value="one">이 날만</label><label><input type="radio" name="sc" id="s-all" value="all">전체 기간</label></fieldset>
+<div><label for="f-cat">분류</label><select id="f-cat"></select></div><div><label for="f-title">제목</label><input id="f-title" required maxlength="120"></div>
+<div class="two" id="dates"><div><label for="f-from">시작</label><input id="f-from" type="date" min="2027-01-01" max="2027-12-31" required></div><div><label for="f-to">끝</label><input id="f-to" type="date" min="2027-01-01" max="2027-12-31" required></div></div>
+<fieldset id="dows"><legend>반복 요일 (고르지 않으면 매일)</legend></fieldset>
+<div><label for="f-note">세부 내용</label><textarea id="f-note" rows="5"></textarea></div><p id="err" role="alert" style="color:var(--acc)"></p>
+<div class="row"><button type="button" id="del">삭제</button><span><button type="button" id="cancel">취소</button> <button class="pri">저장</button></span></div></form></dialog>
+<div id="toast" role="status" hidden><span id="tmsg"></span><button id="undo" style="color:inherit">되돌리기</button></div>
+<script>
+// 동작 그림. S 어깨, P 골반, F 발, N 손. 무릎과 팔꿈치는 자동 계산. 두 번째 값(-1)은 굽는 방향
+{const st={S:[50,18],P:[50,42],F:[[50,74]]},up={S:[30,50],P:[54,57],F:[[84,72]],N:[[30,74,-1]]},dn={S:[28,65],P:[53,67],F:[[84,73]],N:[[34,74]]};
+const s=(x)=>({...st,...x}),g=x=>({...x}),chairR=[74,56],chairL=[12,56];
+const M={
+'푸시업':{c:'머리부터 발끝까지 일직선. 힘들면 무릎 대고',a:up,b:dn},
+'밴드 푸시업':{t:'밴드',c:'밴드를 등에 두르고 양 끝을 손으로 눌러 고정',a:{...up,back:1},b:{...dn,back:1}},
+'발 올린 푸시업':{t:'의자',c:'발을 의자에 올리고 배에 힘. 의자는 벽에 붙이기',ch:chairR,a:{S:[30,51],P:[53,53],F:[[84,56]],N:[[30,74,-1]]},b:{S:[28,65],P:[52,60],F:[[84,56]],N:[[34,74]]}},
+'클로즈그립 푸시업':{c:'손을 어깨너비보다 좁게, 팔꿈치는 옆구리에 붙이기',a:{...up,N:[[34,74,-1]]},b:{...dn,N:[[38,74]]}},
+'밴드 체스트 프레스':{t:'밴드',c:'밴드를 등 뒤로 두르고 앞으로 밀기',a:s({N:[[59,27,-1]],back:1}),b:s({N:[[74,20,-1]],back:1})},
+'덤벨 플라이':{t:'아령 5kg 2개',c:'바닥에 누워 머리 쪽에서 본 모습. 팔을 벌렸다 모으기',end:1,d:1,a:{N:[[22,66],[78,66]]},b:{N:[[46,45],[54,45]]}},
+'케틀벨 오버헤드 익스텐션':{t:'케틀벨 10kg',c:'팔꿈치는 위로 고정, 머리 뒤로 내렸다 펴기',k:1,a:s({S:[50,22],P:[50,45],N:[[39,15]]}),b:s({S:[50,22],P:[50,45],N:[[50,-1]]})},
+'덤벨 킥백':{t:'아령 5kg 2개',c:'상체를 숙이고 팔꿈치를 고정한 채 뒤로 펴기',d:1,a:{S:[61,33],P:[41,45],F:[[48,74]],N:[[53,48]]},b:{S:[61,33],P:[41,45],F:[[48,74]],N:[[38,40]]}},
+'고블릿 스쿼트':{t:'케틀벨 10kg',c:'가슴 앞에 들고 앉기. 3초 동안 내려가기',k:1,a:s({N:[[58,30,-1]]}),b:{S:[52,36],P:[38,56],F:[[50,74]],N:[[61,47,-1]]}},
+'맨몸 스쿼트':{c:'발 전체로 밀며 일어나기',a:s({N:[[72,22,-1]]}),b:{S:[52,36],P:[38,56],F:[[50,74]],N:[[74,38,-1]]}},
+'스플릿 스쿼트':{t:'케틀벨 10kg',c:'앞뒤로 벌려 서서 수직으로 내려가기',k:1,a:{S:[50,20],P:[50,44],F:[[63,74],[34,73]],N:[[58,31,-1]]},b:{S:[48,33],P:[48,57],F:[[65,74],[26,73]],N:[[56,44,-1]]}},
+'런지':{c:'앞뒤로 벌려 서서 수직으로 내려가기',a:{S:[50,20],P:[50,44],F:[[63,74],[34,73]],N:[[51,43]]},b:{S:[48,33],P:[48,57],F:[[65,74],[26,73]],N:[[49,56]]}},
+'불가리안 스플릿 스쿼트':{t:'의자, 아령 2개',c:'뒷발은 의자에. 앞발 뒤꿈치로 밀기',ch:chairL,d:1,a:{S:[51,19],P:[49,43],F:[[58,74],[24,54]],N:[[52,42]]},b:{S:[51,33],P:[45,56],F:[[60,74],[22,54]],N:[[52,56]]}},
+'밴드 루마니안 데드리프트':{t:'밴드',c:'밴드를 밟고 엉덩이를 뒤로. 허리는 곧게',bf:1,a:s({N:[[53,42]]}),b:{S:[62,33],P:[41,44],F:[[50,74]],N:[[62,56]]}},
+'한 발 루마니안 데드리프트':{t:'케틀벨 10kg',c:'한 발로 서서 숙이기. 벽을 짚어도 됨',k:1,a:s({N:[[53,42]]}),b:{S:[64,36],P:[42,43],F:[[50,74],[12,38]],N:[[64,58]]}},
+'한 발 힙 브리지':{c:'누워서 한 발로 엉덩이 밀어 올리기',a:{S:[24,70],P:[47,71],F:[[66,74],[76,60]],N:[[48,73]]},b:{S:[24,70],P:[46,58],F:[[64,74],[75,45]],N:[[48,73]]}},
+'데드버그':{c:'허리를 바닥에 붙이고 반대쪽 팔다리를 천천히 펴기',a:{S:[34,70],P:[57,71],F:[[75,56]],N:[[34,46]]},b:{S:[34,70],P:[57,71],F:[[75,56],[88,66]],N:[[34,46],[11,63]]}},
+'레그레이즈':{c:'허리가 뜨기 전까지만 다리 내리기',a:{S:[26,71],P:[50,71],F:[[52,39]],N:[[50,73]]},b:{S:[26,71],P:[50,71],F:[[81,64]],N:[[50,73]]}},
+'밴드 와이드 풀다운':{t:'밴드',c:'앞에서 본 모습. 머리 위에서 밴드를 벌리며 가슴 앞까지 내리기',fr:1,bh:1,a:{N:[[37,-4],[63,-4]]},b:{N:[[22,24],[78,24]]}},
+'케틀벨 풀오버':{t:'케틀벨 10kg',c:'누워서 두 손으로 잡고 머리 뒤로 천천히 넘겼다 돌아오기. 허리는 바닥에',k:1,a:{S:[36,70],P:[59,71],F:[[76,74]],N:[[36,46]]},b:{S:[36,70],P:[59,71],F:[[76,74]],N:[[13,61]]}},
+'밴드 로우':{t:'밴드',c:'발에 밴드를 걸고 팔꿈치를 뒤로 당기기',bf:1,a:{S:[38,46],P:[36,70],F:[[68,71]],N:[[61,53]]},b:{S:[35,46],P:[36,70],F:[[68,71]],N:[[42,59]]}},
+'케틀벨 로우':{t:'케틀벨 10kg, 의자',c:'의자를 짚고 골반 쪽으로 당기기. 위에서 1초 정지',k:1,ch:chairR,a:{S:[61,35],P:[40,45],F:[[46,74]],N:[[60,59],[79,54]]},b:{S:[61,35],P:[40,45],F:[[46,74]],N:[[52,46],[79,54]]}},
+'밴드 풀어파트':{t:'밴드',c:'앞에서 본 모습. 팔을 편 채 양옆으로 벌리기',fr:1,bh:1,a:{N:[[42,26],[58,26]]},b:{N:[[22,21],[78,21]]}},
+'덤벨 해머 컬':{t:'아령 5kg 2개',c:'엄지가 위로. 3초 동안 내리기',d:1,a:s({N:[[51,42]]}),b:s({N:[[59,24,-1]]})},
+'케틀벨 버티기':{t:'케틀벨 10kg',c:'손잡이를 꽉 쥐고 몸이 기울지 않게 버티기',k:1,a:s({N:[[52,42]]})},
+'케틀벨 스윙':{t:'케틀벨 10kg',c:'팔이 아니라 엉덩이 힘으로. 매트 위에서',k:1,a:{S:[60,34],P:[40,46],F:[[50,74]],N:[[42,54]]},b:s({N:[[74,22,-1]]})},
+'슬로우 버피':{c:'뛰지 않고 한 발씩 뒤로 딛고 일어서기',a:up,b:s({S:[50,20],P:[50,43],N:[[52,-3]]})},
+'제자리 무릎 들기':{c:'뒤꿈치 소리가 나지 않게 살살 내려놓기',a:s({F:[[50,74],[60,56]],N:[[61,30]]}),b:s({F:[[50,74],[60,50]],N:[[42,38]]})},
+'섀도복싱':{c:'발은 바닥에 두고 팔만 빠르게',a:s({N:[[60,20,-1],[57,24,-1]]}),b:s({N:[[74,18,-1],[57,24,-1]]})},
+'사이드 플랭크':{c:'옆으로 버티기. 골반이 처지지 않게',a:{S:[30,54],P:[53,62],F:[[84,72]],N:[[36,74],[31,31]]}},
+'플랭크':{c:'팔꿈치로 버티기. 엉덩이가 처지지 않게',a:{S:[30,55],P:[53,61],F:[[84,72]],N:[[42,73]]}},
+'밴드 숄더 프레스':{t:'밴드',c:'밴드를 밟고 머리 위로 밀기',bf:1,a:s({S:[50,22],P:[50,44],N:[[59,20,-1]]}),b:s({S:[50,22],P:[50,44],N:[[51,-1]]})},
+'레터럴 레이즈':{t:'아령 5kg 2개',c:'앞에서 본 모습. 어깨높이까지만 올리기',fr:1,d:1,a:{N:[[40,43],[60,43]]},b:{N:[[21,21],[79,21]]}},
+'파머스 행진':{t:'케틀벨 10kg',c:'한 손에 들고 제자리에서 무릎 들며 걷기',k:1,a:s({F:[[50,74],[60,56]],N:[[48,42]]}),b:s({F:[[50,74],[54,74]],N:[[48,42]]})}};
+const ik=([x,y],[u,v,d=1],l)=>{let a=u-x,b=v-y,h=Math.hypot(a,b)||1,m=Math.sqrt(Math.max(0,l*l-h*h/4));return [(x+u)/2-d*m*b/h*-1*-1,(y+v)/2+d*m*a/h]};
+const ln=(...p)=>`<polyline points="${p.map(q=>q.slice(0,2).map(n=>n.toFixed(1)).join()).join(' ')}"/>`;
+const pose=(m,o)=>{let b='',G='';const c=m.ch;if(c)G+=`<path d="M${c[0]} ${c[1]+2}h16M${c[0]+2} ${c[1]+2}V75M${c[0]+14} ${c[1]+2}V75" class="q"/>`;
+const arms=[];
+if(m.end){b+='<circle cx="50" cy="66" r="6"/>'+ln([38,71],[62,71]);o.N.forEach((n,i)=>{const s=[i?60:40,70];b+=ln(s,ik(s,[...n,i?-1:1],13),n);arms.push(n)})}
+else if(m.fr){b+='<circle cx="50" cy="9" r="6"/>'+ln([43,19],[57,19],[54,43],[46,43],[43,19])+ln([46,43],[43,74])+ln([54,43],[57,74]);o.N.forEach((n,i)=>{const s=[i?57:43,19];b+=ln(s,ik(s,[...n,i?-1:1],12.2),n);arms.push(n)})}
+else{const {S,P}=o,h=Math.hypot(S[0]-P[0],S[1]-P[1]),H=[S[0]+(S[0]-P[0])/h*9,S[1]+(S[1]-P[1])/h*9];b+=`<circle cx="${H[0]}" cy="${H[1]}" r="6"/>`+ln(S,P);
+o.F.forEach(f=>b+=ln(P,ik(P,[f[0],f[1],-1],16.4),f)+(f[1]>70&&S[1]<60&&H[1]<45?ln(f,[f[0]+5,f[1]]):''));o.N.forEach(n=>{b+=ln(S,ik(S,[n[0],n[1],n[2]??1],12.2),n);arms.push(n)});
+if(o.back)G+=`<path class="q" d="M${arms[0][0]} ${arms[0][1]}Q${S[0]+(S[1]<30?-16:14)} ${S[1]+(S[1]<30?6:-14)} ${S[0]+(S[1]<30?-3:-4)} ${S[1]+(S[1]<30?10:-3)}"/>`;
+if(m.bf)G+=`<path class="q" d="M${arms[0][0]} ${arms[0][1]}L${o.F[0][0]} ${o.F[0][1]}"/>`;
+}
+if(m.bh)G+=`<path class="q" d="M${arms[0].slice(0,2)}L${arms[1].slice(0,2)}"/>`;
+if(m.k){const [x,y]=arms[0];G+=`<circle class="w" cx="${x}" cy="${y+7}" r="5.5"/>`}
+if(m.d)(m.fr||m.end?arms:[arms[0]]).forEach(([x,y])=>G+=`<path class="v" d="M${x-5} ${y}h10"/>`);
+return b+G};
+window.moves=M;
+window.fig=n=>{const m=M[n];if(!m)return '';const w=204;return `<svg class="fig" viewBox="0 -12 ${w} 90" style="aspect-ratio:${w}/90" aria-hidden="true"><path class="fl" d="${m.b?'M4 76H96M108 76H200':'M56 76H148'}"/>${m.b?pose(m,m.a):`<g transform="translate(52)">${pose(m,m.a)}</g>`}${m.b?`<path class="ar" d="M97 34h9m-4 -4l4 4l-4 4"/><g transform="translate(104)">${pose(m,m.b)}</g>`:''}</svg>`};
+// "푸시업 3 × 10" 같은 줄에서 동작 이름 찾기
+const names=Object.keys(M).sort((a,b)=>b.length-a.length);window.moveOf=l=>names.find(n=>l.startsWith(n+' ')||l==n);
+document.head.insertAdjacentHTML('beforeend','<style>svg.fig{display:block;height:auto;margin:0;stroke:currentColor;fill:none;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}.fig circle{fill:currentColor;stroke:none}.fig .q,.fig .v,.fig .ar{stroke:var(--acc);stroke-width:2.6}.fig .v{stroke-width:7}.fig circle.w{fill:var(--acc)}.fig .fl{stroke:var(--line);stroke-width:2}</style>');
+}
+</script>
+<script type="application/json" id="plan">[{"id": "goal-1", "cat": "목표", "title": "전기기사 1회 필기 집중, 지원사업 공고 확인, 미국 비자 방향 조사 시작", "from": "2027-01-01", "to": "2027-01-31", "note": "체중 95.8kg"},
+{"id": "goal-2", "cat": "목표", "title": "전기기사 1회 필기 응시, 말레이시아 항공권과 숙소 예약", "from": "2027-02-01", "to": "2027-02-28", "note": "체중 94.5kg"},
+{"id": "goal-3", "cat": "목표", "title": "1회 실기 준비, 제주 숙소와 차량 예약", "from": "2027-03-01", "to": "2027-03-31", "note": "체중 93.2kg"},
+{"id": "goal-4", "cat": "목표", "title": "1회 실기 응시, 말레이시아 세부 일정 확정", "from": "2027-04-01", "to": "2027-04-30", "note": "체중 92.0kg"},
+{"id": "goal-5", "cat": "목표", "title": "말레이시아 여행, 필요하면 전기기사 2회 준비", "from": "2027-05-01", "to": "2027-05-31", "note": "체중 91.0kg"},
+{"id": "goal-6", "cat": "목표", "title": "개발 제품 설계 보완, 개인사업자 등록 검토", "from": "2027-06-01", "to": "2027-06-30", "note": "체중 89.8kg"},
+{"id": "goal-7", "cat": "목표", "title": "필요하면 2회 실기 응시, 제주 3주 살이 시작", "from": "2027-07-01", "to": "2027-07-31", "note": "체중 89.0kg"},
+{"id": "goal-8", "cat": "목표", "title": "제주 복귀, 개발 제품 시제품 제작 착수", "from": "2027-08-01", "to": "2027-08-31", "note": "체중 89.0kg"},
+{"id": "goal-9", "cat": "목표", "title": "제품 테스트와 출시 준비, 미국 학군 조사", "from": "2027-09-01", "to": "2027-09-30", "note": "체중 89.0kg"},
+{"id": "goal-10", "cat": "목표", "title": "개발 제품 정식 출시, 미국 거주지와 차량 시세 파악", "from": "2027-10-01", "to": "2027-10-31", "note": "체중 89.0kg"},
+{"id": "goal-11", "cat": "목표", "title": "제품 초기 피드백 반영, 성경 1독 완독", "from": "2027-11-01", "to": "2027-11-30", "note": "체중 89.0kg"},
+{"id": "goal-12", "cat": "목표", "title": "2027년 회고, 2028년 미국 출발 체크리스트 시작", "from": "2027-12-01", "to": "2027-12-31", "note": "체중 89.0kg"},
+{"id": "w-A-01-04-1", "cat": "운동", "title": "가슴·삼두", "from": "2027-01-04", "to": "2027-02-07", "days": [1], "note": "푸시업 3 × 8~15\n밴드 체스트 프레스 3 × 12~15\n덤벨 플라이 2 × 15~20\n클로즈그립 푸시업 2 × 6~12\n케틀벨 오버헤드 익스텐션 2 × 12~15\n덤벨 킥백 2 × 15~20"},
+{"id": "w-A-01-04-2", "cat": "운동", "title": "하체·코어", "from": "2027-01-04", "to": "2027-02-07", "days": [2], "note": "고블릿 스쿼트 3 × 12~20\n스플릿 스쿼트 3 × 10 (한쪽)\n밴드 루마니안 데드리프트 3 × 15\n데드버그 3 × 10 (한쪽)\n레그레이즈 2 × 12"},
+{"id": "w-A-01-04-3", "cat": "운동", "title": "등·전완", "from": "2027-01-04", "to": "2027-02-07", "days": [3], "note": "밴드 와이드 풀다운 3 × 12~15\n밴드 로우 3 × 12~15\n케틀벨 풀오버 2 × 12~15\n밴드 풀어파트 2 × 15\n덤벨 해머 컬 2 × 15~20\n케틀벨 버티기 3 × 30초 (한쪽)"},
+{"id": "w-A-01-04-5", "cat": "운동", "title": "어깨·보완", "from": "2027-01-04", "to": "2027-02-07", "days": [5], "note": "밴드 숄더 프레스 3 × 10~15\n레터럴 레이즈 3 × 12~15\n케틀벨 로우 3 × 15 (한쪽)\n파머스 행진 3 × 45초 (한쪽)"},
+{"id": "w-A-01-04-4", "cat": "운동", "title": "유산소·복부", "from": "2027-01-04", "to": "2027-02-07", "days": [4], "note": "순환 유산소 30분, 4동작 반복, 사이 20초 휴식\n제자리 무릎 들기 40초\n케틀벨 스윙 40초\n슬로우 버피 40초\n섀도복싱 40초\n플랭크 3 × 40초\n사이드 플랭크 2 × 30초 (한쪽)"},
+{"id": "w-exam1", "cat": "운동", "title": "전신 30분", "from": "2027-02-08", "to": "2027-02-14", "days": [1, 2, 3], "note": "푸시업 3 × 8~15\n고블릿 스쿼트 3 × 12~20\n밴드 로우 3 × 12~15"},
+{"id": "w-exam2a", "cat": "운동", "title": "상체 30분", "from": "2027-02-15", "to": "2027-02-28", "days": [1], "note": "푸시업 3 × 8~15\n밴드 체스트 프레스 3 × 12~15"},
+{"id": "w-exam2b", "cat": "운동", "title": "하체 30분", "from": "2027-02-15", "to": "2027-02-28", "days": [2], "note": "고블릿 스쿼트 3 × 12~20\n스플릿 스쿼트 3 × 10 (한쪽)"},
+{"id": "w-exam2c", "cat": "운동", "title": "등 30분", "from": "2027-02-15", "to": "2027-02-28", "days": [3], "note": "밴드 와이드 풀다운 3 × 12~15\n밴드 로우 3 × 12~15"},
+{"id": "w-B-03-01-1", "cat": "운동", "title": "가슴·삼두", "from": "2027-03-01", "to": "2027-04-11", "days": [1], "note": "푸시업 4 × 10~20\n밴드 체스트 프레스 4 × 12~20\n덤벨 플라이 2 × 15~20\n클로즈그립 푸시업 2 × 8~15\n케틀벨 오버헤드 익스텐션 2 × 15~20\n덤벨 킥백 2 × 20"},
+{"id": "w-B-03-01-2", "cat": "운동", "title": "하체·코어", "from": "2027-03-01", "to": "2027-04-11", "days": [2], "note": "불가리안 스플릿 스쿼트 4 × 8~12 (한쪽)\n고블릿 스쿼트 3 × 20\n밴드 루마니안 데드리프트 4 × 15~20\n한 발 힙 브리지 2 × 12 (한쪽)\n레그레이즈 3 × 12~15"},
+{"id": "w-B-03-01-3", "cat": "운동", "title": "등·전완", "from": "2027-03-01", "to": "2027-04-11", "days": [3], "note": "밴드 와이드 풀다운 3 × 15~20\n밴드 로우 4 × 15~20\n케틀벨 풀오버 2 × 15~20\n밴드 풀어파트 3 × 15~20\n덤벨 해머 컬 3 × 15~20\n케틀벨 버티기 3 × 45초 (한쪽)"},
+{"id": "w-B-03-01-5", "cat": "운동", "title": "어깨·보완", "from": "2027-03-01", "to": "2027-04-11", "days": [5], "note": "밴드 숄더 프레스 4 × 12~15\n레터럴 레이즈 4 × 15~20\n케틀벨 로우 3 × 20 (한쪽)\n파머스 행진 3 × 60초 (한쪽)"},
+{"id": "w-B-03-01-4", "cat": "운동", "title": "유산소·복부", "from": "2027-03-01", "to": "2027-04-11", "days": [4], "note": "순환 유산소 35분, 4동작 반복, 사이 20초 휴식\n제자리 무릎 들기 40초\n케틀벨 스윙 40초\n슬로우 버피 40초\n섀도복싱 40초\n플랭크 3 × 60초\n사이드 플랭크 3 × 40초 (한쪽)"},
+{"id": "w-B-04-12-1", "cat": "운동", "title": "가슴·삼두", "from": "2027-04-12", "to": "2027-04-18", "days": [1], "note": "푸시업 4 × 10~20\n밴드 체스트 프레스 4 × 12~20\n덤벨 플라이 2 × 15~20\n클로즈그립 푸시업 2 × 8~15\n케틀벨 오버헤드 익스텐션 2 × 15~20\n덤벨 킥백 2 × 20"},
+{"id": "w-B-04-12-2", "cat": "운동", "title": "하체·코어", "from": "2027-04-12", "to": "2027-04-18", "days": [2], "note": "불가리안 스플릿 스쿼트 4 × 8~12 (한쪽)\n고블릿 스쿼트 3 × 20\n밴드 루마니안 데드리프트 4 × 15~20\n한 발 힙 브리지 2 × 12 (한쪽)\n레그레이즈 3 × 12~15"},
+{"id": "w-B-04-12-3", "cat": "운동", "title": "등·전완", "from": "2027-04-12", "to": "2027-04-18", "days": [3], "note": "밴드 와이드 풀다운 3 × 15~20\n밴드 로우 4 × 15~20\n케틀벨 풀오버 2 × 15~20\n밴드 풀어파트 3 × 15~20\n덤벨 해머 컬 3 × 15~20\n케틀벨 버티기 3 × 45초 (한쪽)"},
+{"id": "w-B-04-19-1", "cat": "운동", "title": "가슴·삼두", "from": "2027-04-19", "to": "2027-04-30", "days": [1], "note": "푸시업 4 × 10~20\n밴드 체스트 프레스 4 × 12~20\n덤벨 플라이 2 × 15~20\n클로즈그립 푸시업 2 × 8~15\n케틀벨 오버헤드 익스텐션 2 × 15~20\n덤벨 킥백 2 × 20"},
+{"id": "w-B-04-19-2", "cat": "운동", "title": "하체·코어", "from": "2027-04-19", "to": "2027-04-30", "days": [2], "note": "불가리안 스플릿 스쿼트 4 × 8~12 (한쪽)\n고블릿 스쿼트 3 × 20\n밴드 루마니안 데드리프트 4 × 15~20\n한 발 힙 브리지 2 × 12 (한쪽)\n레그레이즈 3 × 12~15"},
+{"id": "w-B-04-19-3", "cat": "운동", "title": "등·전완", "from": "2027-04-19", "to": "2027-04-30", "days": [3], "note": "밴드 와이드 풀다운 3 × 15~20\n밴드 로우 4 × 15~20\n케틀벨 풀오버 2 × 15~20\n밴드 풀어파트 3 × 15~20\n덤벨 해머 컬 3 × 15~20\n케틀벨 버티기 3 × 45초 (한쪽)"},
+{"id": "w-B-04-19-5", "cat": "운동", "title": "어깨·보완", "from": "2027-04-19", "to": "2027-04-30", "days": [5], "note": "밴드 숄더 프레스 4 × 12~15\n레터럴 레이즈 4 × 15~20\n케틀벨 로우 3 × 20 (한쪽)\n파머스 행진 3 × 60초 (한쪽)"},
+{"id": "w-B-04-19-4", "cat": "운동", "title": "유산소·복부", "from": "2027-04-19", "to": "2027-04-30", "days": [4], "note": "순환 유산소 35분, 4동작 반복, 사이 20초 휴식\n제자리 무릎 들기 40초\n케틀벨 스윙 40초\n슬로우 버피 40초\n섀도복싱 40초\n플랭크 3 × 60초\n사이드 플랭크 3 × 40초 (한쪽)"},
+{"id": "w-trip1", "cat": "운동", "title": "수영 또는 걷기 30분", "from": "2027-05-01", "to": "2027-05-05"},
+{"id": "w-trip2", "cat": "운동", "title": "가벼운 전신 30분", "from": "2027-05-06", "to": "2027-05-07", "note": "푸시업 3 × 15\n맨몸 스쿼트 3 × 15\n밴드 로우 3 × 15"},
+{"id": "w-C-05-10-1", "cat": "운동", "title": "가슴·삼두", "from": "2027-05-10", "to": "2027-07-22", "days": [1], "note": "밴드 푸시업 4 × 6~12\n발 올린 푸시업 3 × 8~12\n밴드 체스트 프레스 2 × 12~15\n클로즈그립 푸시업 2 × 8~12\n케틀벨 오버헤드 익스텐션 2 × 15~20\n덤벨 킥백 2 × 20"},
+{"id": "w-C-05-10-2", "cat": "운동", "title": "하체·코어", "from": "2027-05-10", "to": "2027-07-22", "days": [2], "note": "불가리안 스플릿 스쿼트 4 × 10~12 (한쪽, 3초 내리기)\n한 발 루마니안 데드리프트 3 × 10 (한쪽)\n고블릿 스쿼트 2 × 20\n데드버그 3 × 12 (한쪽)"},
+{"id": "w-C-05-10-3", "cat": "운동", "title": "등·전완", "from": "2027-05-10", "to": "2027-07-22", "days": [3], "note": "밴드 와이드 풀다운 3 × 10~12\n밴드 로우 4 × 10~12 (3초 풀기)\n케틀벨 풀오버 3 × 12~15\n밴드 풀어파트 3 × 20\n덤벨 해머 컬 2 × 20\n케틀벨 버티기 3 × 60초 (한쪽)"},
+{"id": "w-C-05-10-5", "cat": "운동", "title": "어깨·보완", "from": "2027-05-10", "to": "2027-07-22", "days": [5], "note": "밴드 숄더 프레스 4 × 8~12\n레터럴 레이즈 4 × 15 (3초 내리기)\n케틀벨 로우 3 × 15 (한쪽, 3초 내리기)\n파머스 행진 3 × 60초 (한쪽)"},
+{"id": "w-C-05-10-4", "cat": "운동", "title": "유산소·복부", "from": "2027-05-10", "to": "2027-05-31", "days": [4], "note": "순환 유산소 35분, 4동작 반복, 사이 20초 휴식\n제자리 무릎 들기 40초\n케틀벨 스윙 40초\n슬로우 버피 40초\n섀도복싱 40초\n플랭크 4 × 45초\n사이드 플랭크 3 × 45초 (한쪽)"},
+{"id": "w-C-06-01-4", "cat": "운동", "title": "유산소·복부", "from": "2027-06-01", "to": "2027-07-22", "days": [4], "note": "순환 유산소 40분, 4동작 반복, 사이 20초 휴식\n제자리 무릎 들기 40초\n케틀벨 스윙 40초\n슬로우 버피 40초\n섀도복싱 40초\n플랭크 4 × 45초\n사이드 플랭크 3 × 45초 (한쪽)"},
+{"id": "w-jeju1", "cat": "운동", "title": "러닝 30분", "from": "2027-07-24", "to": "2027-08-13", "days": [1, 3, 5], "note": "대화가 가능한 속도. 8/4는 45분"},
+{"id": "w-jeju2", "cat": "운동", "title": "맨몸 전신", "from": "2027-07-24", "to": "2027-08-13", "days": [2, 4], "note": "푸시업 4 × 12~20\n런지 4 × 12 (한쪽)\n밴드 로우 4 × 15\n플랭크 3 × 60초"},
+{"id": "w-D-08-16-1", "cat": "운동", "title": "가슴·삼두", "from": "2027-08-16", "to": "2027-09-13", "days": [1], "note": "푸시업 3 × 10~15\n밴드 체스트 프레스 3 × 12~15\n덤벨 플라이 2 × 15\n클로즈그립 푸시업 2 × 8~12\n케틀벨 오버헤드 익스텐션 2 × 12~15\n덤벨 킥백 2 × 15"},
+{"id": "w-D-08-16-2", "cat": "운동", "title": "하체·코어", "from": "2027-08-16", "to": "2027-09-13", "days": [2], "note": "불가리안 스플릿 스쿼트 3 × 8~10 (한쪽)\n고블릿 스쿼트 3 × 15\n밴드 루마니안 데드리프트 3 × 15\n레그레이즈 3 × 12"},
+{"id": "w-D-08-16-3", "cat": "운동", "title": "등·전완", "from": "2027-08-16", "to": "2027-09-13", "days": [3], "note": "밴드 와이드 풀다운 3 × 12~15\n밴드 로우 3 × 12~15\n케틀벨 풀오버 2 × 12~15\n밴드 풀어파트 2 × 15\n덤벨 해머 컬 2 × 15\n케틀벨 버티기 3 × 45초 (한쪽)"},
+{"id": "w-D-08-16-5", "cat": "운동", "title": "어깨·보완", "from": "2027-08-16", "to": "2027-09-13", "days": [5], "note": "밴드 숄더 프레스 3 × 12\n레터럴 레이즈 3 × 15\n고블릿 스쿼트 2 × 15\n파머스 행진 3 × 45초 (한쪽)"},
+{"id": "w-D-08-16-4", "cat": "운동", "title": "유산소·복부", "from": "2027-08-16", "to": "2027-09-13", "days": [4], "note": "순환 유산소 30분, 4동작 반복, 사이 20초 휴식\n제자리 무릎 들기 40초\n케틀벨 스윙 40초\n슬로우 버피 40초\n섀도복싱 40초\n플랭크 3 × 45초\n사이드 플랭크 2 × 40초 (한쪽)"},
+{"id": "w-D-09-17-1", "cat": "운동", "title": "가슴·삼두", "from": "2027-09-17", "to": "2027-10-03", "days": [1], "note": "푸시업 3 × 10~15\n밴드 체스트 프레스 3 × 12~15\n덤벨 플라이 2 × 15\n클로즈그립 푸시업 2 × 8~12\n케틀벨 오버헤드 익스텐션 2 × 12~15\n덤벨 킥백 2 × 15"},
+{"id": "w-D-09-17-2", "cat": "운동", "title": "하체·코어", "from": "2027-09-17", "to": "2027-10-03", "days": [2], "note": "불가리안 스플릿 스쿼트 3 × 8~10 (한쪽)\n고블릿 스쿼트 3 × 15\n밴드 루마니안 데드리프트 3 × 15\n레그레이즈 3 × 12"},
+{"id": "w-D-09-17-3", "cat": "운동", "title": "등·전완", "from": "2027-09-17", "to": "2027-10-03", "days": [3], "note": "밴드 와이드 풀다운 3 × 12~15\n밴드 로우 3 × 12~15\n케틀벨 풀오버 2 × 12~15\n밴드 풀어파트 2 × 15\n덤벨 해머 컬 2 × 15\n케틀벨 버티기 3 × 45초 (한쪽)"},
+{"id": "w-D-09-17-5", "cat": "운동", "title": "어깨·보완", "from": "2027-09-17", "to": "2027-10-03", "days": [5], "note": "밴드 숄더 프레스 3 × 12\n레터럴 레이즈 3 × 15\n고블릿 스쿼트 2 × 15\n파머스 행진 3 × 45초 (한쪽)"},
+{"id": "w-D-09-17-4", "cat": "운동", "title": "유산소·복부", "from": "2027-09-17", "to": "2027-10-03", "days": [4], "note": "순환 유산소 30분, 4동작 반복, 사이 20초 휴식\n제자리 무릎 들기 40초\n케틀벨 스윙 40초\n슬로우 버피 40초\n섀도복싱 40초\n플랭크 3 × 45초\n사이드 플랭크 2 × 40초 (한쪽)"},
+{"id": "w-E-10-04-1", "cat": "운동", "title": "가슴·삼두", "from": "2027-10-04", "to": "2027-12-26", "days": [1], "note": "밴드 푸시업 4 × 8~15\n발 올린 푸시업 3 × 10~15\n밴드 체스트 프레스 3 × 12~20\n클로즈그립 푸시업 3 × 8~15\n케틀벨 오버헤드 익스텐션 2 × 15~20\n덤벨 킥백 2 × 20"},
+{"id": "w-E-10-04-2", "cat": "운동", "title": "하체·코어", "from": "2027-10-04", "to": "2027-12-26", "days": [2], "note": "불가리안 스플릿 스쿼트 4 × 12~15 (한쪽)\n한 발 루마니안 데드리프트 4 × 12 (한쪽)\n고블릿 스쿼트 2 × 20~25\n레그레이즈 3 × 12~15"},
+{"id": "w-E-10-04-3", "cat": "운동", "title": "등·전완", "from": "2027-10-04", "to": "2027-12-26", "days": [3], "note": "밴드 와이드 풀다운 4 × 12~15\n밴드 로우 5 × 12~15\n케틀벨 풀오버 3 × 15~20\n밴드 풀어파트 3 × 20\n덤벨 해머 컬 3 × 20 (3초 내리기)\n케틀벨 버티기 3 × 60초 (한쪽)"},
+{"id": "w-E-10-04-5", "cat": "운동", "title": "어깨·보완", "from": "2027-10-04", "to": "2027-12-26", "days": [5], "note": "밴드 숄더 프레스 4 × 10~15\n레터럴 레이즈 5 × 15~20\n고블릿 스쿼트 2 × 20\n케틀벨 로우 3 × 20 (한쪽)\n파머스 행진 2 × 60초 (한쪽)"},
+{"id": "w-E-10-04-4", "cat": "운동", "title": "유산소·복부", "from": "2027-10-04", "to": "2027-11-30", "days": [4], "note": "순환 유산소 25~30분, 4동작 반복, 사이 20초 휴식\n제자리 무릎 들기 40초\n케틀벨 스윙 40초\n슬로우 버피 40초\n섀도복싱 40초\n플랭크 4 × 60초\n사이드 플랭크 3 × 50초 (한쪽)"},
+{"id": "w-E-12-01-4", "cat": "운동", "title": "유산소·복부", "from": "2027-12-01", "to": "2027-12-26", "days": [4], "note": "순환 유산소 30분, 4동작 반복, 사이 20초 휴식\n제자리 무릎 들기 40초\n케틀벨 스윙 40초\n슬로우 버피 40초\n섀도복싱 40초\n플랭크 4 × 60초\n사이드 플랭크 3 × 50초 (한쪽)"},
+{"id": "w-end", "cat": "운동", "title": "가벼운 전신 30분", "from": "2027-12-27", "to": "2027-12-31", "days": [1, 3, 5], "note": "푸시업 2 × 12\n고블릿 스쿼트 2 × 15\n밴드 로우 2 × 15"},
+{"id": "w-sat-01-04", "cat": "운동", "title": "걷기 40분", "from": "2027-01-04", "to": "2027-01-31", "days": [6]},
+{"id": "w-sat-02-14", "cat": "운동", "title": "걷기 40분", "from": "2027-02-14", "to": "2027-02-28", "days": [6]},
+{"id": "w-sat-03-01", "cat": "운동", "title": "러닝 20~25분", "from": "2027-03-01", "to": "2027-03-31", "days": [6]},
+{"id": "w-sat-04-01", "cat": "운동", "title": "러닝 25분", "from": "2027-04-01", "to": "2027-04-16", "days": [6]},
+{"id": "w-sat-04-19", "cat": "운동", "title": "러닝 25분", "from": "2027-04-19", "to": "2027-04-30", "days": [6]},
+{"id": "w-sat-05-06", "cat": "운동", "title": "러닝 30분", "from": "2027-05-06", "to": "2027-05-31", "days": [6]},
+{"id": "w-sat-06-01", "cat": "운동", "title": "러닝 30분", "from": "2027-06-01", "to": "2027-06-30", "days": [6]},
+{"id": "w-sat-07-01", "cat": "운동", "title": "러닝 35분", "from": "2027-07-01", "to": "2027-07-23", "days": [6]},
+{"id": "w-sat-08-15", "cat": "운동", "title": "러닝 30분", "from": "2027-08-15", "to": "2027-08-31", "days": [6]},
+{"id": "w-sat-09-01", "cat": "운동", "title": "러닝 30분", "from": "2027-09-01", "to": "2027-09-30", "days": [6]},
+{"id": "w-sat-10-01", "cat": "운동", "title": "러닝 30분", "from": "2027-10-01", "to": "2027-10-31", "days": [6]},
+{"id": "w-sat-11-01", "cat": "운동", "title": "걷기 50분", "from": "2027-11-01", "to": "2027-11-30", "days": [6]},
+{"id": "w-sat-12-01", "cat": "운동", "title": "걷기 50분", "from": "2027-12-01", "to": "2027-12-31", "days": [6]},
+{"id": "wk-01", "cat": "운동", "title": "이번 주 기준: 1/1~3은 장보기와 매트, 의자 준비. 운동별로 몇 회 되는지 기록. 인바디 재측정", "from": "2027-01-04", "to": "2027-01-10", "quiet": true},
+{"id": "wk-02", "cat": "운동", "title": "이번 주 쌓기: 세트마다 +1회", "from": "2027-01-11", "to": "2027-01-17", "quiet": true},
+{"id": "wk-03", "cat": "운동", "title": "이번 주 쌓기: 횟수 상한을 채운 운동은 3초 내리기로. 1/18~21 필기 접수", "from": "2027-01-18", "to": "2027-01-24", "quiet": true},
+{"id": "wk-04", "cat": "운동", "title": "이번 주 쌓기: 5회 출석이 목표. 하루 빠지면 금요일 운동을 생략", "from": "2027-01-25", "to": "2027-01-31", "quiet": true},
+{"id": "wk-05", "cat": "운동", "title": "이번 주 회복: 세트 절반. 주말은 설 연휴 이동과 걷기", "from": "2027-02-01", "to": "2027-02-07", "quiet": true},
+{"id": "wk-06", "cat": "운동", "title": "이번 주 시험: 2/9까지 연휴. 월, 화, 수 전신으로 3회 각 30분. 2/12부터 필기 기간", "from": "2027-02-08", "to": "2027-02-14", "quiet": true},
+{"id": "wk-07", "cat": "운동", "title": "이번 주 시험: 월 상체, 화 하체, 수 등, 각 앞의 두 운동만. 시험 전날은 휴식", "from": "2027-02-15", "to": "2027-02-21", "quiet": true},
+{"id": "wk-08", "cat": "운동", "title": "이번 주 시험: 필기를 마쳤으면 5일 복귀, 아니면 지난주와 동일", "from": "2027-02-22", "to": "2027-02-28", "quiet": true},
+{"id": "wk-09", "cat": "운동", "title": "이번 주 기준: 새 표로 교체. 세트가 늘어난 만큼 밴드 강도는 그대로", "from": "2027-03-01", "to": "2027-03-07", "quiet": true},
+{"id": "wk-10", "cat": "운동", "title": "이번 주 쌓기: 세트마다 +1회. 주말 러닝 시작", "from": "2027-03-08", "to": "2027-03-14", "quiet": true},
+{"id": "wk-11", "cat": "운동", "title": "이번 주 쌓기: 첫 운동을 한 단계 어렵게", "from": "2027-03-15", "to": "2027-03-21", "quiet": true},
+{"id": "wk-12", "cat": "운동", "title": "이번 주 쌓기: 이달 가장 많은 양. 3/22~25 실기 접수", "from": "2027-03-22", "to": "2027-03-28", "quiet": true},
+{"id": "wk-13", "cat": "운동", "title": "이번 주 회복: 세트 절반. 허리둘레를 1월과 비교", "from": "2027-03-29", "to": "2027-04-04", "quiet": true},
+{"id": "wk-14", "cat": "운동", "title": "이번 주 쌓기: 3월 넷째 주 횟수에서 다시 시작, +1회", "from": "2027-04-05", "to": "2027-04-11", "quiet": true},
+{"id": "wk-15", "cat": "운동", "title": "이번 주 시험: 4/18 실기. 월, 화, 수만 하고 목요일부터 산책", "from": "2027-04-12", "to": "2027-04-18", "quiet": true},
+{"id": "wk-16", "cat": "운동", "title": "이번 주 쌓기: 5일 복귀. 시험으로 밀린 잠부터 보충", "from": "2027-04-19", "to": "2027-04-25", "quiet": true},
+{"id": "wk-17", "cat": "운동", "title": "이번 주 회복: 세트 절반으로 여행 준비. 5/1 말레이시아 출발", "from": "2027-04-26", "to": "2027-05-02", "quiet": true},
+{"id": "wk-18", "cat": "운동", "title": "이번 주 여행: 5/5 귀국. 매일 수영 또는 걷기 30분, 목, 금은 가벼운 전신", "from": "2027-05-03", "to": "2027-05-09", "quiet": true},
+{"id": "wk-19", "cat": "운동", "title": "이번 주 기준: 새 표로 교체. 어려운 동작의 자세부터. 클린 식단 주간", "from": "2027-05-10", "to": "2027-05-16", "quiet": true},
+{"id": "wk-20", "cat": "운동", "title": "이번 주 쌓기: 첫 운동만 한 단계 어렵게", "from": "2027-05-17", "to": "2027-05-23", "quiet": true},
+{"id": "wk-21", "cat": "운동", "title": "이번 주 쌓기: 첫 운동 마지막 세트에서 +1회", "from": "2027-05-24", "to": "2027-05-30", "quiet": true},
+{"id": "wk-22", "cat": "운동", "title": "이번 주 회복: 세트 절반. 인바디로 근육량 확인", "from": "2027-05-31", "to": "2027-06-06", "quiet": true},
+{"id": "wk-23", "cat": "운동", "title": "이번 주 쌓기: 5월 넷째 주 횟수에서 +1회", "from": "2027-06-07", "to": "2027-06-13", "quiet": true},
+{"id": "wk-24", "cat": "운동", "title": "이번 주 쌓기: 유산소 40분으로 늘리기", "from": "2027-06-14", "to": "2027-06-20", "quiet": true},
+{"id": "wk-25", "cat": "운동", "title": "이번 주 쌓기: 횟수 유지가 목표. 2회 이상 떨어지면 +150kcal", "from": "2027-06-21", "to": "2027-06-27", "quiet": true},
+{"id": "wk-26", "cat": "운동", "title": "이번 주 회복: 세트 절반. 상반기 사진과 허리둘레 비교", "from": "2027-06-28", "to": "2027-07-04", "quiet": true},
+{"id": "wk-27", "cat": "운동", "title": "이번 주 쌓기: 89.6kg 안팎 확인. 2회 실기를 보면 7/10 전 2일 휴식", "from": "2027-07-05", "to": "2027-07-11", "quiet": true},
+{"id": "wk-28", "cat": "운동", "title": "이번 주 쌓기: 상반기 최고 기록 도전. 푸시업과 불가리안 스플릿 스쿼트 최대 횟수 측정", "from": "2027-07-12", "to": "2027-07-18", "quiet": true},
+{"id": "wk-29", "cat": "운동", "title": "이번 주 회복: 월~목 세트 절반. 7/24 제주 출발, 89.2kg 안팎 확인", "from": "2027-07-19", "to": "2027-07-25", "quiet": true},
+{"id": "wk-30", "cat": "운동", "title": "이번 주 제주: 러닝 3회(각 30분) + 맨몸 전신 2회", "from": "2027-07-26", "to": "2027-08-01", "quiet": true},
+{"id": "wk-31", "cat": "운동", "title": "이번 주 제주: 러닝 3회(한 번은 45분) + 맨몸 전신 2회", "from": "2027-08-02", "to": "2027-08-08", "quiet": true},
+{"id": "wk-32", "cat": "운동", "title": "이번 주 제주: 러닝 3회 + 맨몸 전신 2회. 8/14 복귀", "from": "2027-08-09", "to": "2027-08-15", "quiet": true},
+{"id": "wk-33", "cat": "운동", "title": "이번 주 기준: 새 표로 시작. 7월 횟수의 80%로", "from": "2027-08-16", "to": "2027-08-22", "quiet": true},
+{"id": "wk-34", "cat": "운동", "title": "이번 주 쌓기: 7월 횟수의 90%까지", "from": "2027-08-23", "to": "2027-08-29", "quiet": true},
+{"id": "wk-35", "cat": "운동", "title": "이번 주 쌓기: 7월 횟수 회복. 하루 칼로리 점검", "from": "2027-08-30", "to": "2027-09-05", "quiet": true},
+{"id": "wk-36", "cat": "운동", "title": "이번 주 쌓기: 세트마다 +1회", "from": "2027-09-06", "to": "2027-09-12", "quiet": true},
+{"id": "wk-37", "cat": "운동", "title": "이번 주 명절: 추석 9/14~16. 월, 금 2회만, 연휴에는 가족과 걷기", "from": "2027-09-13", "to": "2027-09-19", "quiet": true},
+{"id": "wk-38", "cat": "운동", "title": "이번 주 쌓기: 5일 복귀, 첫 운동을 한 단계 어렵게", "from": "2027-09-20", "to": "2027-09-26", "quiet": true},
+{"id": "wk-39", "cat": "운동", "title": "이번 주 회복: 세트 절반. 유지 칼로리 확정", "from": "2027-09-27", "to": "2027-10-03", "quiet": true},
+{"id": "wk-40", "cat": "운동", "title": "이번 주 기준: 새 표로 교체. 늘어난 세트에 적응", "from": "2027-10-04", "to": "2027-10-10", "quiet": true},
+{"id": "wk-41", "cat": "운동", "title": "이번 주 쌓기: 세트마다 +1회", "from": "2027-10-11", "to": "2027-10-17", "quiet": true},
+{"id": "wk-42", "cat": "운동", "title": "이번 주 쌓기: 첫 운동을 한 단계 어렵게", "from": "2027-10-18", "to": "2027-10-24", "quiet": true},
+{"id": "wk-43", "cat": "운동", "title": "이번 주 쌓기: 마지막 세트는 여유 0~1회까지", "from": "2027-10-25", "to": "2027-10-31", "quiet": true},
+{"id": "wk-44", "cat": "운동", "title": "이번 주 회복: 세트 절반. 인바디 측정", "from": "2027-11-01", "to": "2027-11-07", "quiet": true},
+{"id": "wk-45", "cat": "운동", "title": "이번 주 쌓기: 10월 넷째 주 횟수로 다시 시작", "from": "2027-11-08", "to": "2027-11-14", "quiet": true},
+{"id": "wk-46", "cat": "운동", "title": "이번 주 쌓기: 세트마다 +1회", "from": "2027-11-15", "to": "2027-11-21", "quiet": true},
+{"id": "wk-47", "cat": "운동", "title": "이번 주 쌓기: 첫 운동을 한 단계 어렵게", "from": "2027-11-22", "to": "2027-11-28", "quiet": true},
+{"id": "wk-48", "cat": "운동", "title": "이번 주 쌓기: 하반기 가장 많은 양. 피로하면 금요일 세트 축소", "from": "2027-11-29", "to": "2027-12-05", "quiet": true},
+{"id": "wk-49", "cat": "운동", "title": "이번 주 회복: 세트 절반. 어깨와 팔꿈치 상태 점검", "from": "2027-12-06", "to": "2027-12-12", "quiet": true},
+{"id": "wk-50", "cat": "운동", "title": "이번 주 쌓기: 11월 횟수 유지, 모임 다음 날은 걷기로 대체 가능", "from": "2027-12-13", "to": "2027-12-19", "quiet": true},
+{"id": "wk-51", "cat": "운동", "title": "이번 주 점검: 최대 횟수 재측정: 푸시업, 불가리안 스플릿 스쿼트, 플랭크. 7월과 비교", "from": "2027-12-20", "to": "2027-12-26", "quiet": true},
+{"id": "wk-52", "cat": "운동", "title": "이번 주 회복: 가벼운 운동 3회. 1/1에 최종 인바디", "from": "2027-12-27", "to": "2027-12-31", "quiet": true},
+{"id": "d-w1-0", "cat": "식단", "title": "저녁 닭가슴살 배추전골 + 두부 반 모", "from": "2027-01-01", "to": "2027-02-05", "days": [1], "note": "고기나 생선은 180~200g"},
+{"id": "d-w1-1", "cat": "식단", "title": "저녁 고등어구이 + 시금치나물 + 무생채", "from": "2027-01-01", "to": "2027-02-05", "days": [2], "note": "고기나 생선은 180~200g"},
+{"id": "d-w1-2", "cat": "식단", "title": "저녁 돼지 안심 김치찌개(국물 적게) + 달걀찜", "from": "2027-01-01", "to": "2027-02-05", "days": [3], "note": "고기나 생선은 180~200g"},
+{"id": "d-w1-3", "cat": "식단", "title": "저녁 소고기 뭇국 + 두부구이 + 나물", "from": "2027-01-01", "to": "2027-02-05", "days": [4], "note": "고기나 생선은 180~200g"},
+{"id": "d-w1-4", "cat": "식단", "title": "저녁 대구탕 + 달걀말이 2조각", "from": "2027-01-01", "to": "2027-02-05", "days": [5], "note": "고기나 생선은 180~200g"},
+{"id": "d-w1-5", "cat": "식단", "title": "저녁 돼지 앞다리 수육 150g + 쌈채소", "from": "2027-01-01", "to": "2027-02-05", "days": [6], "note": "고기나 생선은 180~200g"},
+{"id": "d-w1-6", "cat": "식단", "title": "저녁 굴 두부찌개 + 버섯볶음", "from": "2027-01-01", "to": "2027-02-05", "days": [0], "note": "고기나 생선은 180~200g"},
+{"id": "d-w2-0", "cat": "식단", "title": "저녁 닭가슴살 배추전골 + 두부 반 모", "from": "2027-02-10", "to": "2027-02-28", "days": [1], "note": "고기나 생선은 180~200g"},
+{"id": "d-w2-1", "cat": "식단", "title": "저녁 고등어구이 + 시금치나물 + 무생채", "from": "2027-02-10", "to": "2027-02-28", "days": [2], "note": "고기나 생선은 180~200g"},
+{"id": "d-w2-2", "cat": "식단", "title": "저녁 돼지 안심 김치찌개(국물 적게) + 달걀찜", "from": "2027-02-10", "to": "2027-02-28", "days": [3], "note": "고기나 생선은 180~200g"},
+{"id": "d-w2-3", "cat": "식단", "title": "저녁 소고기 뭇국 + 두부구이 + 나물", "from": "2027-02-10", "to": "2027-02-28", "days": [4], "note": "고기나 생선은 180~200g"},
+{"id": "d-w2-4", "cat": "식단", "title": "저녁 대구탕 + 달걀말이 2조각", "from": "2027-02-10", "to": "2027-02-28", "days": [5], "note": "고기나 생선은 180~200g"},
+{"id": "d-w2-5", "cat": "식단", "title": "저녁 돼지 앞다리 수육 150g + 쌈채소", "from": "2027-02-10", "to": "2027-02-28", "days": [6], "note": "고기나 생선은 180~200g"},
+{"id": "d-w2-6", "cat": "식단", "title": "저녁 굴 두부찌개 + 버섯볶음", "from": "2027-02-10", "to": "2027-02-28", "days": [0], "note": "고기나 생선은 180~200g"},
+{"id": "d-s1-0", "cat": "식단", "title": "저녁 닭가슴살 채소볶음 + 달래무침", "from": "2027-03-01", "to": "2027-04-30", "days": [1], "note": "고기나 생선은 180~200g"},
+{"id": "d-s1-1", "cat": "식단", "title": "저녁 바지락 두부된장국 + 돼지 안심구이 120g", "from": "2027-03-01", "to": "2027-04-30", "days": [2], "note": "고기나 생선은 180~200g"},
+{"id": "d-s1-2", "cat": "식단", "title": "저녁 주꾸미볶음(양념 적게) + 콩나물 + 달걀", "from": "2027-03-01", "to": "2027-04-30", "days": [3], "note": "고기나 생선은 180~200g"},
+{"id": "d-s1-3", "cat": "식단", "title": "저녁 연어구이 150g + 샐러드", "from": "2027-03-01", "to": "2027-04-30", "days": [4], "note": "고기나 생선은 180~200g"},
+{"id": "d-s1-4", "cat": "식단", "title": "저녁 소불고기 150g + 미나리, 쌈채소", "from": "2027-03-01", "to": "2027-04-30", "days": [5], "note": "고기나 생선은 180~200g"},
+{"id": "d-s1-5", "cat": "식단", "title": "저녁 두부스테이크 + 새우볶음 + 참나물", "from": "2027-03-01", "to": "2027-04-30", "days": [6], "note": "고기나 생선은 180~200g"},
+{"id": "d-s1-6", "cat": "식단", "title": "저녁 가족 메뉴 자유. 고기나 생선 150g만 지키기", "from": "2027-03-01", "to": "2027-04-30", "days": [0], "note": "고기나 생선은 180~200g"},
+{"id": "d-s2-0", "cat": "식단", "title": "저녁 닭가슴살 채소볶음 + 달래무침", "from": "2027-05-06", "to": "2027-05-31", "days": [1], "note": "고기나 생선은 180~200g"},
+{"id": "d-s2-1", "cat": "식단", "title": "저녁 바지락 두부된장국 + 돼지 안심구이 120g", "from": "2027-05-06", "to": "2027-05-31", "days": [2], "note": "고기나 생선은 180~200g"},
+{"id": "d-s2-2", "cat": "식단", "title": "저녁 주꾸미볶음(양념 적게) + 콩나물 + 달걀", "from": "2027-05-06", "to": "2027-05-31", "days": [3], "note": "고기나 생선은 180~200g"},
+{"id": "d-s2-3", "cat": "식단", "title": "저녁 연어구이 150g + 샐러드", "from": "2027-05-06", "to": "2027-05-31", "days": [4], "note": "고기나 생선은 180~200g"},
+{"id": "d-s2-4", "cat": "식단", "title": "저녁 소불고기 150g + 미나리, 쌈채소", "from": "2027-05-06", "to": "2027-05-31", "days": [5], "note": "고기나 생선은 180~200g"},
+{"id": "d-s2-5", "cat": "식단", "title": "저녁 두부스테이크 + 새우볶음 + 참나물", "from": "2027-05-06", "to": "2027-05-31", "days": [6], "note": "고기나 생선은 180~200g"},
+{"id": "d-s2-6", "cat": "식단", "title": "저녁 가족 메뉴 자유. 고기나 생선 150g만 지키기", "from": "2027-05-06", "to": "2027-05-31", "days": [0], "note": "고기나 생선은 180~200g"},
+{"id": "d-u1-0", "cat": "식단", "title": "저녁 닭가슴살 냉채 + 두부 반 모", "from": "2027-06-01", "to": "2027-07-23", "days": [1], "note": "고기나 생선은 180~200g"},
+{"id": "d-u1-1", "cat": "식단", "title": "저녁 오징어 데침 + 오이무침 + 달걀 2개", "from": "2027-06-01", "to": "2027-07-23", "days": [2], "note": "고기나 생선은 180~200g"},
+{"id": "d-u1-2", "cat": "식단", "title": "저녁 소고기 가지볶음 + 토마토 샐러드", "from": "2027-06-01", "to": "2027-07-23", "days": [3], "note": "고기나 생선은 180~200g"},
+{"id": "d-u1-3", "cat": "식단", "title": "저녁 갈치구이 + 호박나물 + 두부", "from": "2027-06-01", "to": "2027-07-23", "days": [4], "note": "고기나 생선은 180~200g"},
+{"id": "d-u1-4", "cat": "식단", "title": "저녁 초계국수(면 반, 닭 150g)", "from": "2027-06-01", "to": "2027-07-23", "days": [5], "note": "고기나 생선은 180~200g"},
+{"id": "d-u1-5", "cat": "식단", "title": "저녁 삼계탕 반 마리(껍질 제외) + 오이", "from": "2027-06-01", "to": "2027-07-23", "days": [6], "note": "고기나 생선은 180~200g"},
+{"id": "d-u1-6", "cat": "식단", "title": "저녁 목살구이 150g + 쌈채소 + 버섯", "from": "2027-06-01", "to": "2027-07-23", "days": [0], "note": "고기나 생선은 180~200g"},
+{"id": "d-u2-0", "cat": "식단", "title": "저녁 닭가슴살 냉채 + 두부 반 모", "from": "2027-08-15", "to": "2027-08-31", "days": [1], "note": "고기나 생선은 180~200g"},
+{"id": "d-u2-1", "cat": "식단", "title": "저녁 오징어 데침 + 오이무침 + 달걀 2개", "from": "2027-08-15", "to": "2027-08-31", "days": [2], "note": "고기나 생선은 180~200g"},
+{"id": "d-u2-2", "cat": "식단", "title": "저녁 소고기 가지볶음 + 토마토 샐러드", "from": "2027-08-15", "to": "2027-08-31", "days": [3], "note": "고기나 생선은 180~200g"},
+{"id": "d-u2-3", "cat": "식단", "title": "저녁 갈치구이 + 호박나물 + 두부", "from": "2027-08-15", "to": "2027-08-31", "days": [4], "note": "고기나 생선은 180~200g"},
+{"id": "d-u2-4", "cat": "식단", "title": "저녁 초계국수(면 반, 닭 150g)", "from": "2027-08-15", "to": "2027-08-31", "days": [5], "note": "고기나 생선은 180~200g"},
+{"id": "d-u2-5", "cat": "식단", "title": "저녁 삼계탕 반 마리(껍질 제외) + 오이", "from": "2027-08-15", "to": "2027-08-31", "days": [6], "note": "고기나 생선은 180~200g"},
+{"id": "d-u2-6", "cat": "식단", "title": "저녁 목살구이 150g + 쌈채소 + 버섯", "from": "2027-08-15", "to": "2027-08-31", "days": [0], "note": "고기나 생선은 180~200g"},
+{"id": "d-f1-0", "cat": "식단", "title": "저녁 닭갈비(떡 빼고 닭 180g) + 양배추", "from": "2027-09-01", "to": "2027-09-13", "days": [1], "note": "고기나 생선은 180~200g"},
+{"id": "d-f1-1", "cat": "식단", "title": "저녁 고등어조림 + 버섯나물", "from": "2027-09-01", "to": "2027-09-13", "days": [2], "note": "고기나 생선은 180~200g"},
+{"id": "d-f1-2", "cat": "식단", "title": "저녁 소고기 버섯전골 + 두부", "from": "2027-09-01", "to": "2027-09-13", "days": [3], "note": "고기나 생선은 180~200g"},
+{"id": "d-f1-3", "cat": "식단", "title": "저녁 돼지 안심 카레 + 채소 듬뿍", "from": "2027-09-01", "to": "2027-09-13", "days": [4], "note": "고기나 생선은 180~200g"},
+{"id": "d-f1-4", "cat": "식단", "title": "저녁 대하 또는 새우구이 180g + 샐러드", "from": "2027-09-01", "to": "2027-09-13", "days": [5], "note": "고기나 생선은 180~200g"},
+{"id": "d-f1-5", "cat": "식단", "title": "저녁 소고기 부챗살 150g + 구운 채소", "from": "2027-09-01", "to": "2027-09-13", "days": [6], "note": "고기나 생선은 180~200g"},
+{"id": "d-f1-6", "cat": "식단", "title": "저녁 두부 버섯찌개 + 달걀찜", "from": "2027-09-01", "to": "2027-09-13", "days": [0], "note": "고기나 생선은 180~200g"},
+{"id": "d-f2-0", "cat": "식단", "title": "저녁 닭갈비(떡 빼고 닭 180g) + 양배추", "from": "2027-09-17", "to": "2027-11-30", "days": [1], "note": "고기나 생선은 180~200g"},
+{"id": "d-f2-1", "cat": "식단", "title": "저녁 고등어조림 + 버섯나물", "from": "2027-09-17", "to": "2027-11-30", "days": [2], "note": "고기나 생선은 180~200g"},
+{"id": "d-f2-2", "cat": "식단", "title": "저녁 소고기 버섯전골 + 두부", "from": "2027-09-17", "to": "2027-11-30", "days": [3], "note": "고기나 생선은 180~200g"},
+{"id": "d-f2-3", "cat": "식단", "title": "저녁 돼지 안심 카레 + 채소 듬뿍", "from": "2027-09-17", "to": "2027-11-30", "days": [4], "note": "고기나 생선은 180~200g"},
+{"id": "d-f2-4", "cat": "식단", "title": "저녁 대하 또는 새우구이 180g + 샐러드", "from": "2027-09-17", "to": "2027-11-30", "days": [5], "note": "고기나 생선은 180~200g"},
+{"id": "d-f2-5", "cat": "식단", "title": "저녁 소고기 부챗살 150g + 구운 채소", "from": "2027-09-17", "to": "2027-11-30", "days": [6], "note": "고기나 생선은 180~200g"},
+{"id": "d-f2-6", "cat": "식단", "title": "저녁 두부 버섯찌개 + 달걀찜", "from": "2027-09-17", "to": "2027-11-30", "days": [0], "note": "고기나 생선은 180~200g"},
+{"id": "d-w3-0", "cat": "식단", "title": "저녁 닭가슴살 배추전골 + 두부 반 모", "from": "2027-12-01", "to": "2027-12-31", "days": [1], "note": "고기나 생선은 180~200g"},
+{"id": "d-w3-1", "cat": "식단", "title": "저녁 고등어구이 + 시금치나물 + 무생채", "from": "2027-12-01", "to": "2027-12-31", "days": [2], "note": "고기나 생선은 180~200g"},
+{"id": "d-w3-2", "cat": "식단", "title": "저녁 돼지 안심 김치찌개(국물 적게) + 달걀찜", "from": "2027-12-01", "to": "2027-12-31", "days": [3], "note": "고기나 생선은 180~200g"},
+{"id": "d-w3-3", "cat": "식단", "title": "저녁 소고기 뭇국 + 두부구이 + 나물", "from": "2027-12-01", "to": "2027-12-31", "days": [4], "note": "고기나 생선은 180~200g"},
+{"id": "d-w3-4", "cat": "식단", "title": "저녁 대구탕 + 달걀말이 2조각", "from": "2027-12-01", "to": "2027-12-31", "days": [5], "note": "고기나 생선은 180~200g"},
+{"id": "d-w3-5", "cat": "식단", "title": "저녁 돼지 앞다리 수육 150g + 쌈채소", "from": "2027-12-01", "to": "2027-12-31", "days": [6], "note": "고기나 생선은 180~200g"},
+{"id": "d-w3-6", "cat": "식단", "title": "저녁 굴 두부찌개 + 버섯볶음", "from": "2027-12-01", "to": "2027-12-31", "days": [0], "note": "고기나 생선은 180~200g"},
+{"id": "d-seol", "cat": "식단", "title": "설: 떡 반, 고기와 달걀 두 배", "from": "2027-02-06", "to": "2027-02-09"},
+{"id": "d-chu", "cat": "식단", "title": "추석: 송편 4개, 전과 갈비찜 한 접시", "from": "2027-09-14", "to": "2027-09-16"},
+{"id": "d-my", "cat": "식단", "title": "아침 단백질 먼저, 하루 한 끼 자유식", "from": "2027-05-01", "to": "2027-05-05"},
+{"id": "d-jeju", "cat": "식단", "title": "아침 숙소식, 외식 하루 한 끼", "from": "2027-07-24", "to": "2027-08-14", "note": "하루 2,300kcal 안팎"},
+{"id": "k-1", "cat": "식단", "title": "하루 2,150kcal, 단백질 155g", "from": "2027-01-01", "to": "2027-01-31", "quiet": true, "note": "운동 전 50 / 아침 550 / 점심 800 / 저녁 750kcal\n점심과 저녁 밥 180g\n아침은 돌려 먹기: 쉐이크 + 달걀 2개 + 통밀빵 2장 + 과일 | 쉐이크 + 그릭요거트 200g + 바나나 1개 + 견과 15g | 쉐이크 + 달걀 2개 + 고구마 150g + 우유 한 컵"},
+{"id": "k-2", "cat": "식단", "title": "하루 2,150kcal, 단백질 155g", "from": "2027-02-01", "to": "2027-02-28", "quiet": true, "note": "운동 전 50 / 아침 550 / 점심 800 / 저녁 750kcal\n점심과 저녁 밥 180g\n아침은 돌려 먹기: 쉐이크 + 달걀 2개 + 통밀빵 2장 + 과일 | 쉐이크 + 그릭요거트 200g + 바나나 1개 + 견과 15g | 쉐이크 + 달걀 2개 + 고구마 150g + 우유 한 컵"},
+{"id": "k-3", "cat": "식단", "title": "하루 2,100kcal, 단백질 160g", "from": "2027-03-01", "to": "2027-03-31", "quiet": true, "note": "운동 전 50 / 아침 550 / 점심 750 / 저녁 750kcal\n점심과 저녁 밥 180g\n아침은 돌려 먹기: 쉐이크 + 달걀 2개 + 통밀빵 2장 + 과일 | 쉐이크 + 그릭요거트 200g + 바나나 1개 + 견과 15g | 쉐이크 + 달걀 2개 + 고구마 150g + 우유 한 컵"},
+{"id": "k-4", "cat": "식단", "title": "하루 2,100kcal, 단백질 160g", "from": "2027-04-01", "to": "2027-04-30", "quiet": true, "note": "운동 전 50 / 아침 550 / 점심 750 / 저녁 750kcal\n점심과 저녁 밥 180g\n아침은 돌려 먹기: 쉐이크 + 달걀 2개 + 통밀빵 2장 + 과일 | 쉐이크 + 그릭요거트 200g + 바나나 1개 + 견과 15g | 쉐이크 + 달걀 2개 + 고구마 150g + 우유 한 컵"},
+{"id": "k-5", "cat": "식단", "title": "하루 2,100kcal, 단백질 160g", "from": "2027-05-06", "to": "2027-05-31", "quiet": true, "note": "운동 전 50 / 아침 550 / 점심 750 / 저녁 750kcal\n점심과 저녁 밥 180g\n아침은 돌려 먹기: 쉐이크 + 달걀 2개 + 통밀빵 2장 + 과일 | 쉐이크 + 그릭요거트 200g + 바나나 1개 + 견과 15g | 쉐이크 + 달걀 2개 + 고구마 150g + 우유 한 컵"},
+{"id": "k-6", "cat": "식단", "title": "하루 2,050kcal, 단백질 165g", "from": "2027-06-01", "to": "2027-06-30", "quiet": true, "note": "운동 전 50 / 아침 550 / 점심 750 / 저녁 700kcal\n점심과 저녁 밥 160g\n아침은 돌려 먹기: 쉐이크 + 달걀 2개 + 통밀빵 2장 + 과일 | 쉐이크 + 그릭요거트 200g + 바나나 1개 + 견과 15g | 쉐이크 + 달걀 2개 + 고구마 150g + 우유 한 컵"},
+{"id": "k-7", "cat": "식단", "title": "하루 2,050kcal, 단백질 165g", "from": "2027-07-01", "to": "2027-07-23", "quiet": true, "note": "운동 전 50 / 아침 550 / 점심 750 / 저녁 700kcal\n점심과 저녁 밥 160g\n아침은 돌려 먹기: 쉐이크 + 달걀 2개 + 통밀빵 2장 + 과일 | 쉐이크 + 그릭요거트 200g + 바나나 1개 + 견과 15g | 쉐이크 + 달걀 2개 + 고구마 150g + 우유 한 컵"},
+{"id": "k-8", "cat": "식단", "title": "하루 2,300kcal, 단백질 160g", "from": "2027-08-15", "to": "2027-08-31", "quiet": true, "note": "운동 전 50 / 아침 600 / 점심 850 / 저녁 800kcal\n점심과 저녁 밥 210g\n아침은 돌려 먹기: 쉐이크 + 달걀 2개 + 통밀빵 2장 + 과일 | 쉐이크 + 그릭요거트 200g + 바나나 1개 + 견과 15g | 쉐이크 + 달걀 2개 + 고구마 150g + 우유 한 컵"},
+{"id": "k-9", "cat": "식단", "title": "하루 2,500kcal, 단백질 160g", "from": "2027-09-01", "to": "2027-09-30", "quiet": true, "note": "운동 전 50 / 아침 650 / 점심 900 / 저녁 900kcal\n점심과 저녁 밥 230g\n아침은 돌려 먹기: 쉐이크 + 달걀 2개 + 통밀빵 2장 + 과일 | 쉐이크 + 그릭요거트 200g + 바나나 1개 + 견과 15g | 쉐이크 + 달걀 2개 + 고구마 150g + 우유 한 컵"},
+{"id": "k-10", "cat": "식단", "title": "하루 2,600kcal, 단백질 165g", "from": "2027-10-01", "to": "2027-10-31", "quiet": true, "note": "운동 전 100 / 아침 700 / 점심 900 / 저녁 900kcal\n점심과 저녁 밥 250g\n아침은 돌려 먹기: 쉐이크 + 달걀 2개 + 통밀빵 2장 + 과일 | 쉐이크 + 그릭요거트 200g + 바나나 1개 + 견과 15g | 쉐이크 + 달걀 2개 + 고구마 150g + 우유 한 컵"},
+{"id": "k-11", "cat": "식단", "title": "하루 2,600kcal, 단백질 165g", "from": "2027-11-01", "to": "2027-11-30", "quiet": true, "note": "운동 전 100 / 아침 700 / 점심 900 / 저녁 900kcal\n점심과 저녁 밥 250g\n아침은 돌려 먹기: 쉐이크 + 달걀 2개 + 통밀빵 2장 + 과일 | 쉐이크 + 그릭요거트 200g + 바나나 1개 + 견과 15g | 쉐이크 + 달걀 2개 + 고구마 150g + 우유 한 컵"},
+{"id": "k-12", "cat": "식단", "title": "하루 2,500kcal, 단백질 160g", "from": "2027-12-01", "to": "2027-12-31", "quiet": true, "note": "운동 전 50 / 아침 650 / 점심 900 / 저녁 900kcal\n점심과 저녁 밥 230g\n아침은 돌려 먹기: 쉐이크 + 달걀 2개 + 통밀빵 2장 + 과일 | 쉐이크 + 그릭요거트 200g + 바나나 1개 + 견과 15g | 쉐이크 + 달걀 2개 + 고구마 150g + 우유 한 컵"},
+{"id": "body", "cat": "운동", "title": "허리둘레와 인바디 측정", "from": "2027-01-02", "to": "2027-01-02"},
+{"id": "body-2", "cat": "운동", "title": "허리둘레와 인바디 측정", "from": "2027-02-13", "to": "2027-02-13"},
+{"id": "body-3", "cat": "운동", "title": "허리둘레와 인바디 측정", "from": "2027-03-06", "to": "2027-03-06"},
+{"id": "body-4", "cat": "운동", "title": "허리둘레와 인바디 측정", "from": "2027-04-03", "to": "2027-04-03"},
+{"id": "body-5", "cat": "운동", "title": "허리둘레와 인바디 측정", "from": "2027-05-08", "to": "2027-05-08"},
+{"id": "body-6", "cat": "운동", "title": "허리둘레와 인바디 측정", "from": "2027-06-05", "to": "2027-06-05"},
+{"id": "body-7", "cat": "운동", "title": "허리둘레와 인바디 측정", "from": "2027-07-03", "to": "2027-07-03"},
+{"id": "body-8", "cat": "운동", "title": "허리둘레와 인바디 측정", "from": "2027-08-21", "to": "2027-08-21"},
+{"id": "body-9", "cat": "운동", "title": "허리둘레와 인바디 측정", "from": "2027-09-04", "to": "2027-09-04"},
+{"id": "body-10", "cat": "운동", "title": "허리둘레와 인바디 측정", "from": "2027-10-02", "to": "2027-10-02"},
+{"id": "body-11", "cat": "운동", "title": "허리둘레와 인바디 측정", "from": "2027-11-06", "to": "2027-11-06"},
+{"id": "body-12", "cat": "운동", "title": "허리둘레와 인바디 측정", "from": "2027-12-04", "to": "2027-12-04"},
+{"id": "e1", "cat": "공부", "title": "1회 필기 접수", "from": "2027-01-18", "to": "2027-01-21", "big": true, "note": "큐넷. 첫날 10시부터 마지막 날 18시까지로 안내됨"},
+{"id": "e2", "cat": "공부", "title": "1회 필기 기간", "from": "2027-02-12", "to": "2027-03-02", "big": true, "note": "접수 때 고른 날짜로 바꿔 주세요"},
+{"id": "e3", "cat": "공부", "title": "1회 필기 발표", "from": "2027-03-10", "to": "2027-03-10", "big": true},
+{"id": "e4", "cat": "공부", "title": "1회 실기 접수", "from": "2027-03-22", "to": "2027-03-25", "big": true},
+{"id": "e5", "cat": "공부", "title": "1회 실기 시험", "from": "2027-04-18", "to": "2027-04-18", "big": true},
+{"id": "e6", "cat": "공부", "title": "1회 최종 발표", "from": "2027-06-11", "to": "2027-06-11", "big": true},
+{"id": "e7", "cat": "공부", "title": "(필요 시) 2회 필기 접수", "from": "2027-04-12", "to": "2027-04-15", "big": true, "note": "1회 필기에 떨어진 경우만"},
+{"id": "e8", "cat": "공부", "title": "(필요 시) 2회 실기 접수", "from": "2027-06-15", "to": "2027-06-18", "big": true, "note": "1회 결과에 따라 필요할 때만"},
+{"id": "e9", "cat": "공부", "title": "(필요 시) 2회 실기 시험", "from": "2027-07-10", "to": "2027-07-10", "big": true, "note": "1회 결과에 따라 필요할 때만"},
+{"id": "st-01-01", "cat": "공부", "title": "기출문제집 준비", "from": "2027-01-01", "to": "2027-01-01", "note": "30분\n해설이 자세하고 KEC로 고쳐진 것 1권\n2019년 2회~2022년 2회가 들어 있는지 확인"},
+{"id": "st-01-02", "cat": "공부", "title": "응시자격 자가진단", "from": "2027-01-02", "to": "2027-01-02", "note": "30분\n큐넷에서 확인. 자격이 안 되면 접수하지 말고 일정 다시 짜기"},
+{"id": "st-01-03", "cat": "공부", "title": "공학용 계산기 익히기", "from": "2027-01-03", "to": "2027-01-03", "note": "1시간\n허용 기종인지 확인. 복소수, 분수, 각도 계산 연습"},
+{"id": "st-01-04", "cat": "공부", "title": "전력공학 기출 20문항", "from": "2027-01-04", "to": "2027-01-04", "note": "평일 21:00~22:00 (1시간)\n2022년 2회\n문제를 읽고 바로 답과 해설 보기. 외울 공식은 노트에 한 줄\n끝나기 전 5분은 어제 문제 다시 보기"},
+{"id": "st-01-05", "cat": "공부", "title": "설비기술기준 기출 20문항", "from": "2027-01-05", "to": "2027-01-05", "note": "평일 21:00~22:00 (1시간)\n2022년 2회\n문제를 읽고 바로 답과 해설 보기. 외울 공식은 노트에 한 줄\n끝나기 전 5분은 어제 문제 다시 보기"},
+{"id": "st-01-06", "cat": "공부", "title": "회로·제어 기출 20문항", "from": "2027-01-06", "to": "2027-01-06", "note": "평일 21:00~22:00 (1시간)\n2022년 2회\n문제를 읽고 바로 답과 해설 보기. 외울 공식은 노트에 한 줄\n끝나기 전 5분은 어제 문제 다시 보기"},
+{"id": "st-01-07", "cat": "공부", "title": "전기기기 기출 20문항", "from": "2027-01-07", "to": "2027-01-07", "note": "평일 21:00~22:00 (1시간)\n2022년 2회\n문제를 읽고 바로 답과 해설 보기. 외울 공식은 노트에 한 줄\n끝나기 전 5분은 어제 문제 다시 보기"},
+{"id": "st-01-08", "cat": "공부", "title": "전기자기학 기출 20문항", "from": "2027-01-08", "to": "2027-01-08", "note": "평일 21:00~22:00 (1시간)\n2022년 2회\n문제를 읽고 바로 답과 해설 보기. 외울 공식은 노트에 한 줄\n끝나기 전 5분은 어제 문제 다시 보기"},
+{"id": "st-01-09", "cat": "공부", "title": "전력공학, 설비기술기준, 회로·제어 기출", "from": "2027-01-09", "to": "2027-01-09", "note": "토요일 3시간\n2022년 1회, 과목마다 20문항씩 1시간"},
+{"id": "st-01-10", "cat": "공부", "title": "전기기기, 전기자기학 기출", "from": "2027-01-10", "to": "2027-01-10", "note": "일요일 2시간\n2022년 1회, 과목마다 20문항씩 1시간"},
+{"id": "st-01-11", "cat": "공부", "title": "전력공학 기출 20문항", "from": "2027-01-11", "to": "2027-01-11", "note": "평일 21:00~22:00 (1시간)\n2021년 3회\n문제를 읽고 바로 답과 해설 보기. 외울 공식은 노트에 한 줄\n끝나기 전 5분은 어제 문제 다시 보기"},
+{"id": "st-01-12", "cat": "공부", "title": "설비기술기준 기출 20문항", "from": "2027-01-12", "to": "2027-01-12", "note": "평일 21:00~22:00 (1시간)\n2021년 3회\n문제를 읽고 바로 답과 해설 보기. 외울 공식은 노트에 한 줄\n끝나기 전 5분은 어제 문제 다시 보기"},
+{"id": "st-01-13", "cat": "공부", "title": "회로·제어 기출 20문항", "from": "2027-01-13", "to": "2027-01-13", "note": "평일 21:00~22:00 (1시간)\n2021년 3회\n문제를 읽고 바로 답과 해설 보기. 외울 공식은 노트에 한 줄\n끝나기 전 5분은 어제 문제 다시 보기"},
+{"id": "st-01-14", "cat": "공부", "title": "전기기기 기출 20문항", "from": "2027-01-14", "to": "2027-01-14", "note": "평일 21:00~22:00 (1시간)\n2021년 3회\n문제를 읽고 바로 답과 해설 보기. 외울 공식은 노트에 한 줄\n끝나기 전 5분은 어제 문제 다시 보기"},
+{"id": "st-01-15", "cat": "공부", "title": "전기자기학 기출 20문항", "from": "2027-01-15", "to": "2027-01-15", "note": "평일 21:00~22:00 (1시간)\n2021년 3회\n문제를 읽고 바로 답과 해설 보기. 외울 공식은 노트에 한 줄\n끝나기 전 5분은 어제 문제 다시 보기"},
+{"id": "st-01-16", "cat": "공부", "title": "전력공학, 설비기술기준, 회로·제어 기출", "from": "2027-01-16", "to": "2027-01-16", "note": "토요일 3시간\n2021년 2회, 과목마다 20문항씩 1시간"},
+{"id": "st-01-17", "cat": "공부", "title": "전기기기, 전기자기학 기출", "from": "2027-01-17", "to": "2027-01-17", "note": "일요일 2시간\n2021년 2회, 과목마다 20문항씩 1시간"},
+{"id": "st-01-18", "cat": "공부", "title": "전력공학 기출 20문항", "from": "2027-01-18", "to": "2027-01-18", "note": "평일 21:00~22:00 (1시간)\n2021년 1회\n문제를 읽고 바로 답과 해설 보기. 외울 공식은 노트에 한 줄\n끝나기 전 5분은 어제 문제 다시 보기"},
+{"id": "st-01-19", "cat": "공부", "title": "설비기술기준 기출 20문항", "from": "2027-01-19", "to": "2027-01-19", "note": "평일 21:00~22:00 (1시간)\n2021년 1회\n문제를 읽고 바로 답과 해설 보기. 외울 공식은 노트에 한 줄\n끝나기 전 5분은 어제 문제 다시 보기"},
+{"id": "st-01-20", "cat": "공부", "title": "회로·제어 기출 20문항", "from": "2027-01-20", "to": "2027-01-20", "note": "평일 21:00~22:00 (1시간)\n2021년 1회\n문제를 읽고 바로 답과 해설 보기. 외울 공식은 노트에 한 줄\n끝나기 전 5분은 어제 문제 다시 보기"},
+{"id": "st-01-21", "cat": "공부", "title": "전기기기 기출 20문항", "from": "2027-01-21", "to": "2027-01-21", "note": "평일 21:00~22:00 (1시간)\n2021년 1회\n문제를 읽고 바로 답과 해설 보기. 외울 공식은 노트에 한 줄\n끝나기 전 5분은 어제 문제 다시 보기"},
+{"id": "st-01-22", "cat": "공부", "title": "전기자기학 기출 20문항", "from": "2027-01-22", "to": "2027-01-22", "note": "평일 21:00~22:00 (1시간)\n2021년 1회\n문제를 읽고 바로 답과 해설 보기. 외울 공식은 노트에 한 줄\n끝나기 전 5분은 어제 문제 다시 보기"},
+{"id": "st-01-23", "cat": "공부", "title": "전력공학, 설비기술기준, 회로·제어 기출", "from": "2027-01-23", "to": "2027-01-23", "note": "토요일 3시간\n2020년 4회, 과목마다 20문항씩 1시간"},
+{"id": "st-01-24", "cat": "공부", "title": "전기기기, 전기자기학 기출", "from": "2027-01-24", "to": "2027-01-24", "note": "일요일 2시간\n2020년 4회, 과목마다 20문항씩 1시간"},
+{"id": "st-01-25", "cat": "공부", "title": "전력공학 기출 20문항", "from": "2027-01-25", "to": "2027-01-25", "note": "평일 21:00~22:00 (1시간)\n2020년 3회\n문제를 읽고 바로 답과 해설 보기. 외울 공식은 노트에 한 줄\n끝나기 전 5분은 어제 문제 다시 보기"},
+{"id": "st-01-26", "cat": "공부", "title": "설비기술기준 기출 20문항", "from": "2027-01-26", "to": "2027-01-26", "note": "평일 21:00~22:00 (1시간)\n2020년 3회\n문제를 읽고 바로 답과 해설 보기. 외울 공식은 노트에 한 줄\n끝나기 전 5분은 어제 문제 다시 보기"},
+{"id": "st-01-27", "cat": "공부", "title": "회로·제어 기출 20문항", "from": "2027-01-27", "to": "2027-01-27", "note": "평일 21:00~22:00 (1시간)\n2020년 3회\n문제를 읽고 바로 답과 해설 보기. 외울 공식은 노트에 한 줄\n끝나기 전 5분은 어제 문제 다시 보기"},
+{"id": "st-01-28", "cat": "공부", "title": "전기기기 기출 20문항", "from": "2027-01-28", "to": "2027-01-28", "note": "평일 21:00~22:00 (1시간)\n2020년 3회\n문제를 읽고 바로 답과 해설 보기. 외울 공식은 노트에 한 줄\n끝나기 전 5분은 어제 문제 다시 보기"},
+{"id": "st-01-29", "cat": "공부", "title": "전기자기학 기출 20문항", "from": "2027-01-29", "to": "2027-01-29", "note": "평일 21:00~22:00 (1시간)\n2020년 3회\n문제를 읽고 바로 답과 해설 보기. 외울 공식은 노트에 한 줄\n끝나기 전 5분은 어제 문제 다시 보기"},
+{"id": "st-01-30", "cat": "공부", "title": "전력공학, 설비기술기준, 회로·제어 기출", "from": "2027-01-30", "to": "2027-01-30", "note": "토요일 3시간\n2020년 1·2회, 과목마다 20문항씩 1시간"},
+{"id": "st-01-31", "cat": "공부", "title": "전기기기, 전기자기학 기출", "from": "2027-01-31", "to": "2027-01-31", "note": "일요일 2시간\n2020년 1·2회, 과목마다 20문항씩 1시간"},
+{"id": "st-02-01", "cat": "공부", "title": "전력공학 기출 20문항", "from": "2027-02-01", "to": "2027-02-01", "note": "평일 21:00~22:00 (1시간)\n2019년 3회\n문제를 읽고 바로 답과 해설 보기. 외울 공식은 노트에 한 줄\n끝나기 전 5분은 어제 문제 다시 보기"},
+{"id": "st-02-02", "cat": "공부", "title": "설비기술기준 기출 20문항", "from": "2027-02-02", "to": "2027-02-02", "note": "평일 21:00~22:00 (1시간)\n2019년 3회\n문제를 읽고 바로 답과 해설 보기. 외울 공식은 노트에 한 줄\n끝나기 전 5분은 어제 문제 다시 보기"},
+{"id": "st-02-03", "cat": "공부", "title": "회로·제어 기출 20문항", "from": "2027-02-03", "to": "2027-02-03", "note": "평일 21:00~22:00 (1시간)\n2019년 3회\n문제를 읽고 바로 답과 해설 보기. 외울 공식은 노트에 한 줄\n끝나기 전 5분은 어제 문제 다시 보기"},
+{"id": "st-02-04", "cat": "공부", "title": "전기기기 기출 20문항", "from": "2027-02-04", "to": "2027-02-04", "note": "평일 21:00~22:00 (1시간)\n2019년 3회\n문제를 읽고 바로 답과 해설 보기. 외울 공식은 노트에 한 줄\n끝나기 전 5분은 어제 문제 다시 보기"},
+{"id": "st-02-05", "cat": "공부", "title": "전기자기학 기출 20문항", "from": "2027-02-05", "to": "2027-02-05", "note": "평일 21:00~22:00 (1시간)\n2019년 3회\n문제를 읽고 바로 답과 해설 보기. 외울 공식은 노트에 한 줄\n끝나기 전 5분은 어제 문제 다시 보기"},
+{"id": "st-02-08", "cat": "공부", "title": "전력공학, 설비기술기준, 회로·제어 기출", "from": "2027-02-08", "to": "2027-02-08", "note": "설 연휴 3시간\n2019년 2회, 과목마다 20문항씩 1시간"},
+{"id": "st-02-09", "cat": "공부", "title": "전기기기, 전기자기학 기출", "from": "2027-02-09", "to": "2027-02-09", "note": "대체휴일 2시간\n2019년 2회, 과목마다 20문항씩 1시간"},
+{"id": "st-02-10", "cat": "공부", "title": "회로·제어 오답 2회독", "from": "2027-02-10", "to": "2027-02-10", "note": "평일 21:00~22:00 (1시간)\n10회분에서 표시한 문제만. 답을 가리고 풀기"},
+{"id": "st-02-11", "cat": "공부", "title": "전기기기 오답 2회독", "from": "2027-02-11", "to": "2027-02-11", "note": "평일 21:00~22:00 (1시간)\n10회분에서 표시한 문제만. 답을 가리고 풀기"},
+{"id": "st-02-12", "cat": "공부", "title": "전기자기학 오답 2회독", "from": "2027-02-12", "to": "2027-02-12", "note": "평일 21:00~22:00 (1시간)\n10회분에서 표시한 문제만. 답을 가리고 풀기"},
+{"id": "st-02-13", "cat": "공부", "title": "전력공학, 설비기술기준 오답 2회독", "from": "2027-02-13", "to": "2027-02-13", "note": "토요일 3시간\n10회분에서 표시한 문제만. 답을 가리고 풀기"},
+{"id": "st-02-14", "cat": "공부", "title": "실전 모의 1회", "from": "2027-02-14", "to": "2027-02-14", "note": "2시간 30분\n150분 재고 풀기. 안 풀어 본 회차나 큐넷 CBT 체험 형식으로"},
+{"id": "st-02-15", "cat": "공부", "title": "전력공학 오답 3회독", "from": "2027-02-15", "to": "2027-02-15", "note": "평일 21:00~22:00 (1시간)\n2회독에서도 틀린 문제만"},
+{"id": "st-02-16", "cat": "공부", "title": "설비기술기준 오답 3회독", "from": "2027-02-16", "to": "2027-02-16", "note": "평일 21:00~22:00 (1시간)\n2회독에서도 틀린 문제만"},
+{"id": "st-02-17", "cat": "공부", "title": "회로·제어 오답 3회독", "from": "2027-02-17", "to": "2027-02-17", "note": "평일 21:00~22:00 (1시간)\n2회독에서도 틀린 문제만"},
+{"id": "st-02-18", "cat": "공부", "title": "전기기기 오답 3회독", "from": "2027-02-18", "to": "2027-02-18", "note": "평일 21:00~22:00 (1시간)\n2회독에서도 틀린 문제만"},
+{"id": "st-02-19", "cat": "공부", "title": "전기자기학 오답 3회독", "from": "2027-02-19", "to": "2027-02-19", "note": "평일 21:00~22:00 (1시간)\n2회독에서도 틀린 문제만"},
+{"id": "st-02-20", "cat": "공부", "title": "실전 모의 2회", "from": "2027-02-20", "to": "2027-02-20", "note": "3시간\n150분 재고 풀기\n기준: 평균 65점, 모든 과목 50점 이상"},
+{"id": "st-02-21", "cat": "공부", "title": "모의 1~2회 오답", "from": "2027-02-21", "to": "2027-02-21", "note": "일요일 2시간\n점수가 가장 낮은 두 과목 먼저"},
+{"id": "st-02-22", "cat": "공부", "title": "가장 약한 과목 오답", "from": "2027-02-22", "to": "2027-02-22", "note": "평일 21:00~22:00 (1시간)"},
+{"id": "st-02-23", "cat": "공부", "title": "두 번째로 약한 과목 오답", "from": "2027-02-23", "to": "2027-02-23", "note": "평일 21:00~22:00 (1시간)"},
+{"id": "st-02-24", "cat": "공부", "title": "설비기술기준 암기", "from": "2027-02-24", "to": "2027-02-24", "note": "평일 21:00~22:00 (1시간)\n숫자가 나오는 문제만"},
+{"id": "st-02-25", "cat": "공부", "title": "공식 노트 전체 보기", "from": "2027-02-25", "to": "2027-02-25", "note": "평일 21:00~22:00 (1시간)"},
+{"id": "st-02-26", "cat": "공부", "title": "오답 노트만 가볍게", "from": "2027-02-26", "to": "2027-02-26", "note": "30분\n신분증, 계산기 준비. 22시 취침"},
+{"id": "st-exam", "cat": "공부", "title": "1회 필기 응시 목표일", "from": "2027-02-27", "to": "2027-02-27", "big": true, "note": "가정한 날짜. 접수에서 고른 날로 바꿔 주세요\n합격: 과목당 40점 이상, 평균 60점 이상"},
+{"id": "st-03-01", "cat": "공부", "title": "실기 기출 1회분: 앞 1/3", "from": "2027-03-01", "to": "2027-03-01", "note": "평일 21:00~22:00 (1시간)\n최근 회차부터 번호를 매긴 10회분 중\n해설을 보며 풀이 과정을 손으로 따라 쓰기\n필기 결과가 합격권일 때 시작"},
+{"id": "st-03-02", "cat": "공부", "title": "실기 기출 1회분: 중간 1/3", "from": "2027-03-02", "to": "2027-03-02", "note": "평일 21:00~22:00 (1시간)\n최근 회차부터 번호를 매긴 10회분 중\n해설을 보며 풀이 과정을 손으로 따라 쓰기"},
+{"id": "st-03-03", "cat": "공부", "title": "실기 기출 1회분: 뒤 1/3", "from": "2027-03-03", "to": "2027-03-03", "note": "평일 21:00~22:00 (1시간)\n최근 회차부터 번호를 매긴 10회분 중\n해설을 보며 풀이 과정을 손으로 따라 쓰기"},
+{"id": "st-03-04", "cat": "공부", "title": "실기 1회분 다시 풀기", "from": "2027-03-04", "to": "2027-03-04", "note": "평일 21:00~22:00 (1시간)\n답을 가리고 계산 문제만"},
+{"id": "st-03-05", "cat": "공부", "title": "실기 단답 암기", "from": "2027-03-05", "to": "2027-03-05", "note": "평일 21:00~22:00 (1시간)\n1회분까지 나온 용어와 목적"},
+{"id": "st-03-06", "cat": "공부", "title": "실기 기출 2회분", "from": "2027-03-06", "to": "2027-03-06", "note": "토요일 3시간\n최근 회차부터 번호를 매긴 10회분 중\n해설을 보며 풀이 과정을 손으로 따라 쓰기"},
+{"id": "st-03-07", "cat": "공부", "title": "실기 1~2회분 다시 풀기", "from": "2027-03-07", "to": "2027-03-07", "note": "일요일 2시간\n답을 가리고 전체"},
+{"id": "st-03-08", "cat": "공부", "title": "실기 기출 3회분: 앞 1/3", "from": "2027-03-08", "to": "2027-03-08", "note": "평일 21:00~22:00 (1시간)\n최근 회차부터 번호를 매긴 10회분 중\n해설을 보며 풀이 과정을 손으로 따라 쓰기"},
+{"id": "st-03-09", "cat": "공부", "title": "실기 기출 3회분: 중간 1/3", "from": "2027-03-09", "to": "2027-03-09", "note": "평일 21:00~22:00 (1시간)\n최근 회차부터 번호를 매긴 10회분 중\n해설을 보며 풀이 과정을 손으로 따라 쓰기"},
+{"id": "st-03-10", "cat": "공부", "title": "실기 기출 3회분: 뒤 1/3", "from": "2027-03-10", "to": "2027-03-10", "note": "평일 21:00~22:00 (1시간)\n최근 회차부터 번호를 매긴 10회분 중\n해설을 보며 풀이 과정을 손으로 따라 쓰기"},
+{"id": "st-03-11", "cat": "공부", "title": "실기 3회분 다시 풀기", "from": "2027-03-11", "to": "2027-03-11", "note": "평일 21:00~22:00 (1시간)\n답을 가리고 계산 문제만"},
+{"id": "st-03-12", "cat": "공부", "title": "실기 단답 암기", "from": "2027-03-12", "to": "2027-03-12", "note": "평일 21:00~22:00 (1시간)\n3회분까지 나온 용어와 목적"},
+{"id": "st-03-13", "cat": "공부", "title": "실기 기출 4회분", "from": "2027-03-13", "to": "2027-03-13", "note": "토요일 3시간\n최근 회차부터 번호를 매긴 10회분 중\n해설을 보며 풀이 과정을 손으로 따라 쓰기"},
+{"id": "st-03-14", "cat": "공부", "title": "실기 3~4회분 다시 풀기", "from": "2027-03-14", "to": "2027-03-14", "note": "일요일 2시간\n답을 가리고 전체"},
+{"id": "st-03-15", "cat": "공부", "title": "실기 기출 5회분: 앞 1/3", "from": "2027-03-15", "to": "2027-03-15", "note": "평일 21:00~22:00 (1시간)\n최근 회차부터 번호를 매긴 10회분 중\n해설을 보며 풀이 과정을 손으로 따라 쓰기"},
+{"id": "st-03-16", "cat": "공부", "title": "실기 기출 5회분: 중간 1/3", "from": "2027-03-16", "to": "2027-03-16", "note": "평일 21:00~22:00 (1시간)\n최근 회차부터 번호를 매긴 10회분 중\n해설을 보며 풀이 과정을 손으로 따라 쓰기"},
+{"id": "st-03-17", "cat": "공부", "title": "실기 기출 5회분: 뒤 1/3", "from": "2027-03-17", "to": "2027-03-17", "note": "평일 21:00~22:00 (1시간)\n최근 회차부터 번호를 매긴 10회분 중\n해설을 보며 풀이 과정을 손으로 따라 쓰기"},
+{"id": "st-03-18", "cat": "공부", "title": "실기 5회분 다시 풀기", "from": "2027-03-18", "to": "2027-03-18", "note": "평일 21:00~22:00 (1시간)\n답을 가리고 계산 문제만"},
+{"id": "st-03-19", "cat": "공부", "title": "실기 단답 암기", "from": "2027-03-19", "to": "2027-03-19", "note": "평일 21:00~22:00 (1시간)\n5회분까지 나온 용어와 목적"},
+{"id": "st-03-20", "cat": "공부", "title": "실기 기출 6회분", "from": "2027-03-20", "to": "2027-03-20", "note": "토요일 3시간\n최근 회차부터 번호를 매긴 10회분 중\n해설을 보며 풀이 과정을 손으로 따라 쓰기"},
+{"id": "st-03-21", "cat": "공부", "title": "실기 5~6회분 다시 풀기", "from": "2027-03-21", "to": "2027-03-21", "note": "일요일 2시간\n답을 가리고 전체"},
+{"id": "st-03-22", "cat": "공부", "title": "실기 기출 7회분: 앞 1/3", "from": "2027-03-22", "to": "2027-03-22", "note": "평일 21:00~22:00 (1시간)\n최근 회차부터 번호를 매긴 10회분 중\n해설을 보며 풀이 과정을 손으로 따라 쓰기"},
+{"id": "st-03-23", "cat": "공부", "title": "실기 기출 7회분: 중간 1/3", "from": "2027-03-23", "to": "2027-03-23", "note": "평일 21:00~22:00 (1시간)\n최근 회차부터 번호를 매긴 10회분 중\n해설을 보며 풀이 과정을 손으로 따라 쓰기"},
+{"id": "st-03-24", "cat": "공부", "title": "실기 기출 7회분: 뒤 1/3", "from": "2027-03-24", "to": "2027-03-24", "note": "평일 21:00~22:00 (1시간)\n최근 회차부터 번호를 매긴 10회분 중\n해설을 보며 풀이 과정을 손으로 따라 쓰기"},
+{"id": "st-03-25", "cat": "공부", "title": "실기 7회분 다시 풀기", "from": "2027-03-25", "to": "2027-03-25", "note": "평일 21:00~22:00 (1시간)\n답을 가리고 계산 문제만"},
+{"id": "st-03-26", "cat": "공부", "title": "실기 단답 암기", "from": "2027-03-26", "to": "2027-03-26", "note": "평일 21:00~22:00 (1시간)\n7회분까지 나온 용어와 목적"},
+{"id": "st-03-27", "cat": "공부", "title": "실기 기출 8회분", "from": "2027-03-27", "to": "2027-03-27", "note": "토요일 3시간\n최근 회차부터 번호를 매긴 10회분 중\n해설을 보며 풀이 과정을 손으로 따라 쓰기"},
+{"id": "st-03-28", "cat": "공부", "title": "실기 7~8회분 다시 풀기", "from": "2027-03-28", "to": "2027-03-28", "note": "일요일 2시간\n답을 가리고 전체"},
+{"id": "st-03-29", "cat": "공부", "title": "실기 기출 9회분: 앞 1/3", "from": "2027-03-29", "to": "2027-03-29", "note": "평일 21:00~22:00 (1시간)\n최근 회차부터 번호를 매긴 10회분 중\n해설을 보며 풀이 과정을 손으로 따라 쓰기"},
+{"id": "st-03-30", "cat": "공부", "title": "실기 기출 9회분: 중간 1/3", "from": "2027-03-30", "to": "2027-03-30", "note": "평일 21:00~22:00 (1시간)\n최근 회차부터 번호를 매긴 10회분 중\n해설을 보며 풀이 과정을 손으로 따라 쓰기"},
+{"id": "st-03-31", "cat": "공부", "title": "실기 기출 9회분: 뒤 1/3", "from": "2027-03-31", "to": "2027-03-31", "note": "평일 21:00~22:00 (1시간)\n최근 회차부터 번호를 매긴 10회분 중\n해설을 보며 풀이 과정을 손으로 따라 쓰기"},
+{"id": "st-04-01", "cat": "공부", "title": "실기 9회분 다시 풀기", "from": "2027-04-01", "to": "2027-04-01", "note": "평일 21:00~22:00 (1시간)\n답을 가리고 계산 문제만"},
+{"id": "st-04-02", "cat": "공부", "title": "실기 단답 암기", "from": "2027-04-02", "to": "2027-04-02", "note": "평일 21:00~22:00 (1시간)\n9회분까지 나온 용어와 목적"},
+{"id": "st-04-03", "cat": "공부", "title": "실기 기출 10회분", "from": "2027-04-03", "to": "2027-04-03", "note": "토요일 3시간\n최근 회차부터 번호를 매긴 10회분 중\n해설을 보며 풀이 과정을 손으로 따라 쓰기"},
+{"id": "st-04-04", "cat": "공부", "title": "실기 9~10회분 다시 풀기", "from": "2027-04-04", "to": "2027-04-04", "note": "일요일 2시간\n답을 가리고 전체"},
+{"id": "st-04-05", "cat": "공부", "title": "실기 1~2회분 오답", "from": "2027-04-05", "to": "2027-04-05", "note": "평일 21:00~22:00 (1시간)\n틀린 문제만"},
+{"id": "st-04-06", "cat": "공부", "title": "실기 3~4회분 오답", "from": "2027-04-06", "to": "2027-04-06", "note": "평일 21:00~22:00 (1시간)\n틀린 문제만"},
+{"id": "st-04-07", "cat": "공부", "title": "실기 5~6회분 오답", "from": "2027-04-07", "to": "2027-04-07", "note": "평일 21:00~22:00 (1시간)\n틀린 문제만"},
+{"id": "st-04-08", "cat": "공부", "title": "실기 7~8회분 오답", "from": "2027-04-08", "to": "2027-04-08", "note": "평일 21:00~22:00 (1시간)\n틀린 문제만"},
+{"id": "st-04-09", "cat": "공부", "title": "실기 9~10회분 오답", "from": "2027-04-09", "to": "2027-04-09", "note": "평일 21:00~22:00 (1시간)\n틀린 문제만"},
+{"id": "st-04-10", "cat": "공부", "title": "실기 실전 모의 1회", "from": "2027-04-10", "to": "2027-04-10", "note": "2시간 30분\n안 풀어 본 회차. 손으로 답안 쓰기"},
+{"id": "st-04-11", "cat": "공부", "title": "실기 실전 모의 2회", "from": "2027-04-11", "to": "2027-04-11", "note": "2시간 30분\n안 풀어 본 회차. 손으로 답안 쓰기"},
+{"id": "st-04-12", "cat": "공부", "title": "실기 모의 1회 오답", "from": "2027-04-12", "to": "2027-04-12", "note": "평일 21:00~22:00 (1시간)"},
+{"id": "st-04-13", "cat": "공부", "title": "실기 모의 2회 오답", "from": "2027-04-13", "to": "2027-04-13", "note": "평일 21:00~22:00 (1시간)"},
+{"id": "st-04-14", "cat": "공부", "title": "실기 계산 문제 오답", "from": "2027-04-14", "to": "2027-04-14", "note": "평일 21:00~22:00 (1시간)\n단위와 소수점 처리 확인"},
+{"id": "st-04-15", "cat": "공부", "title": "실기 시퀀스, 단선도 오답", "from": "2027-04-15", "to": "2027-04-15", "note": "평일 21:00~22:00 (1시간)"},
+{"id": "st-04-16", "cat": "공부", "title": "실기 단답 전체 암기", "from": "2027-04-16", "to": "2027-04-16", "note": "평일 21:00~22:00 (1시간)"},
+{"id": "st-04-17", "cat": "공부", "title": "공식과 단답만 가볍게", "from": "2027-04-17", "to": "2027-04-17", "note": "1시간\n신분증, 계산기, 검은색 필기구 준비. 22시 취침"},
+{"id": "st-re", "cat": "공부", "title": "(필요 시) 실기 기출 복습", "from": "2027-06-14", "to": "2027-07-08", "days": [1, 2, 3, 4, 5], "note": "1회 실기에 떨어진 경우만. 평일 1시간, 주말은 기출 1회분\n합격했다면 이 일정을 전체 기간으로 삭제"},
+{"id": "t1", "cat": "가족", "title": "말레이시아 여행", "from": "2027-05-01", "to": "2027-05-05", "big": true, "note": "제안 날짜. 5/4 하루만 연차"},
+{"id": "t2", "cat": "가족", "title": "제주 3주 살이", "from": "2027-07-24", "to": "2027-08-14", "big": true, "note": "제안 날짜, 21박"}]</script>
+<script>
+// 이 파일은 서버 없이 이 브라우저(localStorage)에만 기록을 저장한다
+{const KEY='plan2027',get=()=>JSON.parse(localStorage.getItem(KEY)||'{"items":{},"days":{}}'),subs={};
+const emit=c=>{const o=get()[c]||{};subs[c]?.({docs:Object.entries(o).map(([id,d])=>({id,data:()=>d})),metadata:{fromCache:false}})};
+const put=(path,d)=>{const [c,i]=path.split('/'),a=get();a[c]=a[c]||{};if(d)a[c][i]=d;else delete a[c][i];localStorage.setItem(KEY,JSON.stringify(a));emit(c)};
+const local={collection:c=>({limit:()=>({onSnapshot:f=>{subs[c]=f;emit(c)}})}),doc:p=>({set:async d=>put(p,d),delete:async()=>put(p,null)})};
+addEventListener('storage',e=>{if(e.key==KEY)Object.keys(subs).forEach(emit)});
+window.claude={use:async()=>{try{localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t');get();return local}catch{return null}}};
+document.getElementById('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(get())],{type:'application/json'}));a.download='plan2027-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+document.getElementById('rs').onchange=async e=>{const m=document.getElementById('bkm'),f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text()),ob=x=>x&&typeof x=='object'&&!Array.isArray(x);if(!ob(o)||!ob(o.items)||!ob(o.days))throw 0;const cur=get();localStorage.setItem(KEY,JSON.stringify({items:{...cur.items,...o.items},days:{...cur.days,...o.days}}));Object.keys(subs).forEach(emit);m.textContent='백업을 불러왔습니다.'}catch{m.textContent='백업 파일을 읽지 못했습니다.'}e.target.value=''}}
+</script>
+
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),P=n=>String(n).padStart(2,'0');
+const cats=['운동','식단','공부','가족','신앙','일','기타','목표'],label={가족:'가족·여행',일:'제품·미국',목표:'이달 목표'},ci=c=>Math.max(0,cats.indexOf(c))%7,D='일월화수목금토';
+const hol={'01-01':'신정','02-06':'설 연휴','02-07':'설날','02-08':'설 연휴','02-09':'대체휴일','03-01':'삼일절','05-01':'노동절','05-03':'대체휴일','05-05':'어린이날','05-13':'부처님오신날','06-06':'현충일','07-17':'제헌절','07-19':'대체휴일','08-15':'광복절','08-16':'대체휴일','09-14':'추석 연휴','09-15':'추석','09-16':'추석 연휴','10-03':'개천절','10-04':'대체휴일','10-09':'한글날','10-11':'대체휴일','12-25':'성탄절','12-27':'대체휴일'};
+const iso=(m,d)=>`2027-${P(m+1)}-${P(d)}`,dow=s=>new Date(+s.slice(0,4),s.slice(5,7)-1,+s.slice(8)).getDay();
+const today=()=>{const n=new Date();return `${n.getFullYear()}-${P(n.getMonth()+1)}-${P(n.getDate())}`};
+let base=[],over={},days={},db=null,ready={items:false,days:false},mo=0,sel='2027-01-01',off=[],edit=null,undoFn=null,q={},dead=false;
+try{off=JSON.parse(localStorage.getItem('cal-off'))||[]}catch{}
+const can=()=>db&&ready.items&&ready.days&&!dead;
+const items=()=>{const m=new Map(base.map(x=>[x.id,x]));for(const k in over)over[k].del?m.delete(k):m.set(k,{...over[k],id:k});return [...m.values()].filter(x=>typeof x.from=='string'&&x.title)};
+let all=[];
+// 누르는 도중에 화면을 다시 그리면 클릭이 사라지므로 손을 뗄 때까지 미룬다
+let held=false,pend=false;const rel=()=>setTimeout(()=>{held=false;if(pend)draw()},60);
+addEventListener('pointerdown',()=>held=true,true);addEventListener('pointerup',rel,true);addEventListener('pointercancel',rel,true);addEventListener('click',()=>{held=false},true);
+const hit=(x,s)=>x.cat!='목표'&&x.from<=s&&(x.to||x.from)>=s&&(!x.days?.length||x.days.includes(dow(s)))&&!days[s]?.hide?.[x.id];
+const on=s=>all.filter(x=>hit(x,s)).sort((a,b)=>(!!b.big-!!a.big)||(!!a.quiet-!!b.quiet)||cats.indexOf(a.cat)-cats.indexOf(b.cat));
+function draw(){if(held){pend=true;return}pend=false;all=items();
+$('months').innerHTML=D&&Array.from({length:12},(_,i)=>`<button data-m="${i}" aria-pressed="${i==mo}">${i+1}월</button>`).join('');
+$('goals').innerHTML=all.filter(x=>x.cat=='목표'&&x.from<=iso(mo,31)&&x.to>=iso(mo,1)).map(x=>`<li><button data-e="${E(x.id)}">${E(x.title)}${x.note?' / '+E(x.note):''}</button></li>`).join('');
+$('ttl').textContent=`${mo+1}월`;
+$('fil').innerHTML=cats.slice(0,7).map((c,i)=>`<button data-c="${c}" aria-pressed="${!off.includes(c)}" style="--c:var(--c${i})">${label[c]||c}</button>`).join('');
+const n=new Date(2027,mo+1,0).getDate(),f=new Date(2027,mo,1).getDay();let h='<span class="d off"></span>'.repeat(f),tot=0,dn=0;const t=today();
+for(let d=1;d<=n;d++){const s=iso(mo,d),a=on(s),k=hol[s.slice(5)],ok=days[s]?.done||{};
+a.forEach(x=>{if(x.cat=='운동'&&!x.quiet&&!/^body/.test(x.id)){tot++;if(ok[x.id])dn++}});
+const v=a.filter(x=>!x.quiet&&!off.includes(x.cat));
+h+=`<button class="d${k||dow(s)==0?' hol':''}${s==t?' today':''}" data-d="${s}" aria-pressed="${s==sel}" aria-label="${mo+1}월 ${d}일 ${k||''} 일정 ${v.length}개"><span class="n"><span>${d}</span>${k?`<small>${k}</small>`:''}</span><span class="evs">${v.map(x=>`<span class="ev${x.big?' big':''}${ok[x.id]?' ok':''}" style="--c:var(--c${ci(x.cat)})">${E(x.title)}</span>`).join('')}</span></button>`}
+const r=(7-(f+n)%7)%7;$('grid').innerHTML=h+'<span class="d off"></span>'.repeat(r);
+const ws=Object.keys(days).filter(k=>+days[k].w).sort().slice(-7).map(k=>+days[k].w);
+$('sum').textContent=`${mo+1}월 운동 ${tot}회 중 ${dn}회 완료`+(ws.length?` · 최근 기록 ${ws.length}회 평균 체중 ${(ws.reduce((a,b)=>a+b)/ws.length).toFixed(1)}kg`:'');panel()}
+const note=i=>!i.note?'':i.cat!='운동'||!window.moves?`<p>${E(i.note)}</p>`:i.note.split('\n').map(l=>{const n=moveOf(l);return n?`<div class="mv">${fig(n)}<p>${E(l)}\n${moves[n].t?E(moves[n].t)+'. ':''}${E(moves[n].c)}</p></div>`:`<p>${E(l)}</p>`}).join('');
+function panel(){const a=on(sel),x=days[sel]||{},w=can();$('dt').textContent=`${+sel.slice(5,7)}월 ${+sel.slice(8)}일 (${D[dow(sel)]})`;
+$('list').innerHTML=a.map(i=>{const ok=x.done?.[i.id];return `<li class="it${ok?' ok':''}" style="--c:var(--c${ci(i.cat)})"><input type="checkbox" data-k="${E(i.id)}" aria-label="${E(i.title)} 완료" ${ok?'checked':''} ${w?'':'disabled'}><div><b>${E(i.title)}</b>${note(i)}</div><button data-e="${E(i.id)}" ${w?'':'disabled'}>수정</button></li>`}).join('')||'<li>일정이 없습니다.</li>';
+for(const [i,v] of [['wt',x.w??''],['memo',x.memo??'']]){const e=$(i);e.disabled=!w;if(document.activeElement!=e||e.dataset.d!=sel){e.value=v;e.dataset.d=sel}}
+$('add').disabled=!w}
+const say=t=>$('st').textContent=t;
+function toast(m,u){$('tmsg').textContent=m;undoFn=u;$('undo').hidden=!u;$('toast').hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').hidden=true,8000)}
+// 문서마다 한 번에 하나씩 저장. data가 null이면 문서 삭제
+function save(path,data){const r=()=>data?db.doc(path).set(data):db.doc(path).delete();const p=q[path]=(q[path]||Promise.resolve()).catch(()=>{}).then(r);say('저장 중입니다.');
+p.then(()=>say('저장했습니다.'),e=>{say('저장하지 못했습니다. 연결을 확인하고 다시 시도해 주세요.');toast('저장하지 못했습니다.',null)});return p}
+const clone=o=>JSON.parse(JSON.stringify(o||{}));
+function setDay(s,fn){const o=clone(days[s]);fn(o);days={...days,[s]:o};save('days/'+s,o);draw()}
+function setItem(id,o){const n={...over};if(o)n[id]=o;else delete n[id];over=n;save('items/'+id,o);draw()}
+function pick(s){sel=s;mo=s.slice(5,7)-1;draw()}
+$('months').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=+b.dataset.m,t=today();pick(t.startsWith('2027-'+P(m+1))?t:iso(m,1));$('months').children[m].focus()};
+$('now').onclick=()=>{const t=today();pick(t.startsWith('2027')?t:t<'2027'?'2027-01-01':'2027-12-31')};
+$('grid').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;pick(b.dataset.d);$('grid').querySelector(`[data-d="${sel}"]`).focus({preventScroll:true});if(innerWidth<=960)$('dt').scrollIntoView({block:'nearest'})};
+$('grid').onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!k||!e.target.dataset.d)return;const d=new Date(2027,sel.slice(5,7)-1,+sel.slice(8)+k);if(d.getFullYear()!=2027)return;e.preventDefault();pick(iso(d.getMonth(),d.getDate()));$('grid').querySelector(`[data-d="${sel}"]`).focus()};
+$('fil').onclick=e=>{const c=e.target.dataset.c;if(!c)return;off=off.includes(c)?off.filter(x=>x!=c):[...off,c];try{localStorage.setItem('cal-off',JSON.stringify(off))}catch{}draw()};
+$('list').onclick=e=>{const b=e.target.closest('[data-e]');if(b)open(b.dataset.e)};
+$('goals').onclick=e=>{const b=e.target.closest('[data-e]');if(b&&can())open(b.dataset.e)};
+$('list').onchange=e=>{const k=e.target.dataset.k;if(k)setDay(sel,o=>{o.done=o.done||{};if(e.target.checked)o.done[k]=true;else delete o.done[k]})};
+$('wt').onchange=e=>{const v=e.target.value;if(v&&!e.target.checkValidity()){say('체중은 40~200 사이, 소수 첫째 자리까지 적어 주세요.');return}setDay(e.target.dataset.d,o=>{if(v)o.w=+v;else delete o.w})};
+$('memo').onchange=e=>setDay(e.target.dataset.d,o=>{o.memo=e.target.value});
+$('f-cat').innerHTML=cats.map(c=>`<option value="${c}">${label[c]||c}</option>`).join('');
+$('dows').insertAdjacentHTML('beforeend',[1,2,3,4,5,6,0].map(i=>`<label><input type="checkbox" id="w${i}" value="${i}">${D[i]}</label>`).join(''));
+const rep=x=>x&&x.cat!='목표'&&(x.to||x.from)!=x.from;
+const read=()=>({id:edit.id,day:edit.day,one:$('s-one').checked,cat:$('f-cat').value,title:$('f-title').value,from:$('f-from').value,to:$('f-to').value,days:[0,1,2,3,4,5,6].filter(i=>$('w'+i).checked),note:$('f-note').value});
+function sync(){const one=!$('scope').hidden&&$('s-one').checked;$('dates').hidden=one;$('dows').hidden=one||$('f-from').value==$('f-to').value||$('f-cat').value=='목표'}
+function open(id,dr){const x=id?all.find(i=>i.id==id):null;if(id&&!x)return;edit={id:id||null,day:dr?.day||sel,x};const v=dr||x||{cat:'공부',title:'',from:sel,to:sel,days:[],note:''};
+$('dh').textContent=x?'일정 수정':'일정 추가';$('scope').hidden=!rep(x);$('s-one').checked=dr?dr.one:!!rep(x);$('s-all').checked=!$('s-one').checked;$('del').hidden=!x;$('err').textContent='';
+$('f-cat').value=v.cat;$('f-title').value=v.title;$('f-from').value=v.from;$('f-to').value=v.to||v.from;$('f-note').value=v.note||'';for(let i=0;i<7;i++)$('w'+i).checked=!!v.days?.includes(i);sync();if(!$('dlg').open)$('dlg').showModal()}
+$('fm').onchange=sync;$('add').onclick=()=>open();$('cancel').onclick=()=>$('dlg').close();
+const nid=()=>'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const hide=(s,id,v)=>setDay(s,o=>{o.hide=o.hide||{};if(v)o.hide[id]=true;else delete o.hide[id]});
+$('fm').onsubmit=e=>{e.preventDefault();if(!can())return $('err').textContent='아직 저장소에 연결되지 않았습니다.';const v=read(),x=edit.x,one=rep(x)&&v.one;
+if(!v.title.trim())return $('err').textContent='제목을 적어 주세요.';if(!one&&v.to<v.from)return $('err').textContent='끝 날짜가 시작보다 빠릅니다.';
+const o={cat:v.cat,title:v.title.trim(),note:v.note.trim(),from:v.from,to:v.to,days:v.from==v.to||v.cat=='목표'?[]:v.days};if(x?.big)o.big=true;if(x?.quiet)o.quiet=true;const day=edit.day;$('dlg').close();
+if(one){const id=nid();o.from=o.to=day;o.days=[];delete o.quiet;hide(day,x.id,true);setItem(id,o);toast('이 날만 바꿨습니다.',()=>{setItem(id,null);hide(day,x.id,false)})}
+else{const id=x?x.id:nid(),old=over[id]?clone(over[id]):null;setItem(id,o);if(!x&&o.cat!='목표'&&!hit({...o,id},sel))pick(o.from);toast(x?'수정했습니다.':'추가했습니다.',()=>setItem(id,old))}};
+$('del').onclick=()=>{if(!can())return $('err').textContent='아직 저장소에 연결되지 않았습니다.';const x=edit.x,day=edit.day,one=rep(x)&&$('s-one').checked;$('dlg').close();
+if(one){hide(day,x.id,true);toast('이 날에서 지웠습니다.',()=>hide(day,x.id,false))}
+else{const old=over[x.id]?clone(over[x.id]):null;setItem(x.id,base.some(b=>b.id==x.id)?{del:true}:null);toast('삭제했습니다.',()=>setItem(x.id,old))}};
+$('undo').onclick=()=>{$('toast').hidden=true;undoFn?.()};
+async function boot(s){const t=today();sel=s.sel||(t.startsWith('2027')?t:'2027-01-01');mo=sel.slice(5,7)-1;
+try{base=JSON.parse($('plan').textContent)}catch{toast('기본 일정을 불러오지 못했습니다. 새로고침해 주세요.',null)}
+draw();if(s.draft)open(s.draft.id,s.draft);
+db=await window.claude?.use?.('db').catch(()=>null)||null;
+if(!db){say('이 브라우저에서는 저장할 수 없어 보기만 됩니다.');return}
+const tm=setTimeout(()=>say('저장된 기록에 아직 연결되지 않았습니다. 계속 시도합니다.'),10000);
+for(const c of ['items','days'])db.collection(c).limit(1000).onSnapshot(z=>{const m={};z.docs.forEach(d=>m[d.id]=d.data());if(c=='items')over=m;else days=m;
+if(!z.metadata.fromCache&&!ready[c]){ready[c]=true;if(can()){clearTimeout(tm);say('기록은 이 기기의 이 브라우저에만 저장됩니다.')}}draw()},()=>{dead=true;clearTimeout(tm);say('저장소 연결이 끊겼습니다. 페이지를 새로고침해 주세요.');draw()})}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({sel,draft:$('dlg').open?read():null}));
+hot?.ready?hot.ready(d=>boot(d||{})):boot(hot?.data||{});
+}</script></body></html>
