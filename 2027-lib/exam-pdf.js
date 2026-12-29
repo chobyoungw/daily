@@ -3,8 +3,6 @@ const base=new URL('.',import.meta.url).href,HOL='①②③④',SOL='❶❷❸�
 let lib;
 const load=async()=>{if(!lib){lib=await import(base+'pdf.min.mjs');lib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.mjs'}return lib};
 export const dateOf=s=>{const m=String(s).match(/(20\d\d)\s*(?:년|[.\-_])?\s*(\d\d)\s*(?:월|[.\-_])?\s*(\d\d)/);return m?m[1]+m[2]+m[3]:''};
-// 파일 날짜로 회차를 정한다
-export const roundOf=d=>{const y=d.slice(0,4),m=+d.slice(4,6);if(y=='2027'&&m>0&&m<13)return'm'+m;if(y=='2022')return m<=3?'2022-1':m<=5?'2022-2':'';if(y=='2021')return m<=3?'2021-1':m<=6?'2021-2':m<=8?'2021-3':'';return''};
 const mul=(a,b)=>[a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5]];
 export async function convert(data,progress=()=>{}){const L=await load(),task=L.getDocument({data}),doc=await task.promise;try{
 const lines=[],images=[],pages=[];let title='';

@@ -23,15 +23,17 @@ table{border-collapse:collapse;width:100%;table-layout:fixed}th{font-size:14px;t
 .ch button.ok,.ch button.no{opacity:1}.ch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}.ch button{min-height:60px;font-size:24px;padding:0}.ch .ok{background:var(--o);color:var(--bg);border-color:var(--o)}.ch .no{background:var(--x);color:var(--bg);border-color:var(--x)}.ch [aria-pressed=true]{background:var(--acc);color:var(--bg)}
 .mm{display:flex;gap:8px;margin-bottom:12px}.mm button{flex:1;font-size:20px;font-weight:800}.msg{min-height:3.1em}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
 #ex .g{display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:24px 32px;align-items:start;margin-top:14px}.nm{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px;margin-top:14px}.nm button{padding:0;font-size:14px}.nm .d{background:var(--soft);border-color:var(--acc)}.nm [aria-current]{outline:3px solid var(--x)}#tl{font-size:26px;font-weight:800}
+td button{min-height:44px}#mx th button{width:100%;text-align:start;padding:6px 10px;font-size:15px}#mx .cur button{border-color:var(--acc);border-width:2px}.dn{display:inline-block;min-width:3.4em}
 </style><style>.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #ffffff90;border-radius:6px;color:#fff;text-decoration:none;font-weight:600}.tabs a[aria-current]{background:#fff;color:#1c1c1c;border-color:#fff}</style></head><body>
 <header class="band hero"><div class="in"><nav class="tabs" aria-label="페이지"><a href="2027-calendar.html">달력</a><a href="2027-workout.html">운동·식단</a><a href="2027-english.html">영어</a><a href="2027-exam.html" aria-current="page">전기기사</a></nav><h1>전기기사 기출 기록</h1><div class="disk" id="disk"></div><div class="today" id="today"></div><div class="row"><button id="tm" style="border-color:#ffffff90">공부 시작</button><span id="tt"></span></div></div></header>
 <section class="band" id="ex" hidden><div class="in"></div></section>
+<section class="band soft" id="files"><div class="in"><details id="fl" open><summary><h2 style="margin:0">기출 파일</h2></summary><p class="row"><button data-scan>목록 새로 고침</button><button data-pick>다른 PDF 열기</button><input id="pk" type="file" accept=".pdf,application/pdf" hidden></p><table><thead><tr><th style="width:34%">파일</th><th>자기</th><th>전력</th><th>기기</th><th>회로</th><th>설비</th></tr></thead><tbody id="mx"></tbody></table><p style="margin-top:8px"><small>파일을 누르면 하던 곳부터 이어집니다. 칸의 숫자는 아는 문제 / 표시한 문제이고, 누르면 그 과목이 열립니다.</small></p></details><p id="pm" role="status"></p></div></section>
 <section class="band" id="sheet"><div class="in"><div class="row sp"><h2 id="st" style="margin:0"></h2><div class="row seg" id="ps"></div></div><p id="sd" class="mut" style="margin-top:8px"></p><div id="qz"></div><details id="tb"><summary>번호표로 표시하기</summary><div class="qs" id="qs"></div></details></div></section>
-<section class="band soft"><div class="in cols"><div><h2>과목별로 아는 문제</h2><div id="subs"></div><p style="margin-top:8px"><small>표시한 문제 가운데 마지막에 O인 비율입니다. 붉은 선은 목표. 실제 점수와는 다르니 모의고사로 확인하세요.</small></p></div>
-<div><h2>실제 기출 5회, 연습문제 12회</h2><p class="row"><button data-pull>외장하드에서 문제 가져오기</button></p><p id="pm" role="status"></p><table><thead><tr><th>회차</th><th>전력</th><th>설비</th><th>회로</th><th>기기</th><th>자기</th></tr></thead><tbody id="mx"></tbody></table><p style="margin-top:8px"><small>칸의 숫자는 아는 문제 / 표시한 문제. 누르면 열립니다.</small></p></div></div></section>
+<section class="band soft"><div class="in"><div style="max-width:720px"><h2>과목별로 아는 문제</h2><div id="subs"></div><p style="margin-top:8px"><small>표시한 문제 가운데 마지막에 O인 비율입니다. 붉은 선은 목표. 실제 점수와는 다르니 모의고사로 확인하세요.</small></p></div>
+</div></section>
 <section class="band"><div class="in cols"><div><div class="row sp"><h2 style="margin:0">다시 볼 문제</h2><select id="fs" style="width:auto" aria-label="과목"></select></div><p id="wn" style="margin-top:8px"></p><div id="wl"></div></div>
 <div><div class="row sp"><h2 style="margin:0">공식 노트</h2><select id="ns" style="width:auto" aria-label="공식 노트 과목"></select></div><textarea id="nt" rows="10" style="margin-top:10px" placeholder="외울 공식을 한 줄에 하나씩"></textarea>
-<h2 style="margin-top:24px">실전 모의고사</h2><p>100문항, 150분. 제출하면 과목별 점수가 저장되고 틀린 문제는 다시 볼 문제에 모입니다.</p><div class="row" style="margin-bottom:16px"><button type="button" data-ex="20">연습 11회로 시작</button><button type="button" data-ex="21">연습 12회로 시작</button></div><p id="xm" role="status"></p><h3 style="margin:0 0 8px;font-size:17px">다른 곳에서 본 점수 적기</h3><form id="mf"><div class="mk" id="mk"></div><p id="me" role="alert" style="color:var(--x);margin:6px 0"></p><button class="pri">점수 저장</button></form><div id="ml" style="margin-top:12px"></div></div></div></section>
+<h2 style="margin-top:24px">실전 모의고사</h2><p>100문항, 150분. 제출하면 과목별 점수가 저장되고 틀린 문제는 다시 볼 문제에 모입니다.</p><p class="row"><button type="button" id="xb" data-ex></button></p><p id="xm" role="status"></p><h3 style="margin:0 0 8px;font-size:17px">다른 곳에서 본 점수 적기</h3><form id="mf"><div class="mk" id="mk"></div><p id="me" role="alert" style="color:var(--x);margin:6px 0"></p><button class="pri">점수 저장</button></form><div id="ml" style="margin-top:12px"></div></div></div></section>
 <script>// 외장하드 폴더에 자동 저장 (Edge, Chrome). 폴더 허락은 IndexedDB에 기억한다
 window.Disk=(()=>{
 const idb=new Promise((ok,no)=>{const r=indexedDB.open('plan-disk',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');r.result.createObjectStore('files')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
@@ -65,113 +67,116 @@ document.head.insertAdjacentHTML('beforeend','<style>.disk{display:flex;flex-wra
 </script>
 <script>{
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),P=x=>String(x).padStart(2,'0'),KEY='exam2027';
-// 0~4 실제 기출, 10~21 연습문제. 번호는 기록에 쓰이므로 바꾸지 않는다
-const R=['2022년 2회','2022년 1회','2021년 3회','2021년 2회','2021년 1회'];for(let i=1;i<13;i++)R[9+i]=`연습 ${i}회`;
-const RS=Object.keys(R).map(Number),FIRST=[0,1,2,3,4,10,11,12,13,14],PID=r=>r<5?['2022-2','2022-1','2021-3','2021-2','2021-1'][r]:'m'+(r-9),OFF=[20,80,60,40,0];
+// 파일마다 id를 쓴다. 날짜가 있으면 날짜 8자리, 없으면 파일 이름
+const OFF=[20,80,60,40,0],DO=[4,0,3,2,1],lib=new Map(),dateId=t=>{const m=String(t).match(/(20\d\d)[ .\-_]?(\d\d)[ .\-_]?(\d\d)/);return m?m[1]+m[2]+m[3]:''},idOf=n=>dateId(n)||'f'+n.replace(/\.pdf$/i,'').replace(/[^0-9A-Za-z가-힣]+/g,'_').slice(0,40);
+const nm=r=>/^\d{8}$/.test(r)?`${r.slice(0,4)}년 ${+r.slice(4,6)}월 ${+r.slice(6)}일`:lib.get(r)?.name.replace(/\.pdf$/i,'')||r.slice(1);
+// 예전 회차 번호로 남긴 기록을 파일 날짜로 옮긴다
+const OLD={0:'20220424',1:'20220305',2:'20210814',3:'20210515',4:'20210307'};for(let i=1;i<13;i++)OLD[9+i]='2027'+P(i)+'01';
+const up=o=>{const n={};for(const k in o){const m=k.match(/^s-(\d{1,2})-(\d)$/),j=m&&OLD[m[1]]?`s-${OLD[m[1]]}-${m[2]}`:k;if(!n[j]||(o[k]?.at||0)>(n[j].at||0))n[j]=o[k]}return n};
 const Q=['전력공학','설비기술기준','회로·제어','전기기기','전기자기학'],G=[75,75,50,60,45],L={o:'O',t:'△',x:'X'};
 const day=(n=new Date())=>`${n.getFullYear()}-${P(n.getMonth()+1)}-${P(n.getDate())}`;
-// 달력과 같은 1회독 순서: 평일 1, 토 3, 일 2묶음
-const plan={};{const u=FIRST.flatMap(r=>Q.map((_,q)=>[r,q]));for(let d=1;u.length;d++){const n=new Date(2027,0,d),w=n.getDay();plan[day(n)]=u.splice(0,w==6?3:w==0?2:1)}
-Object.assign(plan,{'2027-02-10':[[15,2]],'2027-02-11':[[15,4]],'2027-02-12':[[15,3]],'2027-02-13':[[15,1],[15,0]]})}
-const MOCK={'2027-02-14':20,'2027-02-20':21};
-let all={};try{all=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+let all={};try{all=up(JSON.parse(localStorage.getItem(KEY))||{})}catch{}
+const RS=()=>[...new Set([...lib.keys(),...Object.keys(all).map(k=>k.match(/^s-(.+)-\d$/)?.[1]).filter(Boolean)])].sort();
 const id=(r,q)=>`s-${r}-${q}`,rec=(r,q)=>all[id(r,q)]||{m:{},n:{}};
 const last=a=>!a?'':a[0]=='o'?'o':a[1]=='o'?'o':a[2]||a[1]||a[0]||'';
 const need=(a,p)=>p==0||(a&&(a[0]=='t'||a[0]=='x')&&(p==1||a[1]=='t'||a[1]=='x'));
 const count=(r,q)=>{const v=Object.values(rec(r,q).m).map(last).filter(Boolean);return[v.filter(x=>x=='o').length,v.length]};
-const wrong=()=>RS.flatMap(r=>Q.flatMap((_,q)=>{const s=rec(r,q);return Object.keys(s.m).map(Number).sort((a,b)=>a-b).map(n=>({r,q,n,v:last(s.m[n]),t:s.n?.[n]||'',p:s.m[n].filter(Boolean).length})).filter(x=>x.v=='t'||x.v=='x')}));
+const wrong=()=>RS().flatMap(r=>Q.flatMap((_,q)=>{const s=rec(r,q);return Object.keys(s.m).map(Number).sort((a,b)=>a-b).map(n=>({r,q,n,v:last(s.m[n]),t:s.n?.[n]||'',p:s.m[n].filter(Boolean).length})).filter(x=>x.v=='t'||x.v=='x')}));
 const vals=p=>Object.entries(all).filter(([k,v])=>k.startsWith(p)&&!v.del);
 const J=x=>JSON.stringify(x,null,1),cell=v=>{v=String(v??'');if(/^[=+@\-]/.test(v))v="'"+v;return `"${v.replace(/"/g,'""')}"`};
 const out=async()=>{await Disk.write('전기기사/기록.json',J(all));await Disk.write(`백업/전기기사-${day()}.json`,J(all));
-await Disk.write('전기기사/다시볼문제.csv','\ufeff회차,과목,번호,표시,메모\n'+wrong().map(x=>[R[x.r],Q[x.q],OFF[x.q]+x.n,L[x.v],x.t].map(cell).join(',')).join('\n'));
+await Disk.write('전기기사/다시볼문제.csv','\ufeff파일,과목,번호,표시,메모\n'+wrong().map(x=>[nm(x.r),Q[x.q],OFF[x.q]+x.n,L[x.v],x.t].map(cell).join(',')).join('\n'));
 await Disk.write('전기기사/모의고사.csv','\ufeff날짜,'+Q.join(',')+',평균\n'+vals('mock-').map(([,m])=>[m.d,...m.s,avg(m.s)].map(cell).join(',')).join('\n'));
 const f=vals('note-').map(([k,v])=>`[${Q[k.slice(5)]}]\n${v.t}`).join('\n\n');if(f)await Disk.write('전기기사/공식노트.txt',f)};
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(all));return true}catch{return false}};
 // 항목마다 나중에 고친 쪽을 쓴다
-const sync=async()=>{const f=await Disk.read('전기기사/기록.json');if(f){const t=await f.text();let d;try{d=JSON.parse(t);if(!d||typeof d!='object'||Array.isArray(d))throw 0}catch{d={};await Disk.write(`백업/전기기사-손상-${Date.now()}.json`,t)}
-let ch=false;for(const i in d)if(d[i]&&(!i.startsWith('s-')||(d[i].m&&d[i].n))&&(!i.startsWith('mock-')||d[i].del||Array.isArray(d[i].s))&&(!all[i]||(d[i].at||0)>(all[i].at||0))){all[i]=d[i];ch=true}if(ch){keep();draw()}}if(f||Object.keys(all).length)await out();setTimeout(()=>{if(!packs[cr])quiz();pull();if(ex&&$('ex').hidden)exam()},50)};
+const sync=async()=>{const f=await Disk.read('전기기사/기록.json');if(f){const t=await f.text();let d;try{d=JSON.parse(t);if(!d||typeof d!='object'||Array.isArray(d))throw 0;d=up(d)}catch{d={};await Disk.write(`백업/전기기사-손상-${Date.now()}.json`,t)}
+let ch=false;for(const i in d)if(d[i]&&(!i.startsWith('s-')||(d[i].m&&d[i].n))&&(!i.startsWith('mock-')||d[i].del||Array.isArray(d[i].s))&&(!all[i]||(d[i].at||0)>(all[i].at||0))){all[i]=d[i];ch=true}if(ch){keep();draw()}}if(f||Object.keys(all).length)await out();setTimeout(async()=>{if(!lib.size)await scan();if(!cr)resume();else if(!packs[cr])quiz();if(ex&&$('ex').hidden)exam()},50)};
 let sv;const save=(i,o)=>{all[i]={...o,at:Date.now()};keep();clearTimeout(sv);sv=setTimeout(()=>{if(Disk.ok)Disk.full()},900)};
 const avg=s=>Math.round(s.reduce((a,b)=>a+ +b,0)/s.length);
-let cr=0,cq=0,pass=0;
-function sheet(){const s=rec(cr,cq),l=qlist();
-$('st').textContent=`${R[cr]} ${Q[cq]}`;$('ps').innerHTML=[0,1,2].map(p=>`<button data-p="${p}" aria-pressed="${p==pass}">${p+1}회독</button>`).join('');
+let cr='',cq=4,pass=0;
+function sheet(){$('sheet').hidden=!cr;$('xb').disabled=!cr;$('xb').textContent=cr?`${nm(cr)} 파일로 시작`:'먼저 파일을 여세요';if(!cr)return;const s=rec(cr,cq),l=qlist();
+$('st').textContent=`${nm(cr)} ${Q[cq]}`;$('ps').innerHTML=[0,1,2].map(p=>`<button data-p="${p}" aria-pressed="${p==pass}">${p+1}회독</button>`).join('');
 $('sd').textContent=pass==0?'O 바로 이해됨, △ 해설을 봐야 이해됨, X 해설을 봐도 모름':l.length?`답을 가리고 풉니다. ${pass}회독에서 △, X였던 ${l.length}문제`:Object.keys(s.m).length?'다시 풀 문제가 없습니다.':'1회독을 먼저 표시해 주세요.';
 table();quiz()}
 function table(){const s=rec(cr,cq),l=qlist();$('qs').style.setProperty('--n',Math.ceil(l.length/2)||1);
 $('qs').innerHTML=l.map(n=>`<div class="q"><b>${OFF[cq]+n}</b>${['o','t','x'].map(v=>`<button data-n="${n}" data-v="${v}" aria-label="${OFF[cq]+n}번 ${L[v]}" aria-pressed="${s.m[n]?.[pass]==v}"><span>${L[v]}</span></button>`).join('')}<input id="m${n}" data-m="${n}" aria-label="${OFF[cq]+n}번 메모" placeholder="메모" value="${E(s.n?.[n])}"></div>`).join('')}
 const mark=(n,v,tog)=>{const s=structuredClone(rec(cr,cq)),a=s.m[n]||['','',''],on=!tog||a[pass]!=v;a[pass]=on?v:'';for(let i=pass+1;i<3;i++)if(!on||a[pass]=='o')a[i]='';if(a.some(Boolean))s.m[n]=a;else delete s.m[n];save(id(cr,cq),s);return on};
 /* ---------- 문제 풀기 ---------- */
-const packs={},path=r=>`전기기사/문제/${PID(r)}.json`;let qi=0,qn=0,st={},opened=null;
-const pack=async r=>{if(packs[r])return packs[r];try{let b=await Disk.pending(path(r));if(!b&&Disk.ok)b=await Disk.read(path(r));if(!b)return null;const o=JSON.parse(await b.text());if(!okRound(o))return null;return packs[r]=o.q}catch{return null}};
+const packs={},path=r=>`전기기사/문제/${r}.json`;let qi=0,qn=0,st={},opened=null;
+let conv=null;const say=t=>$('pm').textContent=t;
+// 변환해 둔 문제가 외장하드에 있으면 그것을, 없으면 PDF를 읽는다
+const pack=async r=>{if(!r)return null;if(packs[r])return packs[r];try{let b=await Disk.pending(path(r));if(!b&&Disk.ok)b=await Disk.read(path(r));if(b){const o=JSON.parse(await b.text());if(okRound(o))return packs[r]=o.q}}catch{}
+const f=lib.get(r);if(!f)return null;if(conv?.r==r)return conv.p;const p=readPdf(r,f).finally(()=>{if(conv?.r==r)conv=null});conv={r,p};return p};
+async function readPdf(r,f){try{say(`${nm(r)} 파일을 읽는 중입니다.`);const M=await import(new URL('2027-lib/exam-pdf.js',location.href).href),o=await M.convert(await(await f.get()).arrayBuffer(),n=>say(`${nm(r)} 파일을 읽는 중입니다. ${n}%`)),x={id:r,name:f.name,q:o.q};if(!okRound(x))throw Error('문항을 모두 읽지 못했습니다');await Disk.keep(path(r),new Blob([JSON.stringify(x)]));if(Disk.ok)Disk.full();say('');return packs[r]=x.q}catch(e){say(`${f.name} 파일을 읽지 못했습니다. 전자문제집 CBT의 교사용 PDF인지 확인해 주세요. (${e.message})`);return null}}
 const okRound=o=>o&&typeof o.id=='string'&&Array.isArray(o.q)&&o.q.length==100&&o.q.every((x,i)=>x.n==i+1&&x.a>0&&x.a<5&&/^[A-Za-z0-9+/=]+$/.test(x.i));
 const C=['①','②','③','④'],pic=(x,t)=>`<div class="pic"><img alt="${E(x.t)}" src="data:image/${x.f||'png'};base64,${x.i}"></div>`;
-const miss=()=>`<p><b>이 회차의 문제가 아직 없습니다.</b> ${cr<5?'전자문제집 CBT의 '+R[cr]+' 교사용 PDF를':'PDF를'} 외장하드의 <b>전기</b> 폴더에 넣고 가져오기를 누르세요.</p><p class="row"><button class="pri" data-pull>외장하드에서 문제 가져오기</button></p>`;
+const miss=()=>`<p>${lib.has(cr)?'이 파일을 읽지 못했습니다. 위의 안내를 확인해 주세요.':'이 파일이 외장하드의 전기 폴더에 없습니다. 외장하드를 연결하거나 위에서 PDF를 여세요. 번호표에는 지금도 표시할 수 있습니다.'}</p>`;
+const nextQ=()=>{const i=DO.indexOf(cq);return i<4?`<button data-nq class="pri">다음 과목: ${Q[DO[i+1]]}</button>`:''};
 const qlist=()=>{const s=rec(cr,cq),l=[];for(let n=1;n<=20;n++)if(need(s.m[n],pass))l.push(n);return l};
-async function quiz(){const r=cr,q=cq,p=pass,P=await pack(r);if(r!=cr||q!=cq||p!=pass)return;const key=[r,q,p].join(),l=qlist();
+async function quiz(){if(!cr)return;const r=cr,q=cq,p=pass;if(!packs[r]&&!$('qz').firstChild)$('qz').innerHTML='<p>문제를 여는 중입니다.</p>';const P=await pack(r);if(r!=cr||q!=cq||p!=pass)return;const key=[r,q,p].join(),l=qlist();
 if(opened!=key+!!P){opened=key+!!P;st={};const m=rec(r,q).m;qi=Math.max(0,l.findIndex(n=>qn?n==qn:!m[n]?.[p]));qn=0;$('tb').open=!P}
 if(!P){$('qz').innerHTML=miss();return}
-if(!l.length){$('qz').innerHTML='';return}
+if(!l.length){$('qz').innerHTML=`<p class="row">${nextQ()}</p>`;return}
 qi=Math.min(qi,l.length-1);const n=l[qi],x=P[OFF[q]+n-1],v=rec(r,q).m[n]?.[p],done=l.filter(i=>rec(r,q).m[i]?.[p]).length;
 $('qz').innerHTML=`<div class="g">${pic(x)}<div><p><b>${qi+1} / ${l.length}</b> <span class="mut">표시한 문제 ${done}</span></p>
 <div class="ch">${C.map((c,i)=>`<button data-c="${i+1}" aria-label="${i+1}번" class="${st.show?(i+1==x.a?'ok':st.c==i+1?'no':''):''}" ${st.show?'disabled':''}>${c}</button>`).join('')}</div>
 <p class="msg" role="status">${st.show?(st.c?st.c==x.a?'<b>맞았습니다.</b> 찍어서 맞혔다면 △를 누르세요.':`<b>틀렸습니다. 정답 ${C[x.a-1]}</b> 풀이를 보고 이해되면 △를 누르세요.`:`<b>정답 ${C[x.a-1]}</b> 이해한 정도를 표시하세요.`):v?`이번 회독 표시: ${L[v]}`:'답을 고르거나, 1회독이면 답부터 봐도 됩니다.'}</p>
 <div class="mm">${['o','t','x'].map(k=>`<button data-k="${k}" data-v="${k}" aria-label="${L[k]} 표시" aria-pressed="${v==k}"><span>${L[k]}</span></button>`).join('')}</div>
-<div class="row"><button data-go="-1" ${qi?'':'disabled'}>이전</button><button data-go="1" class="${st.show?'pri':''}" ${qi<l.length-1?'':'disabled'}>다음</button>${st.show?'<button data-ask>Claude에게 풀이 묻기</button>':'<button data-show>답 보기</button>'}</div>
+<div class="row"><button data-go="-1" ${qi?'':'disabled'}>이전</button>${qi<l.length-1?`<button data-go="1" class="${st.show?'pri':''}">다음</button>`:nextQ()}${st.show?'<button data-ask>Claude에게 풀이 묻기</button>':'<button data-show>답 보기</button>'}</div>
 <p style="margin-top:12px"><input data-m="${n}" aria-label="메모" placeholder="메모" value="${E(rec(r,q).n?.[n])}"></p><p class="mut" id="askm" role="status"></p></div></div>${st.show&&x.e?`<h3 style="font-size:17px;margin:0 0 8px">해설</h3>${pic({...x,i:x.e,t:'해설'})}`:''}`}
 const step=d=>{const l=qlist();qi=Math.max(0,Math.min(l.length-1,qi+d));st={};quiz()};
 const choose=c=>{if(st.show)return;const n=qlist()[qi],x=packs[cr]?.[OFF[cq]+n-1];if(!x)return;st={c,show:true};mark(n,c==x.a?'o':'x');table();sums();quiz()};
-$('qz').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.c)choose(+d.c);else if(d.go)step(+d.go);else if('show' in d){st={show:true};quiz()}else if(d.k){mark(qlist()[qi],d.k,true);table();sums();quiz()}
+$('qz').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.c)choose(+d.c);else if(d.go)step(+d.go);else if('nq' in d)open(cr,DO[DO.indexOf(cq)+1],pass);else if('show' in d){st={show:true};quiz()}else if(d.k){mark(qlist()[qi],d.k,true);table();sums();quiz()}
 else if('ask' in d){const x=packs[cr][OFF[cq]+qlist()[qi]-1],t=`전기기사 필기 문제입니다. 함께 붙여넣은 그림이 원문이고, 아래는 글자만 옮긴 것이라 수식이 빠져 있을 수 있습니다.\n\n${x.t}\n\n문제집 정답은 ${x.a}번입니다. 전기를 처음 공부하는 사람에게 설명하듯 짧게 알려 주세요.\n1. 풀이 순서\n2. 외울 공식 한 줄\n3. 다른 보기가 틀린 이유\n정답이 잘못된 것 같으면 꼭 말해 주세요.`,u='https://claude.ai/new?q='+encodeURIComponent(t);let ok=true;
 try{const g=$('qz').querySelector('.pic img'),v=document.createElement('canvas');v.width=g.naturalWidth;v.height=g.naturalHeight;v.getContext('2d').drawImage(g,0,0);await navigator.clipboard.write([new ClipboardItem({'image/png':new Promise(z=>v.toBlob(z,'image/png'))})])}catch{ok=false}
 $('askm').innerHTML=`${ok?'문제 그림을 복사했습니다. Claude 입력칸에서 Ctrl+V로 붙여넣고 보내세요.':'그림을 복사하지 못했습니다. 그림이 있는 문제는 화면을 캡처해 붙여넣으세요.'} <a target="_blank" rel="noopener" href="${E(u)}">Claude 열기</a>`;window.open(u,'_blank','noopener')}};
 document.addEventListener('keydown',e=>{if(!$('ex').hidden||!packs[cr]||e.ctrlKey||e.altKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const r=$('sheet').getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-80)return;if(/^[1-4]$/.test(e.key))choose(+e.key);else if(e.key=='ArrowRight')step(1);else if(e.key=='ArrowLeft')step(-1)});
-/* ---------- 외장하드의 전기 폴더에서 PDF 읽기 ---------- */
-let pulling=false;const say=t=>$('pm').textContent=t;
-async function pull(force){if(pulling)return;if(!Disk.ok){if(force)say('먼저 맨 위에서 외장하드를 연결해 주세요.');return}pulling=true;const done=[],bad=[],skip=[];try{
-const files=await Disk.list('전기');if(!files){say(`연결한 폴더(${Disk.folder}) 안에 전기 폴더가 없습니다. 전기 폴더가 들어 있는 27Plan 폴더를 연결해 주세요.`);return}
-const have=new Set((await Disk.list('전기기사/문제')||[]).map(x=>x[0])),pdf=files.filter(x=>/\.pdf$/i.test(x[0])),seen=new Set();let M;
-for(const[name,h]of pdf){let id='';try{M=M||await import(new URL('2027-lib/exam-pdf.js',location.href).href);id=M.roundOf(M.dateOf(name));if(id&&(seen.has(id)||have.has(id+'.json'))){seen.add(id);continue}
-say(`${name} 읽는 중`);const o=await M.convert(await(await h.getFile()).arrayBuffer(),n=>say(`${name} 읽는 중 ${n}%`));id=M.roundOf(o.date||M.dateOf(name));const r=RS.find(i=>PID(i)==id);if(r==null){skip.push(name);continue}
-if(seen.has(id))continue;const x={id,name:R[r],q:o.q};if(!okRound(x))throw Error('문항을 모두 읽지 못했습니다');if(!await Disk.run(()=>Disk.write(path(r),JSON.stringify(x))))throw Error('외장하드에 저장하지 못했습니다');seen.add(id);packs[r]=x.q;done.push(R[r]);if(r==cr)quiz()}catch(e){bad.push(`${name}: ${e.message}`)}}
-const got=new Set((await Disk.list('전기기사/문제')||[]).map(x=>x[0])),no=RS.filter(r=>!got.has(PID(r)+'.json')).map(r=>R[r]);
-say([done.length?`새로 가져옴: ${done.join(', ')}.`:'',`문제 ${RS.length-no.length}회분을 쓸 수 있습니다.`,no.length?`아직 없음: ${no.join(', ')}.`:'',skip.length?`일정에 없는 회차라 넘어감: ${skip.join(', ')}.`:'',bad.length?`읽지 못함: ${bad.join(' / ')}`:''].filter(Boolean).join(' '))
-}catch(e){say('외장하드를 읽지 못했습니다. 연결을 확인하고 다시 눌러 주세요.')}finally{pulling=false}}
-document.addEventListener('click',e=>{if(e.target.closest('[data-pull]'))pull(true)});
+/* ---------- 외장하드의 전기 폴더 목록 ---------- */
+const rank=n=>/교사용/.test(n)?3:/해설/.test(n)?2:/학생용/.test(n)?0:1;
+async function scan(ask){if(!Disk.ok){if(ask)say('먼저 맨 위에서 외장하드를 연결해 주세요.');return}try{const f=await Disk.list('전기');if(!f)return say(`연결한 폴더(${Disk.folder}) 안에 전기 폴더가 없습니다. 전기 폴더가 들어 있는 27Plan 폴더를 연결해 주세요.`);
+for(const[k,v]of lib)if(!v.picked)lib.delete(k);for(const[n,h]of f){if(!/\.pdf$/i.test(n))continue;const r=idOf(n),o=lib.get(r);if(!o||rank(n)>rank(o.name))lib.set(r,{name:n,get:()=>h.getFile()})}say(lib.size?(ask?`PDF ${lib.size}개를 찾았습니다.`:''):'전기 폴더에 PDF가 없습니다.');sums();today()}catch(e){say('외장하드를 읽지 못했습니다. 연결을 확인하고 다시 눌러 주세요.')}}
+// 파일을 열면 아직 안 푼 과목부터
+const firstQ=r=>DO.find(q=>Object.keys(rec(r,q).m).length<20)??DO[0];
+const openFile=r=>{const q=firstQ(r);open(r,q);if(!Object.keys(rec(r,q).m).length)$('tb').open=false};
+const resume=()=>{const c=all.cur;if(c&&typeof c.r=='string'&&DO.includes(c.q)&&RS().includes(c.r))open(c.r,c.q,c.p,0,true)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('scan' in d)scan(true);else if('pick' in d)$('pk').click();else if(d.open)openFile(d.open);else if('cont' in d)$('sheet').scrollIntoView({block:'start'})});
+$('pk').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=idOf(f.name);delete packs[r];lib.set(r,{name:f.name,picked:true,get:async()=>f});readPdf(r,lib.get(r)).then(q=>{sums();if(q)openFile(r)})};
 /* ---------- 실전 모의 ---------- */
-const EK=KEY+'-ex';let ex=null,sure=false;try{ex=JSON.parse(localStorage.getItem(EK))}catch{}if(!(ex&&R[ex.r]&&Array.isArray(ex.a)))ex=null;
+const EK=KEY+'-ex';let ex=null,sure=false;try{ex=JSON.parse(localStorage.getItem(EK))}catch{}if(ex&&OLD[ex.r])ex.r=OLD[ex.r];if(!(ex&&typeof ex.r=='string'&&Array.isArray(ex.a)))ex=null;
 const left=()=>Math.max(0,9000-Math.floor((Date.now()-ex.t0)/1000)),keepEx=()=>{try{ex?localStorage.setItem(EK,JSON.stringify(ex)):localStorage.removeItem(EK)}catch{}};
-const showEx=on=>{for(const x of document.querySelectorAll('section'))x.hidden=on!=(x.id=='ex')};
+const showEx=on=>{for(const x of document.querySelectorAll('section'))x.hidden=on!=(x.id=='ex')||(x.id=='sheet'&&!cr)};
 const PN=['전기자기학','전력공학','전기기기','회로·제어','설비기술기준'];
 async function exam(){const P=ex&&await pack(ex.r);if(!ex||!P)return;showEx(true);const x=P[ex.i],k=ex.a.filter(Boolean).length;
-$('ex').firstChild.innerHTML=`<div class="row sp"><h2 style="margin:0">${R[ex.r]} 실전 모의</h2><span id="tl"></span></div><div class="g">${pic(x)}<div><p><b>${PN[Math.floor(ex.i/20)]} ${ex.i+1}번</b> <span class="mut">답한 문제 ${k} / 100</span></p><div class="ch">${C.map((c,i)=>`<button data-c="${i+1}" aria-label="${i+1}번" aria-pressed="${ex.a[ex.i]==i+1}">${c}</button>`).join('')}</div>
+$('ex').firstChild.innerHTML=`<div class="row sp"><h2 style="margin:0">${nm(ex.r)} 실전 모의</h2><span id="tl"></span></div><div class="g">${pic(x)}<div><p><b>${PN[Math.floor(ex.i/20)]} ${ex.i+1}번</b> <span class="mut">답한 문제 ${k} / 100</span></p><div class="ch">${C.map((c,i)=>`<button data-c="${i+1}" aria-label="${i+1}번" aria-pressed="${ex.a[ex.i]==i+1}">${c}</button>`).join('')}</div>
 <div class="row"><button data-go="-1" ${ex.i?'':'disabled'}>이전</button><button data-go="1" class="pri" ${ex.i<99?'':'disabled'}>다음</button><button data-end>${sure?(k<100?`안 푼 ${100-k}문제를 두고 제출`:'정말 제출'):'제출'}</button><button data-quit>그만두기</button></div><div class="nm">${ex.a.map((a,i)=>`<button data-j="${i}" class="${a?'d':''}" ${i==ex.i?'aria-current="true"':''} aria-label="${i+1}번 문제">${i+1}</button>`).join('')}</div></div></div>`;tick()}
 const tick=()=>{if(!ex||$('ex').hidden)return;const t=left(),e=$('tl');if(e)e.textContent=`남은 시간 ${Math.floor(t/60)}:${P(t%60)}`;if(!t)submit()};
 async function submit(){const P=await pack(ex.r);if(!P||!ex)return;const e=ex;ex=null;keepEx();sure=false;const by=[0,0,0,0,0];
-Q.forEach((_,q)=>{const s=structuredClone(rec(e.r,q));for(let n=1;n<=20;n++){const i=OFF[q]+n-1,ok=e.a[i]==P[i].a;if(ok)by[q]+=5;s.m[n]=[ok?'o':'x','','']}save(id(e.r,q),s)});
-save('mock-'+Date.now(),{d:day(),s:by,name:R[e.r]});showEx(false);draw();$('xm').textContent=`${R[e.r]} 채점을 마쳤습니다. 평균 ${avg(by)}점`;$('ml').scrollIntoView({block:'center'})}
+Q.forEach((_,q)=>{const s=structuredClone(rec(e.r,q));for(let n=1;n<=20;n++){const i=OFF[q]+n-1,ok=e.a[i]==P[i].a;if(ok)by[q]+=5;if(!s.m[n]||(!ok&&last(s.m[n])=='o'))s.m[n]=[ok?'o':'x','','']}save(id(e.r,q),s)});
+save('mock-'+Date.now(),{d:day(),s:by,name:nm(e.r)});showEx(false);draw();$('xm').textContent=`${nm(e.r)} 채점을 마쳤습니다. 평균 ${avg(by)}점`;$('ml').scrollIntoView({block:'center'})}
 $('ex').onclick=e=>{const b=e.target.closest('button');if(!b||!ex)return;const d=b.dataset;if(d.c){const v=+d.c;ex.a[ex.i]=ex.a[ex.i]==v?0:v}else if(d.go)ex.i=Math.max(0,Math.min(99,ex.i+ +d.go));else if(d.j)ex.i=+d.j;else if('end' in d){if(sure)return submit();sure=true;return exam()}else{if(b.textContent=='그만두기')return b.textContent='답을 버리고 그만두기';ex=null;keepEx();sure=false;showEx(false);return draw()}sure=false;keepEx();exam()};
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-ex]');if(!b)return;const r=+b.dataset.ex;if(!await pack(r))return $('xm').textContent='이 회차의 문제가 없습니다. 외장하드에서 문제 가져오기를 먼저 눌러 주세요.';$('xm').textContent='';ex={r,t0:Date.now(),i:0,a:Array(100).fill(0)};keepEx();await exam();scrollTo({top:0})});setInterval(tick,1000);
-function sums(){const c=Q.map((_,q)=>RS.reduce((a,r)=>{const[x,y]=count(r,q);return[a[0]+x,a[1]+y]},[0,0]));
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-ex]');if(!b)return;const r=cr;if(!await pack(r))return $('xm').textContent='이 파일의 문제를 읽지 못했습니다. 외장하드 연결을 확인해 주세요.';$('xm').textContent='';ex={r,t0:Date.now(),i:0,a:Array(100).fill(0)};keepEx();await exam();scrollTo({top:0})});setInterval(tick,1000);
+function sums(){const c=Q.map((_,q)=>RS().reduce((a,r)=>{const[x,y]=count(r,q);return[a[0]+x,a[1]+y]},[0,0]));
 $('subs').innerHTML=Q.map((q,i)=>{const[o,n]=c[i],p=n?Math.round(o/n*100):0;return `<div class="sub"><b>${q}</b><span class="trk"><i style="width:${p}%"></i><u style="left:${G[i]}%"></u></span><span>${n?p+'%':'-'} <small>${n?`${o}/${n}`:''} 목표 ${G[i]}</small></span></div>`}).join('');
-$('mx').innerHTML=RS.map(i=>[R[i],i]).map(([r,i])=>`<tr><th>${r}</th>${Q.map((q,j)=>{const[o,n]=count(i,j);return `<td><button data-r="${i}" data-q="${j}" class="${n==20?'d':''}" aria-label="${r} ${q}">${n?o+'/'+n:'-'}</button></td>`}).join('')}</tr>`).join('');
+const F=RS();$('mx').innerHTML=F.length?F.map(i=>`<tr class="${i==cr?'cur':''}"><th><button data-open="${E(i)}">${E(nm(i))}</button></th>${DO.map(j=>{const[o,n]=count(i,j);return `<td><button data-r="${E(i)}" data-q="${j}" class="${n==20?'d':''}" aria-label="${E(nm(i))} ${Q[j]}">${n?o+'/'+n:'-'}</button></td>`}).join('')}</tr>`).join(''):'<tr><td colspan="6">맨 위에서 외장하드를 연결하면 전기 폴더의 PDF가 여기에 나옵니다.</td></tr>';
 const w=wrong().filter(x=>$('fs').value==''||x.q==$('fs').value);$('wn').textContent=w.length?`${w.length}문제. X부터 보여 줍니다.`:'표시한 △, X 문제가 여기에 모입니다.';
-$('wl').innerHTML=w.sort((a,b)=>(b.v=='x')-(a.v=='x')).slice(0,80).map(x=>`<div class="h"><b data-v="${x.v}">${L[x.v]}</b><div>${R[x.r]} ${Q[x.q]} <b>${OFF[x.q]+x.n}번</b>${x.t?`<br><small>${E(x.t)}</small>`:''}</div><button data-r="${x.r}" data-q="${x.q}" data-pp="${Math.min(2,x.p)}" data-qn="${x.n}">다시 풀기</button></div>`).join('')+(w.length>80?`<p class="mut">나머지 ${w.length-80}문제는 과목을 골라서 보세요.</p>`:'')}
+$('wl').innerHTML=w.sort((a,b)=>(b.v=='x')-(a.v=='x')).slice(0,80).map(x=>`<div class="h"><b data-v="${x.v}">${L[x.v]}</b><div>${E(nm(x.r))} ${Q[x.q]} <b>${OFF[x.q]+x.n}번</b>${x.t?`<br><small>${E(x.t)}</small>`:''}</div><button data-r="${E(x.r)}" data-q="${x.q}" data-pp="${Math.min(2,x.p)}" data-qn="${x.n}">다시 풀기</button></div>`).join('')+(w.length>80?`<p class="mut">나머지 ${w.length-80}문제는 과목을 골라서 보세요.</p>`:'')}
 function mocks(){$('ml').innerHTML=vals('mock-').sort((a,b)=>b[1].d.localeCompare(a[1].d)||b[0].localeCompare(a[0])).map(([k,m])=>{const a=avg(m.s),lo=m.s.map((v,i)=>+v<40?Q[i]:'').filter(Boolean),ok=a>=60&&!lo.length;return `<div class="h"><b data-v="${ok?'o':'x'}">${ok?'O':'X'}</b><div><b>${E(m.d)} ${m.name?E(m.name)+' ':''}평균 ${a}점</b> ${ok?'합격선':lo.length?'과락: '+lo.join(', '):'평균 60점 미만'}<br><small>${m.s.map((v,i)=>Q[i]+' '+ +v).join(', ')}</small></div><button data-del="${E(k)}">삭제</button></div>`}).join('')}
 const mins=()=>{const t=all['log-'+day()]?.t||0,s=vals('log-').reduce((a,[,v])=>a+(+v.t||0),0);return[t,s]};let t0=0;try{t0=+localStorage.getItem(KEY+'-t0')||0;if(Date.now()-t0>4*36e5)t0=0}catch{}
 function clock(){const[t,s]=mins(),r=t0?Math.floor((Date.now()-t0)/6e4):0;$('tm').textContent=t0?'공부 끝':'공부 시작';$('tt').textContent=`오늘 ${t+r}분, 지금까지 ${((s+r)/60).toFixed(1)}시간`}
 $('tm').onclick=()=>{if(t0){const k='log-'+day(new Date(t0)),m=Math.round((Date.now()-t0)/6e4);t0=0;if(m)save(k,{t:(all[k]?.t||0)+m})}else t0=Date.now();try{localStorage.setItem(KEY+'-t0',t0)}catch{}clock()};setInterval(clock,20000);
-function today(){const d=day(),l=plan[d];$('today').innerHTML=l?'오늘 풀 문제: '+l.map(([r,q])=>`<button data-r="${r}" data-q="${q}">${R[r]} ${Q[q]}</button>`).join(''):MOCK[d]?`오늘은 실전 모의: <button data-ex="${MOCK[d]}">${R[MOCK[d]]} 시작</button>`:d<'2027-01-01'?`1/1 시작: <button data-r="0" data-q="0">${R[0]} ${Q[0]}</button>`:'오늘은 달력에 적힌 과목의 다시 볼 문제를 풉니다.'}
+function today(){$('today').innerHTML=cr?`이어서 풀기: <button data-cont>${E(nm(cr))} ${Q[cq]}</button>`:'아래에서 기출 파일을 열면 시작됩니다.'}
 const note=()=>{$('nt').value=all['note-'+$('ns').value]?.t||''};
 function draw(){const a=document.activeElement;if(!(a&&a.dataset.m))sheet();sums();mocks();today();clock();if(a!=$('nt'))note()}
-const open=(r,q,p,n)=>{opened=null;qn=+n||0;cr=+r;cq=+q;if(p==null){const m=Object.values(rec(cr,cq).m);p=m.length<20?0:m.some(x=>need(x,1)&&!x[1])?1:m.some(x=>need(x,2))?2:0}pass=+p;sheet();$('sheet').scrollIntoView({block:'start'})};
+const open=(r,q,p,n,quiet)=>{if(cr!=r)$('qz').innerHTML='';opened=null;qn=+n||0;cr=r;cq=+q;if(p==null){const m=Object.values(rec(cr,cq).m);p=m.length<20?0:m.some(x=>need(x,1)&&!x[1])?1:m.some(x=>need(x,2))?2:0}pass=+p;if(!quiet)save('cur',{r:cr,q:cq,p:pass});$('fl').open=false;sheet();sums();today();if(!quiet)$('sheet').scrollIntoView({block:'start'})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)open(b.dataset.r,b.dataset.q,b.dataset.pp,b.dataset.qn)});
-$('ps').onclick=e=>{const b=e.target.closest('button');if(b){pass=+b.dataset.p;sheet()}};
+$('ps').onclick=e=>{const b=e.target.closest('button');if(b){pass=+b.dataset.p;save('cur',{r:cr,q:cq,p:pass});sheet()}};
 $('qs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset.n,on=mark(n,b.dataset.v,true);for(const x of b.parentNode.querySelectorAll('button'))x.setAttribute('aria-pressed',on&&x==b);sums();quiz()};
 $('sheet').onchange=e=>{const n=e.target.dataset.m;if(!n)return;const s=structuredClone(rec(cr,cq));s.n=s.n||{};if(e.target.value.trim())s.n[n]=e.target.value.trim();else delete s.n[n];save(id(cr,cq),s);sums();table()};
 $('fs').innerHTML='<option value="">전체 과목</option>'+Q.map((q,i)=>`<option value="${i}">${q}</option>`).join('');$('fs').onchange=sums;$('ns').innerHTML=Q.map((q,i)=>`<option value="${i}">${q}</option>`).join('');$('ns').onchange=note;$('nt').oninput=()=>save('note-'+$('ns').value,{t:$('nt').value});
 $('mk').innerHTML=Q.map((q,i)=>`<div><label for="k${i}">${q}</label><input id="k${i}" type="number" inputmode="numeric" min="0" max="100" step="1"></div>`).join('');
 $('mf').noValidate=true;$('mf').onsubmit=e=>{e.preventDefault();const s=Q.map((_,i)=>$('k'+i).value);if(s.some(v=>v===''||+v<0||+v>100||!Number.isInteger(+v)))return $('me').textContent='다섯 과목 점수를 0~100으로 모두 적어 주세요.';$('me').textContent='';save('mock-'+Date.now(),{d:day(),s:s.map(Number)});$('mf').reset();mocks()};
 $('ml').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;if(b.textContent=='삭제')return b.textContent='정말 삭제';save(b.dataset.del,{del:true});mocks()};
-addEventListener('storage',e=>{if(e.key==KEY){try{all=JSON.parse(e.newValue)||{}}catch{}draw()}});
-const f=(plan[day()]||[[0,0]])[0];cr=f[0];cq=f[1];draw();exam();Disk.mount($('disk'),sync);
+addEventListener('storage',e=>{if(e.key==KEY){try{all=up(JSON.parse(e.newValue)||{})}catch{}draw()}});
+draw();resume();exam();Disk.mount($('disk'),sync);
 }</script></body></html>
