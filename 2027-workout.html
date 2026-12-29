@@ -157,9 +157,10 @@ E:[['밴드 숄더 프레스','4 × 10~15'],['레터럴 레이즈','5 × 15~20']
 const core={A:['3 × 40초','2 × 30초'],B:['3 × 60초','3 × 40초'],C:['4 × 45초','3 × 45초'],D:['3 × 45초','2 × 40초'],E:['4 × 60초','3 × 50초']};
 const cardio=t=>[['순환 유산소',t],['제자리 무릎 들기','40초'],['케틀벨 스윙','40초'],['슬로우 버피','40초'],['섀도복싱','40초']];
 const jeju=[['푸시업','4 × 12~20'],['런지','4 × 12 (한쪽)'],['밴드 로우','4 × 15'],['플랭크','3 × 60초']];
+const start='1/1은 금요일 운동으로 시작. 1/2 인바디 측정과 걷기, 1/3 휴식';
 // 52주: 1/4(월)부터
 const wk=[
-['기준','1/1~3은 장보기와 매트, 의자 준비. 운동별로 몇 회 되는지 기록. 인바디 재측정'],['쌓기','세트마다 +1회'],['쌓기','횟수 상한을 채운 운동은 3초 내리기로. 1/18~21 필기 접수'],['쌓기','5회 출석이 목표. 하루 빠지면 금요일 운동을 생략'],
+['기준','운동별로 몇 회 되는지 기록. 무리하지 말고 자세부터'],['쌓기','세트마다 +1회'],['쌓기','횟수 상한을 채운 운동은 3초 내리기로. 1/18~21 필기 접수'],['쌓기','5회 출석이 목표. 하루 빠지면 금요일 운동을 생략'],
 ['회복','세트 절반. 주말은 설 연휴 이동과 걷기'],['시험','2/9까지 연휴. 월, 화, 수 전신으로 3회 각 30분. 2/12부터 필기 기간'],['시험','월 상체, 화 하체, 수 등, 각 앞의 두 운동만. 시험 전날은 휴식'],['시험','필기를 마쳤으면 5일 복귀, 아니면 지난주와 동일'],
 ['기준','새 표로 교체. 세트가 늘어난 만큼 밴드 강도는 그대로'],['쌓기','세트마다 +1회. 주말 러닝 시작'],['쌓기','첫 운동을 한 단계 어렵게'],['쌓기','이달 가장 많은 양. 3/22~25 실기 접수'],['회복','세트 절반. 허리둘레를 1월과 비교'],
 ['쌓기','3월 넷째 주 횟수에서 다시 시작, +1회'],['시험','4/18 실기. 월, 화, 수만 하고 목요일부터 산책'],['쌓기','5일 복귀. 시험으로 밀린 잠부터 보충'],['회복','세트 절반으로 여행 준비. 5/1 말레이시아 출발'],
@@ -185,7 +186,7 @@ const day=(t,a)=>`<div><h3>${t}</h3><ul>${ex(a)}</ul></div>`;
 function show(m){cur=m;const [t,k,p,rice,b,s,card,pro,foc]=M[m],kc=K[k],sum=kc.reduce((x,y)=>x+y),pr=m?W[m-1]:97.1,now=new Date();
 const ws=wk.map((x,i)=>[i,...x]).filter(x=>mon(x[0]).getMonth()==m);
 $('months').innerHTML=M.map((_,i)=>`<button id="b${i+1}" aria-pressed="${i==m}">${i+1}월</button>`).join('');
-$('top').innerHTML=`<h2>${m+1}월: ${t}</h2><div class="key"><div><b>${W[m].toFixed(1)}kg</b><span>월말 목표 ${pr>W[m]?`(-${(pr-W[m]).toFixed(1)}kg)`:'(유지)'}</span></div><div><b>${sum.toLocaleString()}</b><span>하루 kcal</span></div><div><b>${p}g</b><span>하루 단백질</span></div><div><b>${rice}</b><span>점심, 저녁 밥 한 끼</span></div></div><h3>주차별 진행</h3>`+ws.map(([i,g,x],j)=>{const d=mon(i),e=new Date(2027,0,10+7*i),w=pr-(pr-W[m])*(j+1)/ws.length,n=now>=d&&now<new Date(2027,0,11+7*i);return `<div class="wk${n?' now':''}"><b>${f(d)}~${f(e)}</b><span class="tag">${g}</span><span>${w.toFixed(1)}kg</span><p>${x}</p></div>`}).join('');
+$('top').innerHTML=`<h2>${m+1}월: ${t}</h2><div class="key"><div><b>${W[m].toFixed(1)}kg</b><span>월말 목표 ${pr>W[m]?`(-${(pr-W[m]).toFixed(1)}kg)`:'(유지)'}</span></div><div><b>${sum.toLocaleString()}</b><span>하루 kcal</span></div><div><b>${p}g</b><span>하루 단백질</span></div><div><b>${rice}</b><span>점심, 저녁 밥 한 끼</span></div></div><h3>주차별 진행</h3>`+(m?'':`<div class="wk"><b>1/1~1/3</b><span class="tag">시작</span><span>97.1kg</span><p>${start}</p></div>`)+ws.map(([i,g,x],j)=>{const d=mon(i),e=new Date(2027,0,10+7*i),w=pr-(pr-W[m])*(j+1)/ws.length,n=now>=d&&now<new Date(2027,0,11+7*i);return `<div class="wk${n?' now':''}"><b>${f(d)}~${f(e)}</b><span class="tag">${g}</span><span>${w.toFixed(1)}kg</span><p>${x}</p></div>`}).join('');
 $('how').textContent=how[b];
 $('days').innerHTML=(m==6||m==7?day('제주 기간 맨몸 전신 (주 2회)',jeju):'')+day('월: 가슴, 삼두',D[b])+day('화: 하체, 코어',T[b])+day('수: 등, 전완',R[b])+day('목: 조용한 유산소, 복부',[...cardio(card.split(' + ')[0].slice(2)+', 4동작 반복, 사이 20초 휴식'),['플랭크',core[b][0]],['사이드 플랭크',core[b][1]+' (한쪽)']])+day('금: 어깨, 보완',F[b])+day('주말',[['토: 야외 활동',card.split(' + ')[1].slice(3),''],['일: 완전 휴식','스트레칭 10분','']]);
 $('food').innerHTML=`<div><h3>끼니별 배분</h3>${[['05:50 운동 전','물 300~500ml, 바나나 반 개'+(kc[0]>50?'~1개':'')],['07:10 아침',brk.join('<br>')],['12:00 점심',`회사 식단, 단백질 반찬 + 채소 2가지 + 밥 ${rice}`],['저녁',`오른쪽 메뉴 + 밥 ${rice}. 고기나 생선은 180~200g(단백질 45~50g)`]].map((x,i)=>`<div class="meal"><b>${x[0]}</b><i>${kc[i]}kcal</i><span>${x[1].replace('오른쪽 메뉴','요일별 저녁 메뉴')}</span></div>`).join('')}<small>아침은 셋을 돌려 먹습니다. 양은 끼니 칼로리에 맞춰 조절합니다.</small></div>
