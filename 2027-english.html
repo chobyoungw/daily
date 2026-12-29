@@ -228,6 +228,7 @@ const click=async()=>{try{if(state=='ask'){if(await root.requestPermission({mode
 if(state=='none'||state=='ok'){const h=await showDirectoryPicker({id:'plan2027',mode:'readwrite'});await chain;root=h;await tx('kv','readwrite',s=>s.put(h,'root'));show('busy')}return full()}catch(e){if(e.name!='AbortError')show('error',e.message)}};
 return{read,write,run,full,get ok(){return !!root&&state!='ask'&&state!='missing'&&state!='none'},
 file:async(path,blob)=>{await tx('files','readwrite',s=>s.put(blob,path));return full()},
+keep:(path,blob)=>tx('files','readwrite',s=>s.put(blob,path)),
 pending:path=>tx('files','readonly',s=>s.get(path)).catch(()=>null),
 async mount(e,f){el=e;sync=f;el.innerHTML='<span role="status"></span> <button type="button"></button>';el.querySelector('button').onclick=click;navigator.storage?.persist?.().catch(()=>{});
 if(!can)return show('no');show('none');try{root=await tx('kv','readonly',s=>s.get('root'))||null}catch{}if(!root)return;
