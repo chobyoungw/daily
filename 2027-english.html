@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>원미닛 스피킹 랩</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10172a);--ink:light-dark(#15203a,#e7ecf5);--mut:light-dark(#566076,#a5b0c6);--soft:light-dark(#e8edfb,#1b2542);--line:light-dark(#d0d8e8,#34415f);--acc:light-dark(#1f45c4,#9db2ff);--rec:light-dark(#c4213d,#ff8095);--add:light-dark(#8a5200,#ffc46b);--hero:light-dark(#1b3796,#182a68)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gothic A1","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.band{padding:24px max(3vw,16px)}.in{max-width:1240px;margin:auto}.hero{background:var(--hero);color:#fff}.hero a{color:#fff}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;font-weight:800}h2{font-size:22px;margin:0 0 10px;font-weight:800}p{margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.sp{justify-content:space-between}
+button,.btn{font:600 16px "Gothic A1",sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.pri{background:var(--acc);color:var(--bg);border-color:var(--acc)}.recb{background:var(--rec);color:var(--bg);border-color:var(--rec)}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #ffd166;outline-offset:1px}
+input,textarea{font:inherit;color:inherit;width:100%;min-height:44px;border:1px solid var(--mut);border-radius:6px;background:var(--bg);padding:9px 11px}label{font-weight:600;font-size:14px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px}@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+iframe{width:100%;aspect-ratio:16/9;border:0;background:#000}.soft{background:var(--soft)}small,.mut{color:var(--mut);font-size:14px}
+.takes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}.takes button{display:block;padding:8px 12px;text-align:start}.takes b{display:block;font-size:24px;line-height:1.2}.takes [aria-pressed=true]{background:var(--acc);color:var(--bg)}
+#sv{white-space:pre-wrap;max-height:260px;overflow:auto;padding:12px 0;font-size:18px}#sv.blur{filter:blur(7px);user-select:none}
+.diff{line-height:2;font-size:17px}.miss{color:var(--rec);text-decoration:line-through}.add{color:var(--add);font-weight:600}audio{width:100%;margin:8px 0}
+.h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;border-top:1px solid var(--line);padding:10px 0;align-items:center}.bar{display:block;height:8px;background:var(--acc);border-radius:4px;margin-top:6px}
+#msg{min-height:1.6em;font-weight:600;color:var(--rec)}
+</style></head><body>
+<header class="band hero"><div class="in"><div class="row sp"><h1>원미닛 스피킹 랩</h1><a href="2027-calendar.html">달력</a></div><div class="disk" id="disk"></div></div></header>
+<section class="band"><div class="in"><div class="row sp" style="margin-bottom:14px"><h2 id="sid" style="margin:0"></h2><button id="new">새 영상 시작</button></div><div class="cols">
+<div><label for="url">유튜브 주소</label><input id="url" type="url" placeholder="https://www.youtube.com/watch?v="><p class="row" style="margin-top:8px" id="find"></p><div id="vid"></div></div>
+<div><label for="title">제목</label><input id="title" maxlength="80" placeholder="예: 부산 여행 이야기"><div style="height:10px"></div><label for="script">원본 스크립트</label><textarea id="script" rows="9" placeholder="유튜브 설명 아래 '스크립트 표시'에서 1분 구간을 복사해 붙여넣으세요"></textarea><p class="row" style="margin-top:8px"><button id="tts">읽어 주기</button><button id="slow">천천히</button><button id="stop">멈춤</button><small id="wc"></small></p></div></div></div></section>
+<section class="band soft"><div class="in"><h2>말하기 4회</h2><div class="takes" id="takes"></div><div class="cols"><div><p id="tip" class="mut"></p><button id="tog"></button><div id="sv"></div></div>
+<div><div class="row"><button class="recb" id="rec">말하기 시작</button><b id="sec">0:00</b><small>목표 1:00, 3분이 되면 자동으로 끝남</small></div><p id="msg" role="status"></p><div id="aud"></div><label for="said">내가 말한 문장 (자동 받아쓰기)</label><textarea id="said" rows="5" placeholder="자동으로 적히지 않으면 여기를 누르고 Win + H로 받아쓰기를 켜세요"></textarea><p class="row" style="margin-top:8px"><button class="pri" id="cmp">원문과 비교</button><button id="next">다음 Take</button></p><div id="res"></div></div></div></div></section>
+<section class="band"><div class="in cols"><div><h2>Claude 분석</h2><p>분석 요청을 복사해 Claude에 붙여넣고, 받은 답을 아래에 붙여넣으면 함께 저장됩니다.</p><p class="row"><button class="pri" id="copy">분석 요청 복사</button><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Claude 열기</a></p><label for="note">분석 결과와 메모</label><textarea id="note" rows="9"></textarea></div>
+<div><h2>지난 기록</h2><p id="stat"></p><div id="hist"></div></div></div></section>
+<script>// 외장하드 폴더에 자동 저장 (Edge, Chrome). 폴더 허락은 IndexedDB에 기억한다
+window.Disk=(()=>{
+const idb=new Promise((ok,no)=>{const r=indexedDB.open('plan-disk',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');r.result.createObjectStore('files')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+idb.catch(()=>{});
+const tx=async(s,m,f)=>{const d=await idb;return new Promise((ok,no)=>{const t=d.transaction(s,m),q=f(t.objectStore(s));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})};
+let root=null,state='none',info='',sync=async()=>{},el=null,chain=Promise.resolve(),dirty=false;
+const can='showDirectoryPicker' in window,clock=()=>new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+const T={none:['기록을 외장하드에 자동 저장하려면 폴더를 한 번 골라 주세요.','외장하드 연결'],ask:['외장하드 저장을 다시 허용해 주세요.','다시 연결'],missing:['외장하드를 찾을 수 없습니다. 기록은 이 기기에 보관했다가 연결되면 저장합니다.','다시 확인'],busy:['외장하드에 저장하는 중입니다.',''],ok:['외장하드에 저장됨','폴더 바꾸기'],error:['외장하드에 저장하지 못했습니다. 기록은 이 기기에 있습니다.','다시 시도'],no:['이 브라우저는 외장하드 자동 저장을 지원하지 않습니다. 서피스의 Edge나 Chrome에서 열어 주세요.','']};
+const show=(s,i='')=>{state=s;info=i;if(!el)return;el.dataset.s=s;el.querySelector('span').textContent=T[s][0]+(s=='ok'?` ${clock()} (${root.name})`:i?` (${i})`:'');const b=el.querySelector('button');b.textContent=T[s][1];b.hidden=!T[s][1]};
+const probe=async()=>{for await(const k of root.keys())break};
+const at=async(path,create)=>{const p=path.split('/'),n=p.pop();let d=root;for(const x of p)d=await d.getDirectoryHandle(x,{create});return d.getFileHandle(n,{create})};
+const write=async(path,data)=>{const w=await(await at(path,true)).createWritable();try{await w.write(data);await w.close()}catch(e){await w.abort().catch(()=>{});throw e}};
+const read=async path=>{await probe();try{return await(await at(path,false)).getFile()}catch(e){if(e.name=='NotFoundError')return null;throw e}};
+// 저장은 순서대로. 실패하면 보관해 두었다가 다시 맞춘다
+const run=f=>{dirty=true;if(!root||state=='ask'||state=='none'||state=='no')return Promise.resolve(false);const p=chain.then(async()=>{show('busy');try{await probe();await f();dirty=false;show('ok');return true}catch(e){if(e.name=='NotAllowedError')show('ask');else{let gone=false;try{await probe()}catch{gone=true}show(gone?'missing':'error',gone?'':e.name=='QuotaExceededError'?'공간 부족':e.message)}return false}});chain=p;return p};
+const full=()=>run(async()=>{await sync();for(const k of await tx('files','readonly',s=>s.getAllKeys())){const b=await tx('files','readonly',s=>s.get(k));await write(k,b);await tx('files','readwrite',s=>s.delete(k))}});
+const click=async()=>{try{if(state=='ask'){if(await root.requestPermission({mode:'readwrite'})!='granted')return;show('busy');return full()}
+if(state=='none'||state=='ok'){const h=await showDirectoryPicker({id:'plan2027',mode:'readwrite'});await chain;root=h;await tx('kv','readwrite',s=>s.put(h,'root'));show('busy')}return full()}catch(e){if(e.name!='AbortError')show('error',e.message)}};
+return{read,write,run,full,get ok(){return !!root&&state!='ask'&&state!='missing'&&state!='none'},
+file:async(path,blob)=>{await tx('files','readwrite',s=>s.put(blob,path));return full()},
+pending:path=>tx('files','readonly',s=>s.get(path)).catch(()=>null),
+async mount(e,f){el=e;sync=f;el.innerHTML='<span role="status"></span> <button type="button"></button>';el.querySelector('button').onclick=click;navigator.storage?.persist?.().catch(()=>{});
+if(!can)return show('no');show('none');try{root=await tx('kv','readonly',s=>s.get('root'))||null}catch{}if(!root)return;
+if(await root.queryPermission({mode:'readwrite'})=='granted'){show('busy');await full()}else show('ask');
+},retry(){if(root&&(state=='missing'||state=='error'))full()}}})();
+setInterval(()=>Disk.retry(),15000);addEventListener('focus',()=>Disk.retry());
+document.head.insertAdjacentHTML('beforeend','<style>.disk{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px;padding:8px 14px;background:#ffd166;color:#2a1118;border-radius:6px;font-weight:600}.disk[data-s=ok],.disk[data-s=busy]{background:#0003;color:#fff}.disk button{border:1px solid currentColor;min-height:44px;padding:0 14px;color:inherit}.disk span{flex:1 1 220px}</style>');
+</script>
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),P=x=>String(x).padStart(2,'0'),fmt=s=>Math.floor(s/60)+':'+P(s%60);
+const KEY='english2027',day=()=>{const n=new Date();return `${n.getFullYear()}-${P(n.getMonth()+1)}-${P(n.getDate())}`};
+let all={};try{all=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+let S=null,k=0,showS=true,rec=null;
+const live=()=>Object.values(all).filter(x=>!x.del).sort((a,b)=>b.id.localeCompare(a.id,'en',{numeric:true}));
+const fresh=()=>{const d=day();let n=1;while(all[`${d}-${n}`])n++;return{id:`${d}-${n}`,at:0,url:'',title:'',script:'',note:'',r:[{},{},{},{}]}};
+const used=s=>s.script||s.url||s.title||s.note||s.r.some(x=>x.text||x.audio);
+const csv=()=>'\ufeff날짜,제목,Take 1,Take 2,Take 3,Take 4,주소\n'+live().reverse().map(s=>[s.id,s.title,...s.r.map(x=>x.score??''),s.url].map(v=>{v=String(v??'');if(/^[=+@\-]/.test(v))v="'"+v;return `"${v.replace(/"/g,'""')}"`}).join(',')).join('\n');
+const J=x=>JSON.stringify(x,null,1);
+const one=async s=>{await Disk.write(`영어/${s.id}/기록.json`,J(s));if(s.script)await Disk.write(`영어/${s.id}/스크립트.txt`,s.script);if(s.note)await Disk.write(`영어/${s.id}/분석.txt`,s.note)};
+const index=async()=>{await Disk.write('영어/전체기록.json',J(all));await Disk.write(`백업/영어-${day()}.json`,J(all));await Disk.write('영어/전체기록.csv',csv())};
+// 연습마다 나중에 고친 쪽을 쓴다
+const sync=async()=>{const f=await Disk.read('영어/전체기록.json');let d={};if(f){const t=await f.text();try{d=JSON.parse(t);if(!d||typeof d!='object'||Array.isArray(d))throw 0}catch{d={};await Disk.write(`백업/영어-손상-${Date.now()}.json`,t)}}
+const push=[];for(const i in d)if(d[i]&&Array.isArray(d[i].r)&&(!all[i]||(d[i].at||0)>(all[i].at||0)))all[i]=d[i];for(const i in all)if(!d[i]||(all[i].at||0)>(d[i].at||0))push.push(all[i]);
+keep();if(all[S.id]&&all[S.id].at>S.at&&!rec){S=all[S.id];draw()}else hist();for(const s of push)await one(s);if(f||push.length)await index()};
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(all))}catch{msg('이 기기의 저장 공간이 부족합니다. 외장하드를 연결해 주세요.')}};
+let tm;const save=(s=S)=>{if(!used(s)&&!all[s.id])return;s.at=Date.now();all[s.id]=s;keep();hist();clearTimeout(tm);tm=setTimeout(()=>{if(Disk.ok)Disk.full()},900)};
+const msg=t=>$('msg').textContent=t;
+// 원문 비교: 축약형을 풀고 단어 단위로 맞춘다
+const tok=t=>String(t||'').replace(/[‘’]/g,"'").replace(/\[[^\]]*\]/g,' ').replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g,' ').split('\n').map(l=>l.replace(/^\s*[A-Za-z][A-Za-z .'-]{0,14}:\s+/,'')).join(' ').toLowerCase().replace(/\bcannot\b|\bcan't\b/g,'can not').replace(/\bwon't\b/g,'will not').replace(/n't\b/g,' not').replace(/'re\b/g,' are').replace(/'m\b/g,' am').replace(/'ll\b/g,' will').replace(/'ve\b/g,' have').replace(/'d\b/g,' would').replace(/\blet's\b/g,'let us').replace(/\b(it|that|what|there|he|she|here|where|who|how)'s\b/g,'$1 is').replace(/'s\b/g,'').split(/[^a-z0-9]+/).filter(Boolean).map(w=>/^\d+$/.test(w)&&+w<13?['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'][+w]:w);
+const diff=(a,b)=>{const n=a.length,m=b.length,L=Array.from({length:n+1},()=>new Uint16Array(m+1));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]==b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);const o=[];let i=0,j=0;while(i<n||j<m){const[t,w]=i<n&&j<m&&a[i]==b[j]?['eq',(j++,a[i++])]:j>=m||(i<n&&L[i+1][j]>=L[i][j+1])?['miss',a[i++]]:['add',b[j++]];const l=o[o.length-1];l&&l[0]==t?l[1].push(w):o.push([t,[w]])}return{o,eq:L[0][0]}};
+const yt=u=>(String(u).match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/)||[])[1];
+$('find').innerHTML=[['1분 영어회화','1분 영어회화'],['1 minute English conversation','영어로 검색'],['원어민 일상 영어 쉐도잉','쉐도잉 영상']].map(([q,t])=>`<a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}">${t}</a>`).join('');
+function video(){const i=yt(S.url);if($('vid').dataset.i==(i||''))return;$('vid').dataset.i=i||'';$('vid').innerHTML=i?`<iframe src="https://www.youtube-nocookie.com/embed/${i}" title="유튜브 영상" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><p><a href="https://www.youtube.com/watch?v=${i}" target="_blank" rel="noopener">유튜브에서 열기</a></p>`:''}
+const tips=['스크립트를 보면서 영상의 리듬대로 읽어 보세요.','틀렸던 부분을 신경 쓰며 다시 말해 보세요.','스크립트를 가리고 기억나는 만큼 말해 보세요.','스크립트 없이 1분 안에 끝까지 말해 보세요.'];
+let au=null;
+async function audio(){const r=S.r[k],id=S.id,n=k;if(au)URL.revokeObjectURL(au);au=null;$('aud').innerHTML='';if(!r.audio)return;let b=await Disk.pending(r.audio);if(!b&&Disk.ok)b=await Disk.read(r.audio).catch(()=>null);if(S.id!=id||k!=n)return;if(!b){$('aud').innerHTML='<small>녹음 파일은 외장하드에 있습니다. 연결하면 들을 수 있습니다.</small>';return}au=URL.createObjectURL(b);const a=document.createElement('audio');a.controls=true;a.src=au;$('aud').replaceChildren(a)}
+function takes(){$('takes').innerHTML=S.r.map((r,i)=>`<button data-i="${i}" aria-pressed="${i==k}">Take ${i+1}<b>${r.score!=null?r.score+'%':'-'}</b></button>`).join('');$('sv').className=showS?'':'blur';$('sv').textContent=S.script||'원본 스크립트를 먼저 넣어 주세요.';$('tog').textContent=showS?'스크립트 가리기':'스크립트 보기';$('tip').textContent=tips[k];$('next').hidden=k>2;$('sec').textContent=fmt(S.r[k].secs||0);const n=tok(S.script).length;$('wc').textContent=n?n+'단어':''}
+function result(){const r=S.r[k];if(r.score==null){$('res').innerHTML='';return}const d=diff(tok(S.script),tok(r.text));$('res').innerHTML=`<p><b>일치율 ${r.score}%</b> <span class="miss">빠진 말</span> <span class="add">다르게 말한 것</span></p><p class="diff">${d.o.map(([t,w])=>`<span class="${t}">${E(w.join(' '))}</span>`).join(' ')}</p>`}
+function hist(){const l=live(),f=l.filter(s=>s.r[3].score!=null);$('stat').textContent=l.length?`연습 ${l.length}편, 끝까지 마친 ${f.length}편`+(f.length?`, Take 4 평균 ${Math.round(f.reduce((a,s)=>a+s.r[3].score,0)/f.length)}%`:''):'아직 기록이 없습니다. 첫 영상을 시작해 보세요.';
+$('hist').innerHTML=l.slice(0,60).map(s=>{const z=[...s.r].reverse().find(x=>x.score!=null);return `<div class="h"><div><b>${E(s.id)}</b> ${E(s.title)}<br><small>${s.r.map(x=>x.score!=null?x.score+'%':'-').join(' → ')}</small>${z?`<span class="bar" style="width:${+z.score||0}%"></span>`:''}</div><button data-o="${E(s.id)}">열기</button></div>`}).join('')}
+function draw(){$('sid').textContent=S.id;for(const i of['url','title','script','note'])if(document.activeElement!=$(i)||$(i).dataset.s!=S.id){$(i).value=S[i]||'';$(i).dataset.s=S.id}$('said').value=S.r[k].text||'';video();takes();result();audio();hist()}
+for(const i of['url','title','script','note'])$(i).oninput=e=>{S[i]=e.target.value;if(i=='url')video();if(i=='script')takes();save()};
+$('said').oninput=e=>{S.r[k].text=e.target.value;save()};
+const go=n=>{if(rec)return msg('먼저 말하기를 끝내 주세요.');k=n;if(n>1)showS=false;msg('');draw()};
+$('takes').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};$('next').onclick=()=>go(k+1);$('tog').onclick=()=>{showS=!showS;takes()};
+$('hist').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;if(rec)return msg('먼저 말하기를 끝내 주세요.');S=all[b.dataset.o];k=0;showS=true;msg('');draw();scrollTo({top:0})};
+$('new').onclick=()=>{if(rec)return msg('먼저 말하기를 끝내 주세요.');S=fresh();k=0;showS=true;msg('');draw();$('url').focus()};
+const compare=()=>{const r=S.r[k],a=tok(S.script);if(!a.length)return msg('원본 스크립트를 먼저 넣어 주세요.');if(!r.text?.trim())return msg('받아 적힌 문장이 없습니다. 다시 말하거나 Win + H로 입력해 주세요.');msg('');r.score=Math.round(diff(a,tok(r.text)).eq/a.length*100);save();takes();result()};$('cmp').onclick=compare;
+const speak=v=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(S.script.replace(/\[[^\]]*\]|\b\d{1,2}:\d{2}\b/g,' ').replace(/^\s*[A-Za-z][A-Za-z .'-]{0,14}:\s+/gm,''));u.lang='en-US';u.rate=v;speechSynthesis.speak(u)};$('tts').onclick=()=>speak(1);$('slow').onclick=()=>speak(.75);$('stop').onclick=()=>speechSynthesis.cancel();
+// 녹음과 받아쓰기를 함께 한다
+$('rec').onclick=async()=>{if(rec)return rec.stop();$('rec').disabled=true;let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch{msg('마이크를 쓸 수 없습니다. 주소창의 자물쇠에서 마이크를 허용해 주세요.');$('rec').disabled=false;return}
+$('rec').disabled=false;speechSynthesis.cancel();const s=S,n=k,r=s.r[n],m=new MediaRecorder(st),ch=[];let done='',on=true,sr=null,sec=0;r.text='';r.score=null;$('said').value='';$('res').innerHTML='';msg('듣고 있습니다. 영어로 말하세요.');
+const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(R){sr=new R();sr.lang='en-US';sr.continuous=true;sr.interimResults=true;let fin='';sr.onresult=e=>{fin='';let t='';for(const x of e.results)x.isFinal?fin+=x[0].transcript+' ':t+=x[0].transcript;r.text=(done+fin+t).trim();if(S==s&&k==n)$('said').value=r.text};sr.onerror=e=>{if(on&&e.error!='no-speech')msg('자동 받아쓰기가 안 됩니다. 녹음은 계속됩니다.')};sr.onend=()=>{done+=fin;fin='';if(on)setTimeout(()=>{if(on)try{sr.start()}catch{}},250)};try{sr.start()}catch{}}else msg('이 브라우저는 자동 받아쓰기가 없습니다. 녹음은 됩니다.');
+m.ondataavailable=e=>e.data.size&&ch.push(e.data);const t=setInterval(()=>{sec++;$('sec').textContent=fmt(sec);if(sec>=180)rec?.stop()},1000);m.start(1000);$('rec').textContent='말하기 끝';
+rec={stop(){on=false;clearInterval(t);$('rec').disabled=true;try{sr?.stop()}catch{}if(m.state!='inactive')m.stop();else fin2()}};
+const fin2=async()=>{st.getTracks().forEach(x=>x.stop());await new Promise(z=>setTimeout(z,1200));rec=null;$('rec').disabled=false;$('rec').textContent='다시 말하기';r.secs=sec;const b=new Blob(ch,{type:m.mimeType}),path=`영어/${s.id}/take${n+1}.${/mp4/.test(m.mimeType)?'m4a':'webm'}`;let ok=true;try{r.audio=path;save(s);await Disk.file(path,b)}catch{ok=false}
+if(S==s&&k==n){audio();r.text?.trim()&&tok(s.script).length?compare():msg(ok?'녹음했습니다. 받아쓰기가 비어 있으면 Win + H로 입력해 주세요.':'녹음 파일을 저장하지 못했습니다.')}};m.onstop=()=>on?rec?.stop():fin2()};
+$('copy').onclick=async()=>{const d=S.r.map((r,i)=>r.text?`[Take ${i+1}] 일치율 ${r.score??'-'}%, ${r.secs||0}초\n${r.text}`:'').filter(Boolean).join('\n\n');if(!d||!S.script)return msg('스크립트와 말한 문장이 있어야 합니다.');const t=`한국인 영어 학습자가 1분 분량 원문을 따라 말했고, 아래는 음성 받아쓰기 결과입니다. 받아쓰기가 다르게 적은 단어는 발음이 불분명했을 수 있습니다.\n\n[원문]\n${S.script}\n\n${d}\n\n한국어로 짧게 분석해 주세요.\n1. 나아진 점 2가지\n2. 발음이 흐려진 단어와 요령 (최대 4개)\n3. 표현과 문법 차이 (최대 4개)\n4. 내일 연습할 것 3가지`;const b=$('copy');try{await navigator.clipboard.writeText(t);b.textContent='복사했습니다'}catch{$('note').value=t+'\n\n'+$('note').value;b.textContent='메모 칸에 넣었습니다'}setTimeout(()=>b.textContent='분석 요청 복사',2500)};
+addEventListener('beforeunload',e=>{if(rec)e.preventDefault()});
+addEventListener('storage',e=>{if(e.key!=KEY)return;try{all=JSON.parse(e.newValue)||{}}catch{}hist()});
+const l=live()[0];S=l&&l.r.some(x=>x.score==null)?l:fresh();k=Math.max(0,S.r.findIndex(x=>x.score==null));draw();Disk.mount($('disk'),sync).then(audio);
+}</script></body></html>
