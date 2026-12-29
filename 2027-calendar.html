@@ -36,7 +36,7 @@ fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 14px}fi
 @media(max-width:960px){.main{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.months{grid-template-columns:repeat(6,minmax(0,1fr))}.d{min-height:62px;padding:4px;gap:2px}.n small{display:none}.evs{display:flex;flex-wrap:wrap;gap:3px}.ev,.ev.big{width:9px;height:9px;border-radius:50%;padding:0;background:var(--c);font-size:0}.ev.big{width:100%;height:9px;border-radius:2px}.ev.ok{opacity:.3}}
 </style></head><body>
-<header class="band hero"><div class="in"><div class="row"><h1>2027 계획 달력</h1><div class="nav"><a href="2027-workout.html" style="color:#fff;margin-inline-end:14px">운동 설명</a><button id="now">오늘</button></div></div><div class="months" id="months"></div><ul class="goal" id="goals"></ul></div></header>
+<header class="band hero"><div class="in"><div class="row"><h1>2027 계획 달력</h1><div class="nav"><a href="2027-workout.html" style="color:#fff;margin-inline-end:14px">운동 설명</a><button id="now">오늘</button></div></div><div class="disk" id="disk"></div><div class="months" id="months"></div><ul class="goal" id="goals"></ul></div></header>
 <main class="band"><div class="in"><div class="row"><h2 id="ttl"></h2><div class="fil" id="fil"></div></div>
 <div class="main"><div><div class="dow"><b class="sun">일</b><b>월</b><b>화</b><b>수</b><b>목</b><b>금</b><b>토</b></div><div class="grid" id="grid"><p style="padding:20px;grid-column:1/-1">일정을 불러오는 중입니다.</p></div><p id="sum" style="margin-top:12px"></p></div>
 <aside class="pan"><div class="row"><h2 id="dt"></h2><button class="pri" id="add">일정 추가</button></div><ul id="list"></ul>
@@ -467,15 +467,54 @@ document.head.insertAdjacentHTML('beforeend','<style>svg.fig{display:block;heigh
 {"id": "t1", "cat": "가족", "title": "말레이시아 여행", "from": "2027-05-01", "to": "2027-05-05", "big": true, "note": "제안 날짜. 5/4 하루만 연차"},
 {"id": "t2", "cat": "가족", "title": "제주 3주 살이", "from": "2027-07-24", "to": "2027-08-14", "big": true, "note": "제안 날짜, 21박"}]</script>
 <script>
-// 이 파일은 서버 없이 이 브라우저(localStorage)에만 기록을 저장한다
-{const KEY='plan2027',get=()=>JSON.parse(localStorage.getItem(KEY)||'{"items":{},"days":{}}'),subs={};
-const emit=c=>{const o=get()[c]||{};subs[c]?.({docs:Object.entries(o).map(([id,d])=>({id,data:()=>d})),metadata:{fromCache:false}})};
-const put=(path,d)=>{const [c,i]=path.split('/'),a=get();a[c]=a[c]||{};if(d)a[c][i]=d;else delete a[c][i];localStorage.setItem(KEY,JSON.stringify(a));emit(c)};
+// 외장하드 폴더에 자동 저장 (Edge, Chrome). 폴더 허락은 IndexedDB에 기억한다
+window.Disk=(()=>{
+const idb=new Promise((ok,no)=>{const r=indexedDB.open('plan-disk',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');r.result.createObjectStore('files')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+idb.catch(()=>{});
+const tx=async(s,m,f)=>{const d=await idb;return new Promise((ok,no)=>{const t=d.transaction(s,m),q=f(t.objectStore(s));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})};
+let root=null,state='none',info='',sync=async()=>{},el=null,chain=Promise.resolve(),dirty=false;
+const can='showDirectoryPicker' in window,clock=()=>new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+const T={none:['기록을 외장하드에 자동 저장하려면 폴더를 한 번 골라 주세요.','외장하드 연결'],ask:['외장하드 저장을 다시 허용해 주세요.','다시 연결'],missing:['외장하드를 찾을 수 없습니다. 기록은 이 기기에 보관했다가 연결되면 저장합니다.','다시 확인'],busy:['외장하드에 저장하는 중입니다.',''],ok:['외장하드에 저장됨','폴더 바꾸기'],error:['외장하드에 저장하지 못했습니다. 기록은 이 기기에 있습니다.','다시 시도'],no:['이 브라우저는 외장하드 자동 저장을 지원하지 않습니다. 서피스의 Edge나 Chrome에서 열어 주세요.','']};
+const show=(s,i='')=>{state=s;info=i;if(!el)return;el.dataset.s=s;el.querySelector('span').textContent=T[s][0]+(s=='ok'?` ${clock()} (${root.name})`:i?` (${i})`:'');const b=el.querySelector('button');b.textContent=T[s][1];b.hidden=!T[s][1]};
+const probe=async()=>{for await(const k of root.keys())break};
+const at=async(path,create)=>{const p=path.split('/'),n=p.pop();let d=root;for(const x of p)d=await d.getDirectoryHandle(x,{create});return d.getFileHandle(n,{create})};
+const write=async(path,data)=>{const w=await(await at(path,true)).createWritable();try{await w.write(data);await w.close()}catch(e){await w.abort().catch(()=>{});throw e}};
+const read=async path=>{await probe();try{return await(await at(path,false)).getFile()}catch(e){if(e.name=='NotFoundError')return null;throw e}};
+// 저장은 순서대로. 실패하면 보관해 두었다가 다시 맞춘다
+const run=f=>{dirty=true;if(!root||state=='ask'||state=='none'||state=='no')return Promise.resolve(false);const p=chain.then(async()=>{show('busy');try{await probe();await f();dirty=false;show('ok');return true}catch(e){if(e.name=='NotAllowedError')show('ask');else{let gone=false;try{await probe()}catch{gone=true}show(gone?'missing':'error',gone?'':e.name=='QuotaExceededError'?'공간 부족':e.message)}return false}});chain=p;return p};
+const full=()=>run(async()=>{await sync();for(const k of await tx('files','readonly',s=>s.getAllKeys())){const b=await tx('files','readonly',s=>s.get(k));await write(k,b);await tx('files','readwrite',s=>s.delete(k))}});
+const click=async()=>{try{if(state=='ask'){if(await root.requestPermission({mode:'readwrite'})!='granted')return;show('busy');return full()}
+if(state=='none'||state=='ok'){const h=await showDirectoryPicker({id:'plan2027',mode:'readwrite'});await chain;root=h;await tx('kv','readwrite',s=>s.put(h,'root'));show('busy')}return full()}catch(e){if(e.name!='AbortError')show('error',e.message)}};
+return{read,write,run,full,get ok(){return !!root&&state!='ask'&&state!='missing'&&state!='none'},
+file:async(path,blob)=>{await tx('files','readwrite',s=>s.put(blob,path));return full()},
+pending:path=>tx('files','readonly',s=>s.get(path)).catch(()=>null),
+async mount(e,f){el=e;sync=f;el.innerHTML='<span role="status"></span> <button type="button"></button>';el.querySelector('button').onclick=click;navigator.storage?.persist?.().catch(()=>{});
+if(!can)return show('no');show('none');try{root=await tx('kv','readonly',s=>s.get('root'))||null}catch{}if(!root)return;
+if(await root.queryPermission({mode:'readwrite'})=='granted'){show('busy');await full()}else show('ask');
+},retry(){if(root&&(state=='missing'||state=='error'))full()}}})();
+setInterval(()=>Disk.retry(),15000);addEventListener('focus',()=>Disk.retry());
+document.head.insertAdjacentHTML('beforeend','<style>.disk{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px;padding:8px 14px;background:#ffd166;color:#2a1118;border-radius:6px;font-weight:600}.disk[data-s=ok],.disk[data-s=busy]{background:#0003;color:#fff}.disk button{border:1px solid currentColor;min-height:44px;padding:0 14px;color:inherit}.disk span{flex:1 1 220px}</style>');
+</script>
+<script>
+// 기록은 이 브라우저(localStorage)에 바로 저장하고, 이어서 외장하드의 달력/calendar.json에 저장한다
+{const KEY='plan2027',F='달력/calendar.json',get=()=>JSON.parse(localStorage.getItem(KEY)||'{"items":{},"days":{}}'),subs={},ob=x=>x&&typeof x=='object'&&!Array.isArray(x);
+const emit=c=>{const o=get()[c]||{};subs[c]?.({docs:Object.entries(o).map(([id,d])=>({id,data:()=>d})),metadata:{fromCache:false}})},all=()=>Object.keys(subs).forEach(emit);
+const set=a=>localStorage.setItem(KEY,JSON.stringify(a)),empty=a=>!Object.keys(a.items||{}).length&&!Object.keys(a.days||{}).length;
+const n=()=>new Date(),P=x=>String(x).padStart(2,'0'),day=()=>`${n().getFullYear()}-${P(n().getMonth()+1)}-${P(n().getDate())}`,stamp=()=>day()+'_'+P(n().getHours())+P(n().getMinutes())+P(n().getSeconds());
+const out=async()=>{const t=JSON.stringify(get(),null,1);await Disk.write(F,t);await Disk.write(`백업/달력-${day()}.json`,t)};
+// 외장하드와 브라우저 중 나중에 고친 쪽을 쓴다. 밀려난 쪽은 백업 폴더에 남긴다
+const sync=async()=>{const f=await Disk.read(F),a=get();if(f){const t=await f.text();let d=null;try{d=JSON.parse(t)}catch{}
+if(!d||!ob(d.items)||!ob(d.days)){await Disk.write(`백업/달력-손상-${stamp()}.json`,t)}
+else if(empty(a)||(d.at||0)>(a.at||0)){if(!empty(a)&&JSON.stringify([a.items,a.days])!=JSON.stringify([d.items,d.days]))await Disk.write(`백업/달력-이전기록-${stamp()}.json`,JSON.stringify(a));if((get().at||0)==(a.at||0)){set(d);all()}}
+else if((d.at||0)<(a.at||0)&&!empty(d))await Disk.write(`백업/달력-이전기록-${day()}.json`,t)}
+if(!f&&empty(get()))return;await out()};
+const put=(path,d)=>{const [c,i]=path.split('/'),a=get();a[c]=a[c]||{};if(d)a[c][i]=d;else delete a[c][i];a.at=Date.now();set(a);emit(c);if(Disk.ok)Disk.run(out)};
 const local={collection:c=>({limit:()=>({onSnapshot:f=>{subs[c]=f;emit(c)}})}),doc:p=>({set:async d=>put(p,d),delete:async()=>put(p,null)})};
-addEventListener('storage',e=>{if(e.key==KEY)Object.keys(subs).forEach(emit)});
-window.claude={use:async()=>{try{localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t');get();return local}catch{return null}}};
+addEventListener('storage',e=>{if(e.key==KEY)all()});
+window.claude={use:async()=>{try{set(get());return local}catch{return null}}};
+Disk.mount(document.getElementById('disk'),sync);
 document.getElementById('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(get())],{type:'application/json'}));a.download='plan2027-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-document.getElementById('rs').onchange=async e=>{const m=document.getElementById('bkm'),f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text()),ob=x=>x&&typeof x=='object'&&!Array.isArray(x);if(!ob(o)||!ob(o.items)||!ob(o.days))throw 0;const cur=get();localStorage.setItem(KEY,JSON.stringify({items:{...cur.items,...o.items},days:{...cur.days,...o.days}}));Object.keys(subs).forEach(emit);m.textContent='백업을 불러왔습니다.'}catch{m.textContent='백업 파일을 읽지 못했습니다.'}e.target.value=''}}
+document.getElementById('rs').onchange=async e=>{const m=document.getElementById('bkm'),f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!ob(o)||!ob(o.items)||!ob(o.days))throw 0;const cur=get();set({items:{...cur.items,...o.items},days:{...cur.days,...o.days},at:Date.now()});all();if(Disk.ok)Disk.run(out);m.textContent='백업을 불러왔습니다.'}catch{m.textContent='백업 파일을 읽지 못했습니다.'}e.target.value=''}}
 </script>
 
 <script>{
@@ -558,7 +597,7 @@ db=await window.claude?.use?.('db').catch(()=>null)||null;
 if(!db){say('이 브라우저에서는 저장할 수 없어 보기만 됩니다.');return}
 const tm=setTimeout(()=>say('저장된 기록에 아직 연결되지 않았습니다. 계속 시도합니다.'),10000);
 for(const c of ['items','days'])db.collection(c).limit(1000).onSnapshot(z=>{const m={};z.docs.forEach(d=>m[d.id]=d.data());if(c=='items')over=m;else days=m;
-if(!z.metadata.fromCache&&!ready[c]){ready[c]=true;if(can()){clearTimeout(tm);say('기록은 이 기기의 이 브라우저에만 저장됩니다.')}}draw()},()=>{dead=true;clearTimeout(tm);say('저장소 연결이 끊겼습니다. 페이지를 새로고침해 주세요.');draw()})}
+if(!z.metadata.fromCache&&!ready[c]){ready[c]=true;if(can()){clearTimeout(tm);say('기록은 자동으로 저장됩니다.')}}draw()},()=>{dead=true;clearTimeout(tm);say('저장소 연결이 끊겼습니다. 페이지를 새로고침해 주세요.');draw()})}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({sel,draft:$('dlg').open?read():null}));
 hot?.ready?hot.ready(d=>boot(d||{})):boot(hot?.data||{});
 }</script></body></html>
