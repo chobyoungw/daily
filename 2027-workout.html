@@ -32,8 +32,8 @@ ul{list-style:none;margin:0;padding:0}.days li{display:grid;grid-template-column
 .menu li{display:grid;grid-template-columns:36px minmax(0,1fr);padding:9px 0;border-top:1px solid var(--line)}.menu b{color:var(--acc)}
 @media(max-width:640px){.months{grid-template-columns:repeat(6,minmax(0,1fr))}.key{grid-template-columns:1fr 1fr}.wk{grid-template-columns:1fr auto auto;gap:4px 14px}.wk p{grid-column:1/-1}.meal{grid-template-columns:88px 74px minmax(0,1fr);gap:8px}svg{height:220px}}
 .wk p{margin:0}
-</style></head><body>
-<header class="band hero"><div class="in"><h1>7월까지 89kg, 연말까지 근육</h1><p>월을 누르면 그달의 주차별 진행, 요일별 운동, 식단이 바뀝니다. <a href="2027-calendar.html" style="color:#fff">달력 보기</a></p>
+</style><style>.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #ffffff90;border-radius:6px;color:#fff;text-decoration:none;font-weight:600}.tabs a[aria-current]{background:#fff;color:#1c1c1c;border-color:#fff}</style></head><body>
+<header class="band hero"><div class="in"><nav class="tabs" aria-label="페이지"><a href="2027-calendar.html">달력</a><a href="2027-workout.html" aria-current="page">운동·식단</a><a href="2027-english.html">영어</a><a href="2027-exam.html">전기기사</a></nav><h1>7월까지 89kg, 연말까지 근육</h1><p>월을 누르면 그달의 주차별 진행, 요일별 운동, 식단이 바뀝니다.</p>
 <svg id="chart" role="img" aria-label="월말 목표 체중. 1월 95.8kg에서 7월 89.0kg까지 줄이고 12월까지 유지"></svg><div class="months" id="months"></div></div></header>
 <main>
 <section class="band"><div class="in" id="top"></div></section>

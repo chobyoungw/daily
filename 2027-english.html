@@ -1,31 +1,213 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>원미닛 스피킹 랩</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&display=swap">
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>원미닛 스피킹 랩</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#10172a);--ink:light-dark(#15203a,#e7ecf5);--mut:light-dark(#566076,#a5b0c6);--soft:light-dark(#e8edfb,#1b2542);--line:light-dark(#d0d8e8,#34415f);--acc:light-dark(#1f45c4,#9db2ff);--rec:light-dark(#c4213d,#ff8095);--add:light-dark(#8a5200,#ffc46b);--hero:light-dark(#1b3796,#182a68)}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gothic A1","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-.band{padding:24px max(3vw,16px)}.in{max-width:1240px;margin:auto}.hero{background:var(--hero);color:#fff}.hero a{color:#fff}
-h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;font-weight:800}h2{font-size:22px;margin:0 0 10px;font-weight:800}p{margin:0 0 10px}
-.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.sp{justify-content:space-between}
-button,.btn{font:600 16px "Gothic A1",sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
-.pri{background:var(--acc);color:var(--bg);border-color:var(--acc)}.recb{background:var(--rec);color:var(--bg);border-color:var(--rec)}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #ffd166;outline-offset:1px}
-input,textarea{font:inherit;color:inherit;width:100%;min-height:44px;border:1px solid var(--mut);border-radius:6px;background:var(--bg);padding:9px 11px}label{font-weight:600;font-size:14px}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px}@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
-iframe{width:100%;aspect-ratio:16/9;border:0;background:#000}.soft{background:var(--soft)}small,.mut{color:var(--mut);font-size:14px}
-.takes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}.takes button{display:block;padding:8px 12px;text-align:start}.takes b{display:block;font-size:24px;line-height:1.2}.takes [aria-pressed=true]{background:var(--acc);color:var(--bg)}
-#sv{white-space:pre-wrap;max-height:260px;overflow:auto;padding:12px 0;font-size:18px}#sv.blur{filter:blur(7px);user-select:none}
-.diff{line-height:2;font-size:17px}.miss{color:var(--rec);text-decoration:line-through}.add{color:var(--add);font-weight:600}audio{width:100%;margin:8px 0}
-.h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;border-top:1px solid var(--line);padding:10px 0;align-items:center}.bar{display:block;height:8px;background:var(--acc);border-radius:4px;margin-top:6px}
-#msg{min-height:1.6em;font-weight:600;color:var(--rec)}
+/* Layout: one listening-lab column — source (video + script) on top, four recording "takes" as a tape strip, report at the end */
+:root{
+  --bg:#EEF1F4; --surface:#FFFFFF; --sunk:#E4E8ED; --ink:#15203A; --muted:#5B6578; --line:#D3D9E1;
+  --rec:#D8344F; --rec-soft:#FBE3E7; --ok:#16806F; --ok-soft:#DDF2EE; --add:#B26A00; --add-soft:#FCEFD6;
+  --accent:#2C4BD6; --accent-soft:#E2E7FB;
+  --f-display:"Bricolage Grotesque","IBM Plex Sans KR",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1522; --surface:#172033; --sunk:#0B111C; --ink:#E7ECF5; --muted:#9AA5BA; --line:#2A3650;
+  --rec:#FF5F78; --rec-soft:#3A1C27; --ok:#4CC9B3; --ok-soft:#123430; --add:#F1B04C; --add-soft:#3A2C12;
+  --accent:#8FA4FF; --accent-soft:#1F2A4F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1522; --surface:#172033; --sunk:#0B111C; --ink:#E7ECF5; --muted:#9AA5BA; --line:#2A3650;
+  --rec:#FF5F78; --rec-soft:#3A1C27; --ok:#4CC9B3; --ok-soft:#123430; --add:#F1B04C; --add-soft:#3A2C12;
+  --accent:#8FA4FF; --accent-soft:#1F2A4F; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6;padding-inline:16px;padding-block:20px 60px}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;line-height:1.15}
+h1{font-size:clamp(28px,6vw,40px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:21px;font-weight:800}
+h3{font-size:15px;font-weight:600;font-family:var(--f-body)}
+p{margin:0}
+a{color:var(--accent)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.label{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* header */
+header{display:flex;flex-direction:column;gap:10px}
+.rec-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--rec);margin-right:8px;vertical-align:middle}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.flow span{font-size:12.5px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--surface)}
+.flow span.on{border-color:var(--ink);color:var(--ink);font-weight:600}
+
+section.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+
+button,.btn{font:inherit;font-size:14px;font-weight:600;border-radius:9px;padding:9px 14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;line-height:1.2}
+button:hover,.btn:hover{border-color:var(--ink)}
+button:focus-visible,.btn:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.rec{background:var(--rec);border-color:var(--rec);color:#fff}
+button.ghost{background:transparent}
+button:disabled{opacity:.45;cursor:not-allowed}
+.chip{font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--sunk);color:var(--ink);text-decoration:none}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+
+input[type=url],textarea{width:100%;font:inherit;color:var(--ink);background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{resize:vertical;min-height:130px;line-height:1.65}
+textarea.speak{min-height:150px;background:var(--surface);border:2px dashed var(--rec);font-size:16px}
+.script-view{background:var(--sunk);border-radius:10px;padding:14px 16px;white-space:pre-wrap;max-height:260px;overflow:auto;font-size:15.5px;line-height:1.75}
+.script-view.blur{filter:blur(6px);user-select:none}
+
+/* timer */
+.timer{display:flex;align-items:center;gap:12px}
+.timer svg{flex:none}
+.timer .t{font-size:22px;font-weight:600}
+
+/* takes strip */
+.takes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.take{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--sunk);cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px;font-weight:500}
+.take .n{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;color:var(--muted)}
+.take .s{font-family:var(--f-mono);font-size:20px;font-weight:600}
+.take.active{background:var(--surface);border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--rec)}
+.take.locked{opacity:.5}
+@media (max-width:480px){.take .s{font-size:16px}.take{padding:8px}}
+
+details.how{background:var(--accent-soft);border-radius:10px;padding:10px 14px}
+details.how summary{cursor:pointer;font-weight:600;font-size:14px}
+details.how ul{margin:8px 0 2px;padding-left:18px;font-size:13.5px}
+
+/* diff */
+.scorebar{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-end}
+.big{font-family:var(--f-display);font-size:52px;font-weight:800;line-height:1}
+.stat{display:flex;flex-direction:column}
+.stat b{font-family:var(--f-mono);font-size:18px}
+.diff{background:var(--sunk);border-radius:10px;padding:14px 16px;line-height:2.1;font-size:15.5px;overflow-wrap:anywhere}
+.diff .eq{color:var(--ink)}
+.diff .miss{background:var(--rec-soft);color:var(--rec);text-decoration:line-through;border-radius:4px;padding:1px 4px}
+.diff .add{background:var(--add-soft);color:var(--add);border-radius:4px;padding:1px 4px}
+.diff .sub{display:inline-flex;gap:3px;align-items:center}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* analysis */
+.analysis{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:14px}
+.analysis .praise{background:var(--ok-soft);color:var(--ink);border-radius:10px;padding:10px 14px}
+.analysis ul{margin:4px 0 0;padding-left:18px}
+.analysis li{margin:3px 0}
+.tag{font-family:var(--f-mono);font-size:11px;padding:1px 6px;border-radius:4px;background:var(--sunk);color:var(--muted);margin-left:4px}
+.focus{background:var(--rec-soft);border-radius:10px;padding:12px 14px}
+.focus ol{margin:6px 0 0;padding-left:20px}
+.thinking{color:var(--muted);font-style:italic}
+.note{font-size:13px;color:var(--muted)}
+.err{color:var(--rec);font-size:13.5px}
+
+/* report */
+.chart{width:100%;max-width:520px}
+.report{white-space:normal}
+.report h4{margin:14px 0 4px;font-size:15px}
+.report ul{margin:4px 0;padding-left:18px}
+.confirm{background:var(--rec-soft);border-radius:10px;padding:10px 14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* 추가한 부분 */
+html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600}.tabs a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+div.disk[data-s]{margin:0;border-radius:10px}div.disk[data-s=ok],div.disk[data-s=busy]{background:var(--ok-soft);color:var(--ink)}div.disk button{background:transparent}
+.h{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid var(--line);padding:10px 0}.h>div{min-width:0;overflow-wrap:anywhere}#aud audio{width:100%;display:block}
+dialog{width:min(620px,calc(100vw - 32px));border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:20px}dialog::backdrop{background:#0008}dialog form{display:flex;flex-direction:column;gap:14px}
 </style></head><body>
-<header class="band hero"><div class="in"><div class="row sp"><h1>원미닛 스피킹 랩</h1><a href="2027-calendar.html">달력</a></div><div class="disk" id="disk"></div></div></header>
-<section class="band"><div class="in"><div class="row sp" style="margin-bottom:14px"><h2 id="sid" style="margin:0"></h2><button id="new">새 영상 시작</button></div><div class="cols">
-<div><label for="url">유튜브 주소</label><input id="url" type="url" placeholder="https://www.youtube.com/watch?v="><p class="row" style="margin-top:8px" id="find"></p><div id="vid"></div></div>
-<div><label for="title">제목</label><input id="title" maxlength="80" placeholder="예: 부산 여행 이야기"><div style="height:10px"></div><label for="script">원본 스크립트</label><textarea id="script" rows="9" placeholder="유튜브 설명 아래 '스크립트 표시'에서 1분 구간을 복사해 붙여넣으세요"></textarea><p class="row" style="margin-top:8px"><button id="tts">읽어 주기</button><button id="slow">천천히</button><button id="stop">멈춤</button><small id="wc"></small></p></div></div></div></section>
-<section class="band soft"><div class="in"><h2>말하기 4회</h2><div class="takes" id="takes"></div><div class="cols"><div><p id="tip" class="mut"></p><button id="tog"></button><div id="sv"></div></div>
-<div><div class="row"><button class="recb" id="rec">말하기 시작</button><b id="sec">0:00</b><small>목표 1:00, 3분이 되면 자동으로 끝남</small></div><p id="msg" role="status"></p><div id="aud"></div><label for="said">내가 말한 문장 (자동 받아쓰기)</label><textarea id="said" rows="5" placeholder="자동으로 적히지 않으면 여기를 누르고 Win + H로 받아쓰기를 켜세요"></textarea><p class="row" style="margin-top:8px"><button class="pri" id="cmp">원문과 비교</button><button id="next">다음 Take</button></p><div id="res"></div></div></div></div></section>
-<section class="band"><div class="in cols"><div><h2>Claude 분석</h2><p>분석 요청을 복사해 Claude에 붙여넣고, 받은 답을 아래에 붙여넣으면 함께 저장됩니다.</p><p class="row"><button class="pri" id="copy">분석 요청 복사</button><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Claude 열기</a></p><label for="note">분석 결과와 메모</label><textarea id="note" rows="9"></textarea></div>
-<div><h2>지난 기록</h2><p id="stat"></p><div id="hist"></div></div></div></section>
+
+<div class="wrap">
+  <nav class="tabs" aria-label="페이지"><a href="2027-calendar.html">달력</a><a href="2027-workout.html">운동·식단</a><a href="2027-english.html" aria-current="page">영어</a><a href="2027-exam.html">전기기사</a></nav>
+  <div class="disk" id="disk"></div>
+  <header>
+    <div class="label"><span class="rec-dot"></span>1 minute · 4 takes</div>
+    <h1>원미닛 스피킹 랩</h1>
+    <p class="muted">1분짜리 영어회화 영상을 듣고, 스크립트를 보며 4번 말해 보세요. 매번 내가 말한 문장을 원문과 비교하고 Claude가 무엇을 고칠지 짚어 줍니다.</p>
+    <div class="flow" id="flow">
+      <span data-s="1">1 영상 고르기</span><span data-s="2">2 1분 듣기</span><span data-s="3">3 스크립트 확인</span><span data-s="4">4 말하기 ×4 + 분석</span><span data-s="5">5 종합 리포트</span>
+    </div>
+  </header>
+
+  <!-- SOURCE -->
+  <section class="panel" id="source">
+    <div class="panel-head"><h2>영상과 원본 스크립트</h2><button class="ghost small" id="resetBtn" type="button">새로 시작</button></div>
+    <div class="confirm" id="resetConfirm" hidden>
+      <div class="row"><span>새 영상으로 시작할까요? 지금까지의 녹음과 분석은 아래 지난 기록에 남습니다.</span><button class="rec" id="resetYes" type="button">새로 시작</button><button id="resetNo" type="button">취소</button></div>
+    </div>
+
+    <div>
+      <h3>YouTube에서 1분 영상 찾기</h3>
+      <p class="note">링크는 새 탭에서 열립니다. 4분 이하 영상만 걸러서 보여 줘요.</p>
+      <div class="row" style="margin-top:8px" id="searchChips"></div>
+    </div>
+
+    <div class="grid2">
+      <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+        <label for="videoUrl"><h3>고른 영상 주소</h3></label>
+        <input type="url" id="videoUrl" placeholder="https://www.youtube.com/watch?v=…">
+        <div id="videoLink" class="small"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <h3>1분 듣기 타이머</h3>
+        <div class="timer">
+          <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="none" stroke="var(--line)" stroke-width="5"/><circle id="ring" cx="28" cy="28" r="24" fill="none" stroke="var(--rec)" stroke-width="5" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8" transform="rotate(-90 28 28)"/></svg>
+          <div><div class="t mono" id="listenT">0:00 / 1:00</div><div class="row" style="gap:6px"><button id="listenBtn" type="button">듣기 시작</button></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="panel-head">
+        <label for="script"><h3>원본 스크립트</h3></label>
+        <span class="small muted mono" id="scriptMeta"></span>
+      </div>
+      <p class="note">YouTube 영상 설명 아래 <b>…더보기 → 스크립트 표시</b>에서 1분 구간을 복사해 붙여넣으세요. 시간 표시(0:12)와 [Music] 같은 표기는 비교할 때 자동으로 빠집니다.</p>
+      <textarea id="script" placeholder="원본 스크립트를 붙여넣으세요"></textarea>
+      <div class="row">
+        <button id="sampleBtn" type="button">연습용 샘플 대화 불러오기</button>
+        <button id="ttsBtn" type="button" hidden>스크립트 읽어 주기</button>
+        <button id="ttsSlow" type="button" hidden>천천히</button>
+        <button id="ttsStop" type="button" hidden>멈춤</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAKES -->
+  <section class="panel" id="takesPanel">
+    <div class="panel-head"><h2>말하기 4회</h2><span class="note">원문 대비 일치율</span></div>
+    <div class="takes" id="takes"></div>
+
+    <div id="takeBody" style="display:flex;flex-direction:column;gap:14px"></div>
+  </section>
+
+  <!-- REPORT -->
+  <section class="panel" id="reportPanel">
+    <div class="panel-head"><h2>종합 리포트</h2><span class="note" id="reportHint"></span></div>
+    <svg class="chart" id="chart" viewBox="0 0 520 200" role="img" aria-label="라운드별 일치율"></svg>
+    <div class="row"><button class="primary" id="reportBtn" type="button">Claude 종합 리포트 받기</button></div>
+    <div id="reportOut" class="report"></div>
+  </section>
+
+  <section class="panel" id="histPanel">
+    <div class="panel-head"><h2>지난 기록</h2><span class="note" id="histStat"></span></div>
+    <div id="hist"></div>
+  </section>
+</div>
+
+<dialog id="ask" aria-labelledby="askT"><form method="dialog">
+  <h2 id="askT">Claude에게 분석 받기</h2>
+  <p>1. 요청을 복사합니다.<br>2. Claude를 열어 붙여넣고 답을 기다립니다.<br>3. 받은 답을 전체 복사해 아래에 붙여넣습니다.</p>
+  <div class="row"><button class="primary" id="askCopy" type="button">1. 요청 복사</button><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">2. Claude 열기 ↗</a></div>
+  <label for="askIn"><h3>3. Claude의 답</h3></label><textarea id="askIn"></textarea>
+  <p class="err" id="askErr" role="alert"></p>
+  <div class="row"><button class="primary" id="askOk" type="button">결과 넣기</button><button id="askNo" type="button">취소</button></div>
+</form></dialog>
 <script>// 외장하드 폴더에 자동 저장 (Edge, Chrome). 폴더 허락은 IndexedDB에 기억한다
 window.Disk=(()=>{
 const idb=new Promise((ok,no)=>{const r=indexedDB.open('plan-disk',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');r.result.createObjectStore('files')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
@@ -54,57 +236,344 @@ if(await root.queryPermission({mode:'readwrite'})=='granted'){show('busy');await
 setInterval(()=>Disk.retry(),15000);addEventListener('focus',()=>Disk.retry());
 document.head.insertAdjacentHTML('beforeend','<style>.disk{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px;padding:8px 14px;background:#ffd166;color:#2a1118;border-radius:6px;font-weight:600}.disk[data-s=ok],.disk[data-s=busy]{background:#0003;color:#fff}.disk button{border:1px solid currentColor;min-height:44px;padding:0 14px;color:inherit}.disk span{flex:1 1 220px}</style>');
 </script>
-<script>{
-const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),P=x=>String(x).padStart(2,'0'),fmt=s=>Math.floor(s/60)+':'+P(s%60);
-const KEY='english2027',day=()=>{const n=new Date();return `${n.getFullYear()}-${P(n.getMonth()+1)}-${P(n.getDate())}`};
-let all={};try{all=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
-let S=null,k=0,showS=true,rec=null;
-const live=()=>Object.values(all).filter(x=>!x.del).sort((a,b)=>b.id.localeCompare(a.id,'en',{numeric:true}));
-const fresh=()=>{const d=day();let n=1;while(all[`${d}-${n}`])n++;return{id:`${d}-${n}`,at:0,url:'',title:'',script:'',note:'',r:[{},{},{},{}]}};
-const used=s=>s.script||s.url||s.title||s.note||s.r.some(x=>x.text||x.audio);
-const csv=()=>'\ufeff날짜,제목,Take 1,Take 2,Take 3,Take 4,주소\n'+live().reverse().map(s=>[s.id,s.title,...s.r.map(x=>x.score??''),s.url].map(v=>{v=String(v??'');if(/^[=+@\-]/.test(v))v="'"+v;return `"${v.replace(/"/g,'""')}"`}).join(',')).join('\n');
-const J=x=>JSON.stringify(x,null,1);
-const one=async s=>{await Disk.write(`영어/${s.id}/기록.json`,J(s));if(s.script)await Disk.write(`영어/${s.id}/스크립트.txt`,s.script);if(s.note)await Disk.write(`영어/${s.id}/분석.txt`,s.note)};
-const index=async()=>{await Disk.write('영어/전체기록.json',J(all));await Disk.write(`백업/영어-${day()}.json`,J(all));await Disk.write('영어/전체기록.csv',csv())};
+<script>
+// claude.ai 밖에서는 Claude를 바로 부를 수 없어, 같은 요청을 복사하고 답을 붙여넣는다
+(()=>{const $=i=>document.getElementById(i),d=$('ask');let end=null;
+const ask=(prompt,read)=>new Promise((ok,no)=>{$('askIn').value='';$('askErr').textContent='';$('askCopy').textContent='1. 요청 복사';
+$('askCopy').onclick=async()=>{try{await navigator.clipboard.writeText(prompt);$('askCopy').textContent='복사했습니다'}catch{$('askIn').value=prompt;$('askIn').select();$('askErr').textContent='자동 복사가 안 됩니다. 아래 글을 Ctrl+C로 복사한 뒤 지우고 답을 넣어 주세요.'}};
+$('askOk').onclick=()=>{const t=$('askIn').value.trim();if(!t||t==prompt.trim())return $('askErr').textContent='Claude의 답을 붙여넣어 주세요.';let v;try{v=read(t)}catch{return $('askErr').textContent='답을 읽지 못했습니다. { 부터 } 까지 전체를 복사해 주세요.'}end=null;d.close();ok(v)};
+$('askNo').onclick=()=>d.close();end=()=>no({code:'cancelled'});d.showModal()});
+d.addEventListener('close',()=>{const e=end;end=null;e&&e()});
+const sample=(p,o)=>ask(p,t=>({text:t}));sample.json=p=>ask(p,t=>{const v=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1).replace(/[\u201c\u201d]/g,m=>t.includes('"')?m:'"'));if(!v||typeof v!='object'||!('summary' in v||'praise' in v))throw 0;return v});
+window.claude={use:async n=>n=='sample'?sample:null}})();
+</script>
+<script>
+(function(){
+const KEY='english2027';
+const SAMPLE=`A: Hey, Jamie! I haven't seen you in ages. How have you been?
+B: Pretty good, thanks. I just got back from a trip to Busan, actually.
+A: Oh, nice! Was it for work or just for fun?
+B: Mostly for fun. My sister lives there, so I stayed with her for a few days.
+A: That sounds relaxing. Did you go to the beach?
+B: We did, but it was way too crowded on Saturday. So on Sunday we got up early and walked along the coast before everyone else showed up.
+A: Smart move. I always forget that early morning is the best time to go anywhere.
+B: Right? And the best part was the seafood market. We had grilled fish for breakfast.
+A: Fish for breakfast? I'm not sure about that.
+B: Trust me, you'd change your mind after one bite. You should come with us next time.
+A: Maybe I will. Let me know when you're planning to go again.`;
+const SEARCHES=[
+  ['1분 영어회화','1분 영어회화'],
+  ['1 minute English conversation','1 minute english conversation'],
+  ['English shadowing 1 minute','english shadowing practice 1 minute'],
+  ['Daily English short dialogue','daily english conversation short dialogue'],
+  ['원어민 일상 대화 쉐도잉','원어민 일상 영어 쉐도잉'],
+];
+const blank=()=>({text:'',secs:0,result:null,analysis:null});
+let S={url:'',script:SAMPLE,active:0,showScript:true,rounds:[blank(),blank(),blank(),blank()],report:''};
+/* ---------- 연습마다 따로 보관하고 외장하드에 저장 ---------- */
+const P=x=>String(x).padStart(2,'0'),today=()=>{const n=new Date();return `${n.getFullYear()}-${P(n.getMonth()+1)}-${P(n.getDate())}`};
+let all={};
+const newId=()=>{const n=new Date(),b=`${today()}-${P(n.getHours())}${P(n.getMinutes())}`;let i=b,k=2;while(all[i])i=`${b}-${k++}`;return i};
+const fresh=script=>({id:newId(),at:0,url:'',script,active:0,showScript:true,rounds:[blank(),blank(),blank(),blank()],report:''});
+const good=x=>x&&typeof x=='object'&&typeof x.id=='string'&&Array.isArray(x.rounds)&&x.rounds.length===4;
+// 이전 새 페이지에서 쓰던 형식도 읽는다
+const up=x=>{if(x&&Array.isArray(x.r)&&!x.rounds){const {r,note,...o}=x;x={...o,active:0,showScript:true,report:note||'',rounds:[0,1,2,3].map(i=>{const q=r[i]||{};return{text:q.text||'',secs:q.secs||0,analysis:null,audio:q.audio,result:q.score!=null?{score:q.score}:null}})}}return x};
+const load=o=>{const m={};for(const i in o||{}){const x=up(o[i]);if(good(x))m[i]=x}return m};
+const full=s=>{s.rounds.forEach(r=>{if(r.result&&!r.result.groups)r.result=diff(tokens(s.script),tokens(r.text))});return s};
+const lean=()=>JSON.stringify(all,(k,v)=>k==='groups'?undefined:v);
+const list=()=>Object.values(all).sort((a,b)=>b.id.localeCompare(a.id,'en',{numeric:true}));
+try{all=load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+S=list()[0]||fresh(SAMPLE);
+let keepT,diskT,quota=false;
+const keep=()=>{clearTimeout(keepT);keepT=0;try{localStorage.setItem(KEY,lean());quota=false}catch(e){quota=true}hist()};
+function save(){S.at=Date.now();all[S.id]=S;clearTimeout(keepT);keepT=setTimeout(keep,250);clearTimeout(diskT);diskT=setTimeout(()=>{if(Disk.ok)Disk.full()},900)}
+addEventListener('pagehide',()=>{if(keepT)keep()});
+const J=x=>JSON.stringify(x,null,1),cell=v=>{v=String(v??'');if(/^[=+@\-]/.test(v))v="'"+v;return `"${v.replace(/"/g,'""')}"`};
+const name=s=>s.title||(s.script||'').replace(/^\s*[A-Za-z][A-Za-z .'-]{0,14}:\s+/,'').split('\n')[0].slice(0,60)||'스크립트 없음';
+const one=async s=>{const d='영어/'+s.id+'/';await Disk.write(d+'기록.json',J(s));if(s.script)await Disk.write(d+'스크립트.txt',s.script);
+const t=s.rounds.map((r,i)=>{const a=r.analysis;return a?[`[Take ${i+1}] 일치율 ${r.result?r.result.score:'-'}%`,a.praise,a.summary,...a.pronunciation.map(p=>`발음: ${p.expected} / ${p.heard} / ${p.tip}`),...a.grammar.map(p=>`표현: ${p.expected} / ${p.said} / ${p.note}`),...a.missed.map(p=>`빠짐: ${p.phrase} / ${p.note}`),...a.next_focus.map(p=>'집중: '+p)].filter(Boolean).join('\n'):''}).filter(Boolean);
+if(s.report)t.push('[종합 리포트]\n'+s.report);if(t.length)await Disk.write(d+'분석.txt',t.join('\n\n'))};
+const index=async()=>{const t=lean();await Disk.write('영어/전체기록.json',t);await Disk.write(`백업/영어-${today()}.json`,t);
+await Disk.write('영어/전체기록.csv','\ufeff날짜,제목,Take 1,Take 2,Take 3,Take 4,주소\n'+list().reverse().map(s=>[s.id,name(s),...s.rounds.map(r=>r.result?r.result.score:''),s.url].map(cell).join(',')).join('\n'))};
 // 연습마다 나중에 고친 쪽을 쓴다
-const sync=async()=>{const f=await Disk.read('영어/전체기록.json');let d={};if(f){const t=await f.text();try{d=JSON.parse(t);if(!d||typeof d!='object'||Array.isArray(d))throw 0}catch{d={};await Disk.write(`백업/영어-손상-${Date.now()}.json`,t)}}
-const push=[];for(const i in d)if(d[i]&&Array.isArray(d[i].r)&&(!all[i]||(d[i].at||0)>(all[i].at||0)))all[i]=d[i];for(const i in all)if(!d[i]||(all[i].at||0)>(d[i].at||0))push.push(all[i]);
-keep();if(all[S.id]&&all[S.id].at>S.at&&!rec){S=all[S.id];draw()}else hist();for(const s of push)await one(s);if(f||push.length)await index()};
-const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(all))}catch{msg('이 기기의 저장 공간이 부족합니다. 외장하드를 연결해 주세요.')}};
-let tm;const save=(s=S)=>{if(!used(s)&&!all[s.id])return;s.at=Date.now();all[s.id]=s;keep();hist();clearTimeout(tm);tm=setTimeout(()=>{if(Disk.ok)Disk.full()},900)};
-const msg=t=>$('msg').textContent=t;
-// 원문 비교: 축약형을 풀고 단어 단위로 맞춘다
-const tok=t=>String(t||'').replace(/[‘’]/g,"'").replace(/\[[^\]]*\]/g,' ').replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g,' ').split('\n').map(l=>l.replace(/^\s*[A-Za-z][A-Za-z .'-]{0,14}:\s+/,'')).join(' ').toLowerCase().replace(/\bcannot\b|\bcan't\b/g,'can not').replace(/\bwon't\b/g,'will not').replace(/n't\b/g,' not').replace(/'re\b/g,' are').replace(/'m\b/g,' am').replace(/'ll\b/g,' will').replace(/'ve\b/g,' have').replace(/'d\b/g,' would').replace(/\blet's\b/g,'let us').replace(/\b(it|that|what|there|he|she|here|where|who|how)'s\b/g,'$1 is').replace(/'s\b/g,'').split(/[^a-z0-9]+/).filter(Boolean).map(w=>/^\d+$/.test(w)&&+w<13?['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'][+w]:w);
-const diff=(a,b)=>{const n=a.length,m=b.length,L=Array.from({length:n+1},()=>new Uint16Array(m+1));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]==b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);const o=[];let i=0,j=0;while(i<n||j<m){const[t,w]=i<n&&j<m&&a[i]==b[j]?['eq',(j++,a[i++])]:j>=m||(i<n&&L[i+1][j]>=L[i][j+1])?['miss',a[i++]]:['add',b[j++]];const l=o[o.length-1];l&&l[0]==t?l[1].push(w):o.push([t,[w]])}return{o,eq:L[0][0]}};
-const yt=u=>(String(u).match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/)||[])[1];
-$('find').innerHTML=[['1분 영어회화','1분 영어회화'],['1 minute English conversation','영어로 검색'],['원어민 일상 영어 쉐도잉','쉐도잉 영상']].map(([q,t])=>`<a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}">${t}</a>`).join('');
-function video(){const i=yt(S.url);if($('vid').dataset.i==(i||''))return;$('vid').dataset.i=i||'';$('vid').innerHTML=i?`<iframe src="https://www.youtube-nocookie.com/embed/${i}" title="유튜브 영상" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><p><a href="https://www.youtube.com/watch?v=${i}" target="_blank" rel="noopener">유튜브에서 열기</a></p>`:''}
-const tips=['스크립트를 보면서 영상의 리듬대로 읽어 보세요.','틀렸던 부분을 신경 쓰며 다시 말해 보세요.','스크립트를 가리고 기억나는 만큼 말해 보세요.','스크립트 없이 1분 안에 끝까지 말해 보세요.'];
-let au=null;
-async function audio(){const r=S.r[k],id=S.id,n=k;if(au)URL.revokeObjectURL(au);au=null;$('aud').innerHTML='';if(!r.audio)return;let b=await Disk.pending(r.audio);if(!b&&Disk.ok)b=await Disk.read(r.audio).catch(()=>null);if(S.id!=id||k!=n)return;if(!b){$('aud').innerHTML='<small>녹음 파일은 외장하드에 있습니다. 연결하면 들을 수 있습니다.</small>';return}au=URL.createObjectURL(b);const a=document.createElement('audio');a.controls=true;a.src=au;$('aud').replaceChildren(a)}
-function takes(){$('takes').innerHTML=S.r.map((r,i)=>`<button data-i="${i}" aria-pressed="${i==k}">Take ${i+1}<b>${r.score!=null?r.score+'%':'-'}</b></button>`).join('');$('sv').className=showS?'':'blur';$('sv').textContent=S.script||'원본 스크립트를 먼저 넣어 주세요.';$('tog').textContent=showS?'스크립트 가리기':'스크립트 보기';$('tip').textContent=tips[k];$('next').hidden=k>2;$('sec').textContent=fmt(S.r[k].secs||0);const n=tok(S.script).length;$('wc').textContent=n?n+'단어':''}
-function result(){const r=S.r[k];if(r.score==null){$('res').innerHTML='';return}const d=diff(tok(S.script),tok(r.text));$('res').innerHTML=`<p><b>일치율 ${r.score}%</b> <span class="miss">빠진 말</span> <span class="add">다르게 말한 것</span></p><p class="diff">${d.o.map(([t,w])=>`<span class="${t}">${E(w.join(' '))}</span>`).join(' ')}</p>`}
-function hist(){const l=live(),f=l.filter(s=>s.r[3].score!=null);$('stat').textContent=l.length?`연습 ${l.length}편, 끝까지 마친 ${f.length}편`+(f.length?`, Take 4 평균 ${Math.round(f.reduce((a,s)=>a+s.r[3].score,0)/f.length)}%`:''):'아직 기록이 없습니다. 첫 영상을 시작해 보세요.';
-$('hist').innerHTML=l.slice(0,60).map(s=>{const z=[...s.r].reverse().find(x=>x.score!=null);return `<div class="h"><div><b>${E(s.id)}</b> ${E(s.title)}<br><small>${s.r.map(x=>x.score!=null?x.score+'%':'-').join(' → ')}</small>${z?`<span class="bar" style="width:${+z.score||0}%"></span>`:''}</div><button data-o="${E(s.id)}">열기</button></div>`}).join('')}
-function draw(){$('sid').textContent=S.id;for(const i of['url','title','script','note'])if(document.activeElement!=$(i)||$(i).dataset.s!=S.id){$(i).value=S[i]||'';$(i).dataset.s=S.id}$('said').value=S.r[k].text||'';video();takes();result();audio();hist()}
-for(const i of['url','title','script','note'])$(i).oninput=e=>{S[i]=e.target.value;if(i=='url')video();if(i=='script')takes();save()};
-$('said').oninput=e=>{S.r[k].text=e.target.value;save()};
-const go=n=>{if(rec)return msg('먼저 말하기를 끝내 주세요.');k=n;if(n>1)showS=false;msg('');draw()};
-$('takes').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};$('next').onclick=()=>go(k+1);$('tog').onclick=()=>{showS=!showS;takes()};
-$('hist').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;if(rec)return msg('먼저 말하기를 끝내 주세요.');S=all[b.dataset.o];k=0;showS=true;msg('');draw();scrollTo({top:0})};
-$('new').onclick=()=>{if(rec)return msg('먼저 말하기를 끝내 주세요.');S=fresh();k=0;showS=true;msg('');draw();$('url').focus()};
-const compare=()=>{const r=S.r[k],a=tok(S.script);if(!a.length)return msg('원본 스크립트를 먼저 넣어 주세요.');if(!r.text?.trim())return msg('받아 적힌 문장이 없습니다. 다시 말하거나 Win + H로 입력해 주세요.');msg('');r.score=Math.round(diff(a,tok(r.text)).eq/a.length*100);save();takes();result()};$('cmp').onclick=compare;
-const speak=v=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(S.script.replace(/\[[^\]]*\]|\b\d{1,2}:\d{2}\b/g,' ').replace(/^\s*[A-Za-z][A-Za-z .'-]{0,14}:\s+/gm,''));u.lang='en-US';u.rate=v;speechSynthesis.speak(u)};$('tts').onclick=()=>speak(1);$('slow').onclick=()=>speak(.75);$('stop').onclick=()=>speechSynthesis.cancel();
-// 녹음과 받아쓰기를 함께 한다
-$('rec').onclick=async()=>{if(rec)return rec.stop();$('rec').disabled=true;let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch{msg('마이크를 쓸 수 없습니다. 주소창의 자물쇠에서 마이크를 허용해 주세요.');$('rec').disabled=false;return}
-$('rec').disabled=false;speechSynthesis.cancel();const s=S,n=k,r=s.r[n],m=new MediaRecorder(st),ch=[];let done='',on=true,sr=null,sec=0;r.text='';r.score=null;$('said').value='';$('res').innerHTML='';msg('듣고 있습니다. 영어로 말하세요.');
-const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(R){sr=new R();sr.lang='en-US';sr.continuous=true;sr.interimResults=true;let fin='';sr.onresult=e=>{fin='';let t='';for(const x of e.results)x.isFinal?fin+=x[0].transcript+' ':t+=x[0].transcript;r.text=(done+fin+t).trim();if(S==s&&k==n)$('said').value=r.text};sr.onerror=e=>{if(on&&e.error!='no-speech')msg('자동 받아쓰기가 안 됩니다. 녹음은 계속됩니다.')};sr.onend=()=>{done+=fin;fin='';if(on)setTimeout(()=>{if(on)try{sr.start()}catch{}},250)};try{sr.start()}catch{}}else msg('이 브라우저는 자동 받아쓰기가 없습니다. 녹음은 됩니다.');
-m.ondataavailable=e=>e.data.size&&ch.push(e.data);const t=setInterval(()=>{sec++;$('sec').textContent=fmt(sec);if(sec>=180)rec?.stop()},1000);m.start(1000);$('rec').textContent='말하기 끝';
-rec={stop(){on=false;clearInterval(t);$('rec').disabled=true;try{sr?.stop()}catch{}if(m.state!='inactive')m.stop();else fin2()}};
-const fin2=async()=>{st.getTracks().forEach(x=>x.stop());await new Promise(z=>setTimeout(z,1200));rec=null;$('rec').disabled=false;$('rec').textContent='다시 말하기';r.secs=sec;const b=new Blob(ch,{type:m.mimeType}),path=`영어/${s.id}/take${n+1}.${/mp4/.test(m.mimeType)?'m4a':'webm'}`;let ok=true;try{r.audio=path;save(s);await Disk.file(path,b)}catch{ok=false}
-if(S==s&&k==n){audio();r.text?.trim()&&tok(s.script).length?compare():msg(ok?'녹음했습니다. 받아쓰기가 비어 있으면 Win + H로 입력해 주세요.':'녹음 파일을 저장하지 못했습니다.')}};m.onstop=()=>on?rec?.stop():fin2()};
-$('copy').onclick=async()=>{const d=S.r.map((r,i)=>r.text?`[Take ${i+1}] 일치율 ${r.score??'-'}%, ${r.secs||0}초\n${r.text}`:'').filter(Boolean).join('\n\n');if(!d||!S.script)return msg('스크립트와 말한 문장이 있어야 합니다.');const t=`한국인 영어 학습자가 1분 분량 원문을 따라 말했고, 아래는 음성 받아쓰기 결과입니다. 받아쓰기가 다르게 적은 단어는 발음이 불분명했을 수 있습니다.\n\n[원문]\n${S.script}\n\n${d}\n\n한국어로 짧게 분석해 주세요.\n1. 나아진 점 2가지\n2. 발음이 흐려진 단어와 요령 (최대 4개)\n3. 표현과 문법 차이 (최대 4개)\n4. 내일 연습할 것 3가지`;const b=$('copy');try{await navigator.clipboard.writeText(t);b.textContent='복사했습니다'}catch{$('note').value=t+'\n\n'+$('note').value;b.textContent='메모 칸에 넣었습니다'}setTimeout(()=>b.textContent='분석 요청 복사',2500)};
+const sync=async()=>{const f=await Disk.read('영어/전체기록.json');let d={};if(f){const t=await f.text();try{const o=JSON.parse(t);if(!o||typeof o!='object'||Array.isArray(o))throw 0;d=load(o)}catch(e){await Disk.write(`백업/영어-손상-${Date.now()}.json`,t)}}
+const cur=S.id,idle=!all[cur],lock=()=>rec||rt||$('ask').open,push=[];let swap=false;
+for(const i in d)if(!all[i]||d[i].at>all[i].at){if(i===cur&&lock())continue;all[i]=d[i];if(i===cur)swap=true}
+for(const i in all)if(!d[i]||all[i].at>d[i].at)push.push(all[i]);
+if(swap||(idle&&!all[S.id]&&list()[0]&&!lock()))openS(swap?all[cur]:list()[0],true);
+keep();for(const s of push)await one(s);if(f||push.length)await index()};
+addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const o=load(JSON.parse(e.newValue));for(const i in o)if(i!==S.id&&(!all[i]||o[i].at>all[i].at))all[i]=o[i];hist()}catch(e){}});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- text normalisation & diff ---------- */
+const NUM={0:'zero',1:'one',2:'two',3:'three',4:'four',5:'five',6:'six',7:'seven',8:'eight',9:'nine',10:'ten',11:'eleven',12:'twelve',13:'thirteen',14:'fourteen',15:'fifteen',16:'sixteen',17:'seventeen',18:'eighteen',19:'nineteen',20:'twenty'};
+const PRON={"it's":"it is","that's":"that is","what's":"what is","there's":"there is","he's":"he is","she's":"she is","here's":"here is","where's":"where is","who's":"who is","let's":"let us","how's":"how is"};
+function tokens(text){
+  let t=String(text||'').replace(/[‘’]/g,"'").replace(/\[[^\]]*\]/g,' ').replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g,' ');
+  t=t.split('\n').map(l=>l.replace(/^\s*[A-Za-z][A-Za-z .'-]{0,14}:\s+/,'')).join(' ').toLowerCase();
+  t=t.replace(/\bcannot\b/g,'can not').replace(/\bwon't\b/g,'will not').replace(/\bcan't\b/g,'can not').replace(/\bshan't\b/g,'shall not')
+     .replace(/n't\b/g,' not').replace(/'re\b/g,' are').replace(/'m\b/g,' am').replace(/'ll\b/g,' will').replace(/'ve\b/g,' have').replace(/'d\b/g,' would');
+  return t.split(/[^a-z0-9']+/).map(w=>w.replace(/^'+|'+$/g,'')).filter(Boolean)
+    .flatMap(w=>PRON[w+'']?PRON[w].split(' '):(NUM[w]!==undefined&&/^\d+$/.test(w)?[NUM[w]]:[w.replace(/'s$/,'')]))
+    .filter(Boolean);
+}
+function diff(a,b){
+  const n=a.length,m=b.length,L=Array.from({length:n+1},()=>new Uint16Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const ops=[];let i=0,j=0;
+  while(i<n&&j<m){if(a[i]===b[j]){ops.push({t:'eq',w:a[i]});i++;j++}else if(L[i+1][j]>=L[i][j+1]){ops.push({t:'miss',w:a[i]});i++}else{ops.push({t:'add',w:b[j]});j++}}
+  while(i<n)ops.push({t:'miss',w:a[i++]});while(j<m)ops.push({t:'add',w:b[j++]});
+  // group runs
+  const g=[];for(const o of ops){const last=g[g.length-1];if(last&&last.t===o.t)last.w.push(o.w);else g.push({t:o.t,w:[o.w]})}
+  const out=[];for(let k=0;k<g.length;k++){if(g[k].t==='miss'&&g[k+1]&&g[k+1].t==='add'){out.push({t:'sub',exp:g[k].w,said:g[k+1].w});k++}else out.push(g[k])}
+  const eq=ops.filter(o=>o.t==='eq').length;
+  return {groups:out,eq,origLen:n,saidLen:m,miss:n-eq,add:m-eq,score:n?Math.round(eq/n*100):0};
+}
+function diffHTML(r){
+  return r.groups.map(g=>{
+    if(g.t==='eq')return `<span class="eq">${esc(g.w.join(' '))}</span>`;
+    if(g.t==='miss')return `<span class="miss" title="빠진 말">${esc(g.w.join(' '))}</span>`;
+    if(g.t==='add')return `<span class="add" title="원문에 없는 말">${esc(g.w.join(' '))}</span>`;
+    return `<span class="sub"><span class="miss" title="원문">${esc(g.exp.join(' '))}</span><span class="add" title="내가 말한 것">${esc(g.said.join(' '))}</span></span>`;
+  }).join(' ');
+}
+
+/* ---------- source panel ---------- */
+$('searchChips').innerHTML=SEARCHES.map(([label,q])=>`<a class="chip" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}&sp=EgIYAQ%253D%253D">${esc(label)} ↗</a>`).join('');
+function ytId(u){const m=String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:null}
+function renderVideo(){
+  const id=ytId(S.url);
+  $('videoLink').innerHTML=S.url? (id?`<a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${id}">YouTube에서 열기 ↗</a> <span class="note">영상을 옆 탭에 띄워 두고 타이머를 켜세요.</span>`:`<span class="err">YouTube 주소 형식이 아니에요. watch?v=… 또는 youtu.be/… 주소를 넣어 주세요.</span>`):'<span class="note">이 페이지 안에서는 영상을 재생할 수 없어서, 새 탭으로 열어 듣습니다.</span>';
+}
+$('videoUrl').value=S.url;$('script').value=S.script;
+$('videoUrl').addEventListener('input',e=>{S.url=e.target.value.trim();renderVideo();save();renderFlow()});
+$('script').addEventListener('input',e=>{S.script=e.target.value;renderScriptMeta();save();if(!rec)renderTake();renderFlow()});
+$('sampleBtn').onclick=()=>{if(rec)return recMsg('먼저 말하기를 끝내 주세요.');S.script=SAMPLE;$('script').value=SAMPLE;renderScriptMeta();save();renderTake();renderFlow()};
+function renderScriptMeta(){const n=tokens(S.script).length;$('scriptMeta').textContent=n?`${n}단어 · 약 ${Math.max(1,Math.round(n/150*60))}초`:''}
+
+// listening timer
+let lt=null,ls=0;
+function drawListen(){const r=$('ring');r.setAttribute('stroke-dashoffset',(150.8*(1-Math.min(ls,60)/60)).toFixed(1));$('listenT').textContent=`${fmt(ls)} / 1:00`}
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+$('listenBtn').onclick=()=>{if(lt){clearInterval(lt);lt=null;$('listenBtn').textContent='다시 시작';return}
+  ls=0;drawListen();$('listenBtn').textContent='멈춤';lt=setInterval(()=>{ls++;drawListen();if(ls>=60){clearInterval(lt);lt=null;$('listenBtn').textContent='다시 듣기';S.listened=true;save();renderFlow()}},1000)};
+
+// speech synthesis (output only)
+const tts='speechSynthesis' in window;
+if(tts){['ttsBtn','ttsSlow','ttsStop'].forEach(i=>$(i).hidden=false)}
+function speak(rate){if(!S.script.trim())return;speechSynthesis.cancel();const clean=S.script.replace(/\[[^\]]*\]/g,' ').replace(/\b\d{1,2}:\d{2}\b/g,' ').replace(/^\s*[A-Za-z][A-Za-z .'-]{0,14}:\s+/gm,'');const u=new SpeechSynthesisUtterance(clean);u.lang='en-US';u.rate=rate;speechSynthesis.speak(u)}
+$('ttsBtn').onclick=()=>speak(1);$('ttsSlow').onclick=()=>speak(.8);$('ttsStop').onclick=()=>tts&&speechSynthesis.cancel();
+
+// reset
+$('resetBtn').onclick=()=>{$('resetConfirm').hidden=false};
+$('resetNo').onclick=()=>{$('resetConfirm').hidden=true};
+$('resetYes').onclick=()=>{$('resetConfirm').hidden=true;if(rec)return recMsg('먼저 말하기를 끝내 주세요.');openS(fresh(''));$('videoUrl').focus()};
+function openS(s,quiet){if(rt){clearInterval(rt);rt=null}if(keepT)keep();S=full(s);$('videoUrl').value=S.url;$('script').value=S.script;ls=0;if(lt){clearInterval(lt);lt=null}$('listenBtn').textContent='듣기 시작';renderAll();if(!quiet)scrollTo({top:0})}
+function hist(){const l=list(),f=l.filter(s=>s.rounds[3].result);
+  $('histStat').textContent=quota?'이 기기의 저장 공간이 부족합니다. 외장하드를 연결해 주세요.':l.length?`연습 ${l.length}편`+(f.length?`, Take 4 평균 ${Math.round(f.reduce((a,s)=>a+s.rounds[3].result.score,0)/f.length)}%`:''):'';
+  $('hist').innerHTML=l.length?l.slice(0,100).map(s=>`<div class="h"><div><b class="mono">${esc(s.id)}</b> ${s.id===S.id?'<span class="tag">지금</span>':''}<br>${esc(name(s))}<br><span class="mono small muted">${s.rounds.map(r=>r.result?r.result.score+'%':'-').join(' → ')}</span></div><button type="button" data-o="${esc(s.id)}">열기</button></div>`).join(''):'<p class="note">말하기를 시작하면 여기에 남습니다.</p>'}
+$('hist').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||!all[b.dataset.o])return;if(rec){recMsg('먼저 말하기를 끝내 주세요.');$('takesPanel').scrollIntoView();return}openS(all[b.dataset.o])};
+/* ---------- 녹음과 자동 받아쓰기 ---------- */
+let rec=null,au={};
+const recMsg=t=>{const e=$('recMsg');if(e)e.textContent=t};
+const here=(s,i)=>S===s&&S.active===i;
+async function audio(){const s=S,i=S.active,p=s.rounds[i].audio,box=$('aud');if(!box||!p||rec)return;
+  if(au.p!==p){let b=await Disk.pending(p);if(!b&&Disk.ok)b=await Disk.read(p).catch(()=>null);if(!here(s,i))return;if(!b){$('aud').innerHTML='<p class="note">녹음 파일은 외장하드에 있습니다. 연결하면 들을 수 있습니다.</p>';return}if(au.u)URL.revokeObjectURL(au.u);au={p,u:URL.createObjectURL(b)}}
+  if($('aud')){const a=document.createElement('audio');a.controls=true;a.src=au.u;$('aud').replaceChildren(a)}}
+async function startRec(s,i){const r=s.rounds[i];rec={stop(){}};let st=null;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){}
+  if(!rt){st&&st.getTracks().forEach(t=>t.stop());rec=null;return}
+  if(!st){rec=null;recMsg('마이크를 쓸 수 없어 시간만 잽니다. 주소창의 자물쇠에서 마이크를 허용해 주세요.');return}
+  if(tts)speechSynthesis.cancel();r.secs=0;r.text='';const box=$('said');if(box)box.value='';$('aud').innerHTML='';recMsg('듣고 있습니다. 영어로 말하세요.');
+  const m=new MediaRecorder(st),ch=[];let on=true,sr=null,done='',fin='',cap;
+  const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(R){sr=new R();sr.lang='en-US';sr.continuous=true;sr.interimResults=true;
+    sr.onresult=e=>{if(!sr)return;fin='';let t='';for(const x of e.results)x.isFinal?fin+=x[0].transcript+' ':t+=x[0].transcript;r.text=(done+fin+t).trim();if(here(s,i)&&$('said'))$('said').value=r.text};
+    sr.onerror=e=>{if(on&&e.error!=='no-speech'&&e.error!=='aborted'){sr=null;recMsg('자동 받아쓰기가 안 됩니다. 녹음은 계속됩니다. 아래 칸을 누르고 Win + H를 쓰세요.')}};
+    sr.onend=()=>{done+=fin;fin='';if(on&&sr)setTimeout(()=>{if(on&&sr)try{sr.start()}catch(e){}},250)};
+    try{sr.start()}catch(e){}}else recMsg('녹음 중입니다. 아래 칸을 누르고 Win + H로 받아쓰기를 켜세요.');
+  m.ondataavailable=e=>e.data.size&&ch.push(e.data);
+  let finish;const ended=new Promise(z=>finish=z);
+  m.onstop=async()=>{on=false;clearTimeout(cap);clearInterval(rt);rt=null;st.getTracks().forEach(t=>t.stop());await new Promise(z=>setTimeout(z,1000));sr=null;rec=null;
+    const b=new Blob(ch,{type:m.mimeType}),p='영어/'+s.id+`/take${i+1}.${/mp4/.test(m.mimeType)?'m4a':'webm'}`;let ok=true;r.audio=p;au={};s.at=Date.now();all[s.id]=s;keep();try{Disk.file(p,b).catch(()=>{});await new Promise(z=>setTimeout(z,150));ok=!!(await Disk.pending(p))||Disk.ok}catch(e){ok=false}
+    if(here(s,i)){const t=$('takeTimer');t.disabled=false;t.textContent='● 다시 말하기';if($('said'))$('said').value=r.text;recMsg(!ok?'녹음 파일을 저장하지 못했습니다.':r.text.trim()?'녹음했습니다. 원문과 비교해 보세요.':'녹음했습니다. 받아 적힌 말이 없으면 아래 칸에서 Win + H를 쓰세요.');audio()}finish()};
+  m.start(1000);cap=setTimeout(()=>rec&&rec.stop(),300000);
+  rec={typed(){if(sr){const x=sr;sr=null;try{x.abort()}catch(e){}}},stop(){if(m.state==='inactive')return ended;on=false;const t=$('takeTimer');if(t)t.disabled=true;try{sr&&sr.stop()}catch(e){}m.stop();return ended}}}
 addEventListener('beforeunload',e=>{if(rec)e.preventDefault()});
-addEventListener('storage',e=>{if(e.key!=KEY)return;try{all=JSON.parse(e.newValue)||{}}catch{}hist()});
-const l=live()[0];S=l&&l.r.some(x=>x.score==null)?l:fresh();k=Math.max(0,S.r.findIndex(x=>x.score==null));draw();Disk.mount($('disk'),sync).then(audio);
-}</script></body></html>
+
+/* ---------- takes ---------- */
+const unlocked=i=>i===0||!!S.rounds[i-1].result;
+function renderTakes(){
+  $('takes').innerHTML=S.rounds.map((r,i)=>{const lock=!unlocked(i);return `<button class="take ${i===S.active?'active':''} ${lock?'locked':''}" data-i="${i}" ${lock?'aria-disabled="true"':''} type="button"><span class="n">TAKE ${i+1}</span><span class="s">${r.result?r.result.score+'%':(lock?'—':'대기')}</span></button>`}).join('');
+  $('takes').querySelectorAll('.take').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(!unlocked(i))return;if(rec)return recMsg('먼저 말하기를 끝내 주세요.');if(rt){clearInterval(rt);rt=null}S.active=i;save();renderTakes();renderTake()});
+}
+let rt=null;
+function renderTake(){
+  const i=S.active,r=S.rounds[i];const hasScript=!!S.script.trim();
+  const tips=['처음엔 스크립트를 보면서 영상 속 리듬 그대로 읽어 보세요.','지난 분석의 "다음에 집중할 것"을 의식하며 다시 말해 보세요.','이번엔 스크립트를 가리고 기억나는 만큼 말해 보세요.','마지막 테이크예요. 스크립트 없이 1분 안에 끝까지 말해 보세요.'];
+  $('takeBody').innerHTML=`
+    <div class="panel-head"><h3>Take ${i+1} <span class="muted small">· ${tips[i]}</span></h3>
+      <button class="ghost small" id="toggleScript" type="button">${S.showScript?'스크립트 가리기':'스크립트 보기'}</button></div>
+    ${hasScript?`<div class="script-view ${S.showScript?'':'blur'}" id="scriptView">${esc(S.script)}</div>`:`<p class="err">먼저 위에 원본 스크립트를 넣어 주세요.</p>`}
+    <details class="how"><summary>말한 내용을 글로 받아 적는 법 (음성 입력)</summary>
+      <ul>
+        <li><b>서피스 Edge, Chrome</b>: 말하기 시작을 누르면 녹음과 받아쓰기가 함께 됩니다. 안 적히면 아래 Windows 방법을 쓰세요.</li>
+        <li><b>휴대폰</b>: 아래 칸을 누르고 키보드의 🎤 마이크 버튼을 누른 뒤 영어로 말하세요. 키보드 언어를 English로 바꿔야 영어로 받아 적혀요.</li>
+        <li><b>Windows</b>: 칸을 클릭하고 <span class="mono">Win + H</span> → 마이크가 켜지면 말하기.</li>
+        <li><b>Mac</b>: 칸을 클릭하고 <span class="mono">Fn</span>(🌐) 키를 두 번 → 말하기. 시스템 설정 › 키보드 › 받아쓰기에서 언어를 English로 추가하세요.</li>
+        <li>받아쓰기가 알아듣지 못한 단어는 발음 신호예요. 손으로 고치지 말고 그대로 두세요.</li>
+      </ul></details>
+    <div class="row">
+      <button class="rec" id="takeTimer" type="button">${rt?'말하기 끝':'● 말하기 시작'}</button>
+      <span class="mono" id="takeSecs">${fmt(r.secs||0)}</span><span class="note">목표 1:00 안팎</span>
+    </div>
+    <p class="note" id="recMsg" role="status"></p>
+    <div id="aud"></div>
+    <label for="said" class="label">Take ${i+1} — 내가 말한 문장</label>
+    <textarea class="speak" id="said" placeholder="여기를 누르고 음성 입력으로 말하세요">${esc(r.text)}</textarea>
+    <div class="row">
+      <button class="primary" id="compareBtn" type="button" ${hasScript?'':'disabled'}>원문과 비교하기</button>
+      ${claudeOK!==false?`<button id="analyzeBtn" type="button" ${r.result?'':'disabled'}>Claude 분석 받기</button>`:''}
+      ${i<3?`<button class="ghost" id="nextBtn" type="button" ${r.result?'':'disabled'}>Take ${i+2}로 →</button>`:''}
+    </div>
+    ${claudeOK===false?`<p class="note">Claude 분석은 claude.ai에서 이 페이지를 열고 허용했을 때 쓸 수 있어요. 단어 비교는 그대로 됩니다.</p>`:''}
+    <div id="resultBox"></div>
+    <div id="analysisBox"></div>`;
+  $('toggleScript').onclick=()=>{S.showScript=!S.showScript;save();if(rec){$('scriptView')?.classList.toggle('blur',!S.showScript);$('toggleScript').textContent=S.showScript?'스크립트 가리기':'스크립트 보기'}else renderTake()};
+  $('said').addEventListener('input',e=>{r.text=e.target.value;if(rec&&rec.typed)rec.typed();save()});
+  $('takeTimer').onclick=()=>{
+    if(rt){clearInterval(rt);rt=null;$('takeTimer').textContent='● 다시 말하기';if(rec)rec.stop();save();return}
+    r.secs=0;$('takeSecs').textContent=fmt(0);$('takeTimer').textContent='말하기 끝';$('said').focus();
+    rt=setInterval(()=>{r.secs++;const el=$('takeSecs');if(el)el.textContent=fmt(r.secs)},1000);startRec(S,i);
+  };
+  $('compareBtn').onclick=async()=>{
+    if(rec){const s=S;await rec.stop();if(!here(s,i))return}
+    if(!r.text.trim()){$('resultBox').innerHTML='<p class="err">아직 받아 적힌 문장이 없어요. 음성 입력으로 말한 뒤 비교하세요.</p>';return}
+    if(rt){clearInterval(rt);rt=null}
+    r.result=diff(tokens(S.script),tokens(r.text));r.analysis=null;save();renderTakes();renderTake();renderReport();renderFlow();
+  };
+  const ab=$('analyzeBtn');if(ab)ab.onclick=()=>analyze(i);
+  const nb=$('nextBtn');if(nb)nb.onclick=()=>{S.active=i+1;if(i+1>=2)S.showScript=false;if(rec)rec.stop();save();renderTakes();renderTake();$('takesPanel').scrollIntoView({behavior:'smooth',block:'start'})};
+  renderResult(i);renderAnalysis(i);audio();
+}
+function renderResult(i){
+  const r=S.rounds[i].result;if(!r){$('resultBox').innerHTML='';return}
+  const prev=i>0&&S.rounds[i-1].result?S.rounds[i-1].result.score:null;
+  const delta=prev===null?'':`<span class="mono small" style="color:${r.score>=prev?'var(--ok)':'var(--rec)'}">${r.score>=prev?'▲':'▼'} ${Math.abs(r.score-prev)}p (Take ${i})</span>`;
+  $('resultBox').innerHTML=`
+    <div class="scorebar"><div><div class="label">일치율</div><div class="big">${r.score}%</div>${delta}</div>
+      <div class="stat"><span class="label">맞힌 단어</span><b>${r.eq}/${r.origLen}</b></div>
+      <div class="stat"><span class="label">빠짐</span><b style="color:var(--rec)">${r.miss}</b></div>
+      <div class="stat"><span class="label">원문에 없음</span><b style="color:var(--add)">${r.add}</b></div>
+      <div class="stat"><span class="label">말한 시간</span><b>${fmt(S.rounds[i].secs||0)}</b></div></div>
+    <div class="legend"><span><i style="background:var(--rec-soft);outline:1px solid var(--rec)"></i>원문에 있는데 빠진 말</span><span><i style="background:var(--add-soft);outline:1px solid var(--add)"></i>내가 다르게 말한 것·덧붙인 말</span></div>
+    <div class="diff">${diffHTML(r)}</div>`;
+}
+
+/* ---------- Claude ---------- */
+let sample=null,claudeOK=null; // null = unknown yet
+(async()=>{try{sample=window.claude&&window.claude.use?await window.claude.use('sample'):null}catch(e){sample=null}claudeOK=!!sample;renderTake();renderReport()})();
+const ERR={cancelled:'분석을 취소했어요. 다시 누르면 됩니다.',not_granted:'Claude 사용을 허용하지 않아 분석을 쓸 수 없어요.',sampling_disabled:'이 계정에서는 Claude 분석을 쓸 수 없어요.',rate_limited:'요청이 많아요. 잠시 뒤 다시 눌러 주세요.',session_expired:'다시 로그인한 뒤 시도해 주세요.',invalid_json:'분석 결과를 읽지 못했어요. 한 번 더 눌러 주세요.',refused:'이 내용은 분석하지 못했어요.'};
+const errMsg=e=>ERR[e&&e.code]||'연결이 끊겼어요. 다시 눌러 주세요.';
+const busy={};
+async function analyze(i){
+  if(!sample||busy[i])return;const r=S.rounds[i];busy[i]=true;
+  $('analysisBox').innerHTML='<div class="analysis"><p class="thinking">Claude의 답을 기다리는 중…</p></div>';
+  const btn=$('analyzeBtn');if(btn)btn.disabled=true;
+  const history=S.rounds.slice(0,i).map((p,k)=>p.result?`Take ${k+1}: 일치율 ${p.result.score}%${p.analysis?' / 지난 피드백 핵심: '+(p.analysis.next_focus||[]).join('; '):''}`:'').filter(Boolean).join('\n')||'(첫 테이크)';
+  const prompt=`당신은 한국인 학습자를 돕는 영어 스피킹 코치입니다. 학습자는 약 1분 분량의 영어 회화 원문을 듣고 소리 내어 따라 말했고, 그 말은 기기의 음성 받아쓰기(speech-to-text)로 글자가 되었습니다. 그래서 받아쓰기가 다른 단어로 적었다면 발음이 불분명했을 가능성이 큽니다(예: "walked"→"walk", "coast"→"cost").
+
+[원문]
+${S.script.slice(0,6000)}
+
+[Take ${i+1} — 받아쓰기 결과]
+${r.text.slice(0,6000)}
+
+[자동 비교] 일치율 ${r.result.score}% · 맞힌 단어 ${r.result.eq}/${r.result.origLen} · 빠진 단어 ${r.result.miss} · 원문에 없는 단어 ${r.result.add} · 말한 시간 ${r.secs||0}초
+[이전 테이크]
+${history}
+
+비교 분석을 아래 JSON 하나로만 답하세요. 설명은 모두 한국어, 영어 예시는 영어 그대로. 항목은 정말 중요한 것만, 각 목록 최대 4개.
+{"praise":"잘한 점 한 문장","summary":"이번 테이크 총평 1~2문장 (이전 테이크가 있으면 변화도 언급)","pronunciation":[{"expected":"원문 단어/구","heard":"받아쓰기에 적힌 것","tip":"발음 요령"}],"grammar":[{"expected":"원문 표현","said":"학습자가 말한 표현","note":"무엇이 다른지"}],"missed":[{"phrase":"빠뜨린 구","note":"왜 중요한지/기억 팁"}],"next_focus":["다음 테이크에서 집중할 것 3개, 짧게"]}`;
+  try{
+    const a=await sample.json(prompt,{modelTier:'default'});
+    r.analysis={praise:String(a.praise||''),summary:String(a.summary||''),pronunciation:Array.isArray(a.pronunciation)?a.pronunciation:[],grammar:Array.isArray(a.grammar)?a.grammar:[],missed:Array.isArray(a.missed)?a.missed:[],next_focus:Array.isArray(a.next_focus)?a.next_focus.map(String):[]};
+    save();if(S.active===i)renderAnalysis(i);
+  }catch(e){if(S.active===i)$('analysisBox').innerHTML=`<div class="analysis"><p class="err">${esc(errMsg(e))}</p></div>`}
+  finally{busy[i]=false;const b=$('analyzeBtn');if(b&&S.active===i)b.disabled=false}
+}
+function renderAnalysis(i){
+  const a=S.rounds[i].analysis;if(!a){$('analysisBox').innerHTML='';return}
+  const list=(arr,fn)=>arr.length?`<ul>${arr.map(fn).join('')}</ul>`:'<p class="note">특별히 짚을 것 없음</p>';
+  $('analysisBox').innerHTML=`<div class="analysis">
+    <div class="label">Claude 분석 · Take ${i+1}</div>
+    ${a.praise?`<div class="praise">👍 ${esc(a.praise)}</div>`:''}
+    <p>${esc(a.summary)}</p>
+    <div class="grid2">
+      <div><h3>발음이 흐려진 곳</h3>${list(a.pronunciation,p=>`<li><span class="mono">${esc(p.expected||'')}</span> → <span class="mono" style="color:var(--add)">${esc(p.heard||'')}</span><br><span class="small muted">${esc(p.tip||'')}</span></li>`)}</div>
+      <div><h3>표현·문법 차이</h3>${list(a.grammar,g=>`<li><span class="mono">${esc(g.expected||'')}</span> → <span class="mono" style="color:var(--add)">${esc(g.said||'')}</span><br><span class="small muted">${esc(g.note||'')}</span></li>`)}</div>
+    </div>
+    <div><h3>빠뜨린 구절</h3>${list(a.missed,m=>`<li><span class="mono">${esc(m.phrase||'')}</span> <span class="small muted">— ${esc(m.note||'')}</span></li>`)}</div>
+    ${a.next_focus.length?`<div class="focus"><h3>${i<3?`Take ${i+2}에서 집중할 것`:'다음 연습에서 집중할 것'}</h3><ol>${a.next_focus.map(f=>`<li>${esc(f)}</li>`).join('')}</ol></div>`:''}
+  </div>`;
+}
+
+/* ---------- report ---------- */
+function renderChart(){
+  const W=520,H=200,pl=40,pr=12,pt=16,pb=30,bw=60,gap=(W-pl-pr)/4;
+  let s=`<g font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--muted)">`;
+  [0,50,100].forEach(v=>{const y=pt+(H-pt-pb)*(1-v/100);s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/><text x="${pl-8}" y="${y+4}" text-anchor="end">${v}%</text>`});
+  const pts=[];
+  S.rounds.forEach((r,i)=>{const cx=pl+gap*i+gap/2;s+=`<text x="${cx}" y="${H-8}" text-anchor="middle">TAKE ${i+1}</text>`;
+    if(r.result){const v=r.result.score,h=(H-pt-pb)*v/100,y=pt+(H-pt-pb)-h;s+=`<rect x="${cx-bw/2}" y="${y}" width="${bw}" height="${h}" rx="4" fill="${i===3?'var(--rec)':'var(--accent)'}" opacity="${i===3?1:.75}"/><text x="${cx}" y="${y-6}" text-anchor="middle" fill="var(--ink)" font-weight="600">${v}%</text>`;pts.push(cx)}
+    else s+=`<rect x="${cx-bw/2}" y="${H-pb-3}" width="${bw}" height="3" fill="var(--line)"/>`});
+  $('chart').innerHTML=s+'</g>';
+}
+function mini(md){ // tiny markdown: ## heading, - bullet, **bold**
+  const lines=esc(md).split('\n');let html='',inList=false;
+  for(let l of lines){l=l.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+    if(/^\s*[-•]\s+/.test(l)){if(!inList){html+='<ul>';inList=true}html+=`<li>${l.replace(/^\s*[-•]\s+/,'')}</li>`;continue}
+    if(inList){html+='</ul>';inList=false}
+    if(/^#{1,4}\s+/.test(l))html+=`<h4>${l.replace(/^#{1,4}\s+/,'')}</h4>`;else if(l.trim())html+=`<p>${l}</p>`;}
+  return html+(inList?'</ul>':'');
+}
+function renderReport(){
+  renderChart();
+  const done=S.rounds.filter(r=>r.result).length;
+  $('reportHint').textContent=done<4?`${done}/4 테이크 완료`:'4/4 완료';
+  const b=$('reportBtn');b.hidden=claudeOK===false;b.disabled=done<4;
+  $('reportOut').innerHTML=S.report?mini(S.report):(done<4?'<p class="note">네 번 모두 비교하면 Claude가 처음과 마지막을 견줘 종합 리포트를 써 줍니다.</p>':'');
+}
+let rBusy=false;
+$('reportBtn').onclick=async()=>{
+  if(!sample||rBusy)return;rBusy=true;$('reportBtn').disabled=true;$('reportOut').innerHTML='<p class="thinking">리포트를 쓰는 중…</p>';
+  const body=S.rounds.map((r,i)=>`### Take ${i+1} (일치율 ${r.result.score}%, ${r.secs||0}초)\n${r.text.slice(0,2500)}\n${r.analysis?'코치 메모: '+r.analysis.summary+' / 집중: '+r.analysis.next_focus.join('; '):''}`).join('\n\n');
+  const prompt=`한국인 영어 학습자가 약 1분 분량 원문을 4번 따라 말했고, 각 말은 음성 받아쓰기로 기록됐습니다. 4번의 변화를 보고 종합 리포트를 한국어로 써 주세요.
+
+[원문]
+${S.script.slice(0,5000)}
+
+${body}
+
+형식(마크다운, 400자~700자):
+## 한눈에 보기 — 일치율 변화와 총평 2문장
+## 나아진 점 — 불릿 2~3개
+## 아직 남은 약점 — 불릿 2~3개 (원문 영어 표현 인용)
+## 다음 연습 처방 — 내일 할 구체적 연습 3가지 (불릿)
+과장 없이, 받아쓰기 기반이라는 한계를 감안해서 쓰세요.`;
+  try{const {text}=await sample(prompt,{modelTier:'default',onText:({text})=>{$('reportOut').innerHTML=mini(text)}});S.report=text;save();$('reportOut').innerHTML=mini(text)}
+  catch(e){$('reportOut').innerHTML=(e&&e.text?mini(e.text):'')+`<p class="err">${esc(errMsg(e))}</p>`}
+  finally{rBusy=false;$('reportBtn').disabled=false}
+};
+
+function renderFlow(){
+  const done=S.rounds.filter(r=>r.result).length;
+  const step=S.report?5:done>0?4:S.script.trim()?3:(S.listened?2:(S.url?2:1));
+  document.querySelectorAll('#flow span').forEach(s=>s.classList.toggle('on',+s.dataset.s===step));
+}
+function renderAll(){renderVideo();renderScriptMeta();drawListen();renderTakes();renderTake();renderReport();renderFlow();hist()}
+full(S);renderAll();
+Disk.mount($('disk'),sync).then(audio);
+})();
+</script>
+</body></html>
