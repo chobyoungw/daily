@@ -226,7 +226,9 @@ const run=f=>{dirty=true;if(!root||state=='ask'||state=='none'||state=='no')retu
 const full=()=>run(async()=>{await sync();for(const k of await tx('files','readonly',s=>s.getAllKeys())){const b=await tx('files','readonly',s=>s.get(k));await write(k,b);await tx('files','readwrite',s=>s.delete(k))}});
 const click=async()=>{try{if(state=='ask'){if(await root.requestPermission({mode:'readwrite'})!='granted')return;show('busy');return full()}
 if(state=='none'||state=='ok'){const h=await showDirectoryPicker({id:'plan2027',mode:'readwrite'});await chain;root=h;await tx('kv','readwrite',s=>s.put(h,'root'));show('busy')}return full()}catch(e){if(e.name!='AbortError')show('error',e.message)}};
-return{read,write,run,full,get ok(){return !!root&&state!='ask'&&state!='missing'&&state!='none'},
+// 폴더 안의 파일 목록. 폴더가 없으면 null
+const list=async dir=>{await probe();let d=root;try{for(const x of dir.split('/'))d=await d.getDirectoryHandle(x)}catch(e){if(e.name=='NotFoundError')return null;throw e}const o=[];for await(const[n,h]of d.entries())if(h.kind=='file')o.push([n,h]);return o};
+return{read,write,run,full,list,get folder(){return root?.name||''},get ok(){return !!root&&state!='ask'&&state!='missing'&&state!='none'},
 file:async(path,blob)=>{await tx('files','readwrite',s=>s.put(blob,path));return full()},
 keep:(path,blob)=>tx('files','readwrite',s=>s.put(blob,path)),
 pending:path=>tx('files','readonly',s=>s.get(path)).catch(()=>null),
